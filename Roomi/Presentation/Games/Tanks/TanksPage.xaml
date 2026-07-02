@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.Tanks"
+             x:Class="Roomi.Presentation.Games.Tanks.TanksPage"
+             x:DataType="vm:TanksViewModel"
+             x:Name="thisPage"
+             Title="Tanks"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0"
+                Padding="12,10">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Label Text="TU" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{StaticResource AccentPurpleLight}"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{Binding LocalPlayerLabel}"
+                                       FontSize="11" FontAttributes="Bold"
+                                       TextColor="{StaticResource AccentPurpleLight}"
+                                       Margin="8,0,0,0" VerticalOptions="Center"/>
+                            </Grid>
+                            <ProgressBar Progress="{Binding LocalHp, Converter={StaticResource HpProgressConverter}, ConverterParameter=5}"
+                                         ProgressColor="{StaticResource AccentPurpleLight}"
+                                         BackgroundColor="{StaticResource BackgroundSurface}"
+                                         HeightRequest="6"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding RemotePlayerLabel}"
+                                       FontSize="11" FontAttributes="Bold"
+                                       TextColor="#EF4444"
+                                       HorizontalOptions="End" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="RIVAL" FontSize="12" FontAttributes="Bold"
+                                       TextColor="#EF4444" Margin="8,0,0,0"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                            <ProgressBar Progress="{Binding RemoteHp, Converter={StaticResource HpProgressConverter}, ConverterParameter=5}"
+                                         ProgressColor="#EF4444"
+                                         BackgroundColor="{StaticResource BackgroundSurface}"
+                                         HeightRequest="6"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border BackgroundColor="#15A855F7"
+                            StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="8,4">
+                        <Label HorizontalOptions="Center" FontSize="11" TextColor="{StaticResource TextSecondary}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="V "/>
+                                    <Span Text="{Binding Wins}" FontAttributes="Bold"
+                                          TextColor="{StaticResource AccentGreen}"/>
+                                    <Span Text=" Victorias"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#15EF4444"
+                            StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="8,4">
+                        <Label HorizontalOptions="Center" FontSize="11" TextColor="{StaticResource TextSecondary}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="D "/>
+                                    <Span Text="{Binding Losses}" FontAttributes="Bold"
+                                          TextColor="#EF4444"/>
+                                    <Span Text=" Derrotas"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="1" Margin="8" Padding="0"
+                BackgroundColor="#22301F"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="2"
+                Stroke="#536044">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.35"/>
+            </Border.Shadow>
+            <GraphicsView x:Name="GameCanvas"
+                          Drawable="{x:Reference thisPage}"
+                          BackgroundColor="Transparent"
+                          HorizontalOptions="Fill"
+                          VerticalOptions="Fill"/>
+        </Border>
+
+        <Grid Grid.RowSpan="2" BackgroundColor="#CC000000"
+              IsVisible="{Binding IsGameOver}">
+            <Border Style="{StaticResource CardElevated}"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    WidthRequest="300" Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Border Style="{StaticResource PosterFrame}" WidthRequest="116" HeightRequest="116" HorizontalOptions="Center">
+                        <Image Source="sprite_tank_player.png" Aspect="AspectFit"/>
+                    </Border>
+                    <Label Text="{Binding WinnerText}" Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0" BackgroundColor="{StaticResource BackgroundSurface}"
+                                StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding Wins}" FontSize="22" FontAttributes="Bold"
+                                       TextColor="{StaticResource AccentGreen}" HorizontalOptions="Center"/>
+                                <Label Text="Victorias" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource BackgroundSurface}"
+                                StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding Losses}" FontSize="22" FontAttributes="Bold"
+                                       TextColor="#EF4444" HorizontalOptions="Center"/>
+                                <Label Text="Derrotas" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <Button Text="Jugar de nuevo" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding NewGameCommand}"/>
+                    <Button Text="Salir" Style="{StaticResource GhostButton}"
+                            Command="{Binding GoBackCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

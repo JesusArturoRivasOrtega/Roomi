@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Admin.GamesCrud.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Admin.GamesCrud.Views.GamesCrudPage"
+             x:DataType="vm:GamesCrudViewModel"
+             x:Name="GamesCrudRoot"
+             Title="Juegos"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,*"
+              Padding="16,10"
+              RowSpacing="12"
+              IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}">
+
+            <Border BackgroundColor="{StaticResource BackgroundCard}"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Padding="14">
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="10">
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            WidthRequest="52"
+                            HeightRequest="52">
+                        <Image Source="admin_icon_games.png" Aspect="AspectFill"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Catálogo de juegos" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Edita título, descripción, imagen y estado de cada juego."
+                               Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Actualizar"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   VerticalOptions="Center"/>
+
+                <CollectionView ItemsSource="{Binding Games}"
+                                SelectionMode="None"
+                                ItemSizingStrategy="MeasureFirstItem"
+                                IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:GameModel">
+                            <Border Style="{StaticResource CardElevated}" Margin="0,0,0,10">
+                                <Grid ColumnDefinitions="64,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                                    <Border Grid.RowSpan="2"
+                                            BackgroundColor="{Binding Color}"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="0"
+                                            WidthRequest="64"
+                                            HeightRequest="64"
+                                            VerticalOptions="Center">
+                                        <Grid>
+                                            <Image Source="{Binding PreferredIconBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                                   Aspect="AspectFill"
+                                                   Opacity="0.96"
+                                                   IsVisible="{Binding HasPreferredIconCustom}"/>
+                                            <Image Source="{Binding IconImageSource}"
+                                                   Aspect="AspectFill"
+                                                   Opacity="0.96"
+                                                   IsVisible="{Binding ShowPreferredIconDefault}"/>
+                                            <BoxView Color="#33000000"/>
+                                            <Label Text="{Binding Icon}"
+                                                   FontSize="18"
+                                                   FontAttributes="Bold"
+                                                   TextColor="White"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" Style="{StaticResource BodyTextBold}" FontSize="16"/>
+                                        <Label Text="{Binding Description}" Style="{StaticResource Caption}" MaxLines="2"/>
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="{Binding CategoryLabel}" FontSize="11" TextColor="{StaticResource AccentCyan}"/>
+                                            <Label Text="{Binding DifficultyLabel}" FontSize="11" TextColor="{StaticResource TextSecondary}"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="2"
+                                            Text="{Binding ActiveActionText}"
+                                            Style="{StaticResource SecondaryButton}"
+                                            WidthRequest="88"
+                                            HeightRequest="40"
+                                            FontSize="12"
+                                            Command="{Binding BindingContext.ToggleActiveCommand, Source={x:Reference GamesCrudRoot}}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    <Grid Grid.Row="1"
+                                          Grid.Column="1"
+                                          Grid.ColumnSpan="2"
+                                          ColumnDefinitions="*,*,*"
+                                          ColumnSpacing="6">
+                                        <Button Text="Editar"
+                                                Style="{StaticResource GhostButton}"
+                                                HeightRequest="40"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.SelectGameCommand, Source={x:Reference GamesCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                        <Button Grid.Column="1"
+                                                Text="Restablecer"
+                                                Style="{StaticResource SecondaryButton}"
+                                                HeightRequest="40"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.ResetToDefaultsCommand, Source={x:Reference GamesCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                        <Button Grid.Column="2"
+                                                Text="Eliminar"
+                                                Style="{StaticResource DangerButton}"
+                                                HeightRequest="40"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.DeleteCommand, Source={x:Reference GamesCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="24" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                            <Image Source="admin_icon_games.png" WidthRequest="72" HeightRequest="72"/>
+                            <Label Text="Sin juegos" Style="{StaticResource BodyTextBold}" HorizontalOptions="Center"/>
+                            <Label Text="Actualiza el catálogo."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </Grid>
+        </Grid>
+
+        <ScrollView IsVisible="{Binding IsEditing}" BackgroundColor="{StaticResource BackgroundDark}">
+            <VerticalStackLayout Padding="16" Spacing="14">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Button Text="Volver"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding CancelCommand}"/>
+                    <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                        <Label Text="Editor de juego" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Los cambios se guardan en la nube." Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Guardar"
+                            Style="{StaticResource PrimaryButton}"
+                            WidthRequest="108"
+                            Command="{Binding SaveCommand}"/>
+                </Grid>
+
+                <Border Style="{StaticResource CardElevated}">
+                    <Grid ColumnDefinitions="84,*" ColumnSpacing="14">
+                        <Border BackgroundColor="{Binding EditCoverColor}"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0"
+                                WidthRequest="84"
+                                HeightRequest="84">
+                            <Grid>
+                                <Image Source="{Binding EditIconImageBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                       Aspect="AspectFill"
+                                       Opacity="0.96"
+                                       IsVisible="{Binding HasCustomIcon}"/>
+                                <Image Source="{Binding EditIconImage}"
+                                       Aspect="AspectFill"
+                                       Opacity="0.96"
+                                       IsVisible="{Binding ShowDefaultIcon}"/>
+                                <BoxView Color="#55000000"/>
+                                <Label Text="{Binding EditIcon}"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Label Text="{Binding EditName}" Style="{StaticResource TitleSmall}" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding EditDescription}" Style="{StaticResource Caption}" MaxLines="2"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Título y descripción" Style="{StaticResource BodyTextBold}"/>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Nombre" Style="{StaticResource Caption}"/>
+                            <Entry Text="{Binding EditName}" Placeholder="Nombre del juego" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Descripción" Style="{StaticResource Caption}"/>
+                            <Editor Text="{Binding EditDescription}"
+                                    Placeholder="Descripción visible para los jugadores"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    PlaceholderColor="{StaticResource TextMuted}"
+                                    BackgroundColor="{StaticResource BackgroundSurface}"
+                                    AutoSize="Disabled"
+                                    HeightRequest="112"
+                                    Margin="12,6"/>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Clasificación" Style="{StaticResource BodyTextBold}"/>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Categoría" Style="{StaticResource Caption}"/>
+                                <Picker ItemsSource="{Binding CategoryOptions}"
+                                        SelectedItem="{Binding SelectedCategory}"
+                                        ItemDisplayBinding="{Binding Label}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="Dificultad" Style="{StaticResource Caption}"/>
+                                <Picker ItemsSource="{Binding DifficultyOptions}"
+                                        SelectedItem="{Binding SelectedDifficulty}"
+                                        ItemDisplayBinding="{Binding Label}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Disponibilidad" Style="{StaticResource BodyTextBold}"/>
+                        <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="14,10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Juego activo" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Apagado equivale a juego oculto en el catálogo." Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1" IsToggled="{Binding EditIsActive}" OnColor="{StaticResource AccentGreen}"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Imagen de portada" Style="{StaticResource BodyTextBold}"/>
+                        <Border BackgroundColor="{Binding EditCoverColor}"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0"
+                                HeightRequest="160">
+                            <Grid>
+                                <Image Source="{Binding EditCoverImageBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding HasCustomCover}"/>
+                                <Image Source="{Binding EditCoverImage}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding ShowDefaultCover}"/>
+                            </Grid>
+                        </Border>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Text="Subir desde móvil"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Command="{Binding PickCoverImageCommand}"/>
+                            <Button Grid.Column="1"
+                                    Text="Usar predeterminada"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding RemoveCoverImageCommand}"/>
+                        </Grid>
+                        <Label Text="Si subes una imagen, se guarda en base64 en la nube. 'Restablecer' deja la imagen original del juego."
+                               Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Ícono cuadrado" Style="{StaticResource BodyTextBold}"/>
+                        <Grid ColumnDefinitions="84,*" ColumnSpacing="14">
+                            <Border BackgroundColor="{Binding EditCoverColor}"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="0"
+                                    WidthRequest="84"
+                                    HeightRequest="84">
+                                <Grid>
+                                    <Image Source="{Binding EditIconImageBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                           Aspect="AspectFill"
+                                           Opacity="0.96"
+                                           IsVisible="{Binding HasCustomIcon}"/>
+                                    <Image Source="{Binding EditIconImage}"
+                                           Aspect="AspectFill"
+                                           Opacity="0.96"
+                                           IsVisible="{Binding ShowDefaultIcon}"/>
+                                </Grid>
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                                <Button Text="Subir desde móvil"
+                                        Style="{StaticResource SecondaryButton}"
+                                        HeightRequest="40"
+                                        Command="{Binding PickIconImageCommand}"/>
+                                <Button Text="Usar predeterminado"
+                                        Style="{StaticResource GhostButton}"
+                                        HeightRequest="40"
+                                        Command="{Binding RemoveIconImageCommand}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Color y texto corto" Style="{StaticResource BodyTextBold}"/>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Iniciales (2-3 letras)" Style="{StaticResource Caption}"/>
+                                <Entry Text="{Binding EditIcon}" Placeholder="XO" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="Color hex" Style="{StaticResource Caption}"/>
+                                <Entry Text="{Binding EditCoverColor}" Placeholder="#7C3AED" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,18">
+                    <Button Text="Guardar cambios"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SaveCommand}"/>
+                    <Button Grid.Column="1"
+                            Text="Cancelar"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding CancelCommand}"/>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

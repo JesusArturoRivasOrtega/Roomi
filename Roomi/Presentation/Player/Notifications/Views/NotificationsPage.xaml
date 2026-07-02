@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Notifications.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Notifications.Views.NotificationsPage"
+             x:DataType="vm:NotificationsViewModel"
+             Title="Notificaciones"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadCommand}"
+                                        xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"/>
+    </ContentPage.Behaviors>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Marcar leídas" Command="{Binding MarkAllReadCommand}"
+                     IsEnabled="{Binding UnreadCount, Converter={StaticResource CountToBoolConverter}}"/>
+    </ContentPage.ToolbarItems>
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding LoadCommand}">
+    <Grid>
+        <ActivityIndicator IsRunning="{Binding IsLoading}" Color="{StaticResource AccentPurple}"
+                           IsVisible="{Binding IsLoading}" VerticalOptions="Center"/>
+
+        <VerticalStackLayout IsVisible="{Binding IsEmpty}" VerticalOptions="Center"
+                             HorizontalOptions="Center" Spacing="10">
+            <Label Text="🔔" FontSize="48" HorizontalOptions="Center"/>
+            <Label Text="Sin notificaciones" Style="{StaticResource BodyText}"
+                   TextColor="{StaticResource TextMuted}" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <CollectionView ItemsSource="{Binding Notifications}"
+                        IsVisible="{Binding IsEmpty, Converter={StaticResource InverseBoolConverter}}"
+                        Margin="16,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:NotificationModel">
+                    <Border Style="{StaticResource CardElevated}" Margin="0,4">
+                        <Grid ColumnDefinitions="50,*" ColumnSpacing="12">
+                            <Label Text="{Binding TypeIcon}" FontSize="28"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                <Label Text="{Binding Title}" Style="{StaticResource BodyTextBold}"/>
+                                <Label Text="{Binding Message}" Style="{StaticResource Caption}"/>
+                                <Label Text="{Binding CreatedAt, StringFormat='{0:dd/MM HH:mm}'}"
+                                       Style="{StaticResource Caption}"
+                                       TextColor="{StaticResource TextMuted}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+    </RefreshView>
+</ContentPage>

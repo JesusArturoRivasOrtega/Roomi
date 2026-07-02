@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Rooms.ViewModels"
+             x:Class="Roomi.Presentation.Player.Rooms.Views.OfflineMatchConfigPage"
+             x:DataType="vm:OfflineMatchConfigViewModel"
+             Title="Configurar"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,28" Spacing="16">
+
+            <Border Style="{StaticResource PosterFrame}" HeightRequest="188">
+                <Grid>
+                    <Image Source="{Binding CoverImage}" Aspect="AspectFill"/>
+                    <BoxView Color="#A8000000"/>
+                    <VerticalStackLayout Padding="16" VerticalOptions="End" Spacing="4">
+                        <Label Text="{Binding GameName}" FontSize="28" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="Ajusta jugadores y entra directo a la partida."
+                               TextColor="#DDE7F5"
+                               FontSize="13"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                        <Label Text="Modo contra IA" Style="{StaticResource BodyTextBold}"/>
+                        <Label Text="Desactivalo para dos jugadores locales." Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding VsAi}"
+                            OnColor="{StaticResource AccentCyan}"
+                            VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Jugador 1" Style="{StaticResource BodyTextBold}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            Stroke="{StaticResource Border}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1">
+                        <Entry Text="{Binding Player1Name}"
+                               Placeholder="Nombre del jugador 1"
+                               Style="{StaticResource GameInput}"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}"
+                    IsVisible="{Binding VsAi, Converter={StaticResource InverseBoolConverter}}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Jugador 2" Style="{StaticResource BodyTextBold}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            Stroke="{StaticResource Border}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1">
+                        <Entry Text="{Binding Player2Name}"
+                               Placeholder="Nombre del jugador 2"
+                               Style="{StaticResource GameInput}"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding VsAi}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Dificultad" Style="{StaticResource BodyTextBold}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            Stroke="{StaticResource Border}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1"
+                            Padding="6,0">
+                        <Picker ItemsSource="{Binding Difficulties}"
+                                SelectedItem="{Binding SelectedDifficulty}"
+                                TextColor="{StaticResource TextPrimary}"
+                                TitleColor="{StaticResource TextSecondary}"
+                                BackgroundColor="Transparent"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Iniciar partida"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding StartMatchCommand}"
+                    Margin="0,4,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

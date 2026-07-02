@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.AirHockey"
+             x:Class="Roomi.Presentation.Games.AirHockey.AirHockeyPage"
+             x:DataType="vm:AirHockeyViewModel"
+             x:Name="thisPage"
+             Title="Air Hockey"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0"
+                Padding="12,10">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="10">
+                    <Border BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            Padding="12,8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding OpponentLabel}"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#FB7185"
+                                   MaxLines="1"/>
+                            <Label Text="{Binding OpponentScore}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#FB7185"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="#22000000"
+                            Stroke="#3338BDF8"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Padding="14,7"
+                            VerticalOptions="Center">
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="AIR HOCKEY"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding TargetText}"
+                                   FontSize="10"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            Padding="12,8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding LocalPlayerLabel}"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#38BDF8"
+                                   HorizontalTextAlignment="End"
+                                   MaxLines="1"/>
+                            <Label Text="{Binding LocalScore}"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#38BDF8"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                    <Border BackgroundColor="#1538BDF8"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            Padding="8,4">
+                        <Label Text="{Binding Wins, StringFormat='V {0}'}"
+                               HorizontalOptions="Center"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource AccentGreen}"/>
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}"
+                           VerticalOptions="Center"/>
+                    <Border Grid.Column="2"
+                            BackgroundColor="#15FB7185"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            Padding="8,4">
+                        <Label Text="{Binding Losses, StringFormat='D {0}'}"
+                               HorizontalOptions="Center"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="#FB7185"/>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="1"
+                Margin="8"
+                Padding="0"
+                BackgroundColor="#050816"
+                StrokeShape="RoundRectangle 8"
+                StrokeThickness="1"
+                Stroke="#26324E">
+            <Border.Shadow>
+                <Shadow Brush="#000000" Offset="0,4" Radius="12" Opacity="0.42"/>
+            </Border.Shadow>
+            <GraphicsView x:Name="GameCanvas"
+                          Drawable="{x:Reference thisPage}"
+                          BackgroundColor="Transparent"
+                          HorizontalOptions="Fill"
+                          VerticalOptions="Fill"/>
+        </Border>
+
+        <Grid Grid.RowSpan="2"
+              BackgroundColor="#CC000000"
+              IsVisible="{Binding IsGameOver}">
+            <Border Style="{StaticResource CardElevated}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    WidthRequest="310"
+                    Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Grid WidthRequest="132" HeightRequest="92" HorizontalOptions="Center">
+                        <Image Source="air_hockey_mallet_blue.png"
+                               WidthRequest="76"
+                               HeightRequest="76"
+                               HorizontalOptions="Start"
+                               VerticalOptions="End"/>
+                        <Image Source="air_hockey_puck.png"
+                               WidthRequest="48"
+                               HeightRequest="48"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                        <Image Source="air_hockey_mallet_red.png"
+                               WidthRequest="76"
+                               HeightRequest="76"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"/>
+                    </Grid>
+                    <Label Text="{Binding WinnerText}"
+                           Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding ScoreText}"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource AccentCyan}"
+                           HorizontalOptions="Center"/>
+                    <Button Text="Jugar de nuevo"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding NewGameCommand}"/>
+                    <Button Text="Salir"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding GoBackCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

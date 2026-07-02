@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.FlappyBird"
+             x:Class="Roomi.Presentation.Games.FlappyBird.FlappyBirdPage"
+             x:DataType="vm:FlappyBirdViewModel"
+             Title="Flappy Bird"
+             BackgroundColor="#102A43"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="flappy_background.png"
+               Aspect="AspectFill"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill"/>
+
+        <AbsoluteLayout BackgroundColor="Transparent">
+            <AbsoluteLayout.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding JumpCommand}"/>
+            </AbsoluteLayout.GestureRecognizers>
+
+            <Grid AbsoluteLayout.LayoutFlags="All"
+                  AbsoluteLayout.LayoutBounds="0,0,1,1"
+                  ColumnDefinitions="*,*"
+                  IsVisible="{Binding IsTwoPlayer}"
+                  InputTransparent="False">
+                <BoxView Grid.Column="0" Color="Transparent">
+                    <BoxView.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding JumpCommand}"/>
+                    </BoxView.GestureRecognizers>
+                </BoxView>
+                <BoxView Grid.Column="1" Color="Transparent">
+                    <BoxView.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Jump2Command}"/>
+                    </BoxView.GestureRecognizers>
+                </BoxView>
+            </Grid>
+
+            <Border AbsoluteLayout.LayoutFlags="None"
+                    AbsoluteLayout.LayoutBounds="0,0,56,-1"
+                    TranslationX="{Binding Pipe1X}"
+                    HeightRequest="{Binding Pipe1TopHeight}"
+                    BackgroundColor="#2EA043"
+                    StrokeShape="RoundRectangle 0,0,8,8"
+                    StrokeThickness="3"
+                    Stroke="#1F6F2E">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="2,2" Radius="4" Opacity="0.4"/>
+                </Border.Shadow>
+            </Border>
+            <BoxView Color="#3CCC57"
+                     AbsoluteLayout.LayoutFlags="None"
+                     AbsoluteLayout.LayoutBounds="0,0,64,18"
+                     TranslationX="{Binding Pipe1CapX}"
+                     TranslationY="{Binding Pipe1TopCapY}"
+                     CornerRadius="4"/>
+            <Border AbsoluteLayout.LayoutFlags="None"
+                    AbsoluteLayout.LayoutBounds="0,0,56,800"
+                    TranslationX="{Binding Pipe1X}"
+                    TranslationY="{Binding Pipe1BottomY}"
+                    BackgroundColor="#2EA043"
+                    StrokeShape="RoundRectangle 8,8,0,0"
+                    StrokeThickness="3"
+                    Stroke="#1F6F2E"/>
+            <BoxView Color="#3CCC57"
+                     AbsoluteLayout.LayoutFlags="None"
+                     AbsoluteLayout.LayoutBounds="0,0,64,18"
+                     TranslationX="{Binding Pipe1CapX}"
+                     TranslationY="{Binding Pipe1BottomCapY}"
+                     CornerRadius="4"/>
+
+            <Border AbsoluteLayout.LayoutFlags="None"
+                    AbsoluteLayout.LayoutBounds="0,0,56,-1"
+                    TranslationX="{Binding Pipe2X}"
+                    HeightRequest="{Binding Pipe2TopHeight}"
+                    BackgroundColor="#2EA043"
+                    StrokeShape="RoundRectangle 0,0,8,8"
+                    StrokeThickness="3"
+                    Stroke="#1F6F2E"/>
+            <BoxView Color="#3CCC57"
+                     AbsoluteLayout.LayoutFlags="None"
+                     AbsoluteLayout.LayoutBounds="0,0,64,18"
+                     TranslationX="{Binding Pipe2CapX}"
+                     TranslationY="{Binding Pipe2TopCapY}"
+                     CornerRadius="4"/>
+            <Border AbsoluteLayout.LayoutFlags="None"
+                    AbsoluteLayout.LayoutBounds="0,0,56,800"
+                    TranslationX="{Binding Pipe2X}"
+                    TranslationY="{Binding Pipe2BottomY}"
+                    BackgroundColor="#2EA043"
+                    StrokeShape="RoundRectangle 8,8,0,0"
+                    StrokeThickness="3"
+                    Stroke="#1F6F2E"/>
+            <BoxView Color="#3CCC57"
+                     AbsoluteLayout.LayoutFlags="None"
+                     AbsoluteLayout.LayoutBounds="0,0,64,18"
+                     TranslationX="{Binding Pipe2CapX}"
+                     TranslationY="{Binding Pipe2BottomCapY}"
+                     CornerRadius="4"/>
+
+            <BoxView Color="#3A2812"
+                     AbsoluteLayout.LayoutFlags="WidthProportional,YProportional"
+                     AbsoluteLayout.LayoutBounds="0,1,1,40"/>
+            <BoxView Color="#7B5320"
+                     AbsoluteLayout.LayoutFlags="WidthProportional,YProportional"
+                     AbsoluteLayout.LayoutBounds="0,0.94,1,8"/>
+
+            <Image Source="sprite_bird_blue.png"
+                   WidthRequest="56"
+                   HeightRequest="56"
+                   AbsoluteLayout.LayoutFlags="None"
+                   AbsoluteLayout.LayoutBounds="64,0,56,56"
+                   TranslationY="{Binding BirdY}"
+                   Rotation="{Binding BirdRotation}"
+                   IsVisible="{Binding IsBird1Dead, Converter={StaticResource InverseBoolConverter}}"/>
+
+            <Image Source="sprite_bird_coral.png"
+                   WidthRequest="56"
+                   HeightRequest="56"
+                   AbsoluteLayout.LayoutFlags="None"
+                   AbsoluteLayout.LayoutBounds="64,0,56,56"
+                   TranslationY="{Binding Bird2Y}"
+                   Rotation="{Binding Bird2Rotation}"
+                   IsVisible="{Binding IsBird2Visible}"/>
+
+            <Grid AbsoluteLayout.LayoutFlags="WidthProportional"
+                  AbsoluteLayout.LayoutBounds="0,14,1,-1"
+                  ColumnDefinitions="*,*"
+                  Padding="14,0"
+                  IsVisible="{Binding IsTwoPlayer}">
+                <Border Grid.Column="0"
+                        BackgroundColor="#CCA855F7"
+                        StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="10,6"
+                        HorizontalOptions="Start">
+                    <Label Text="{Binding Score, StringFormat='P1: {0}'}"
+                           FontSize="14" FontAttributes="Bold" TextColor="White"/>
+                </Border>
+                <Border Grid.Column="1"
+                        BackgroundColor="#CCEF4444"
+                        StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="10,6"
+                        HorizontalOptions="End">
+                    <Label Text="{Binding Score2, StringFormat='P2: {0}'}"
+                           FontSize="14" FontAttributes="Bold" TextColor="White"/>
+                </Border>
+            </Grid>
+
+            <BoxView Color="#33FFFFFF"
+                     AbsoluteLayout.LayoutFlags="HeightProportional,XProportional"
+                     AbsoluteLayout.LayoutBounds="0.5,0,2,1"
+                     IsVisible="{Binding IsTwoPlayer}"/>
+
+            <Border AbsoluteLayout.LayoutBounds="14,14,-1,-1"
+                    BackgroundColor="#99000000"
+                    StrokeShape="RoundRectangle 14" StrokeThickness="0" Padding="14,8"
+                    IsVisible="{Binding IsSinglePlayer}">
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="{Binding Score}" FontSize="34" FontAttributes="Bold"
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <Label Text="{Binding HighScore, StringFormat='Max {0}'}"
+                           FontSize="11" TextColor="#FFE08A" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border AbsoluteLayout.LayoutFlags="All"
+                    AbsoluteLayout.LayoutBounds="0,0,1,1"
+                    BackgroundColor="#88000000"
+                    StrokeThickness="0"
+                    IsVisible="{Binding IsStarted, Converter={StaticResource InverseBoolConverter}}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding JumpCommand}"/>
+                </Border.GestureRecognizers>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="14">
+                    <Image Source="sprite_bird_blue.png" WidthRequest="110" HeightRequest="110" HorizontalOptions="Center"/>
+                    <Label Text="Flappy Bird" FontSize="34" FontAttributes="Bold"
+                           TextColor="White" HorizontalOptions="Center"/>
+                    <Border BackgroundColor="#33FFFFFF" StrokeShape="RoundRectangle 14"
+                            StrokeThickness="0" Padding="20,12"
+                            IsVisible="{Binding IsSinglePlayer}">
+                        <Label Text="Toca para volar"
+                               TextColor="White" FontSize="16" FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                    </Border>
+                    <Border BackgroundColor="#33FFFFFF" StrokeShape="RoundRectangle 14"
+                            StrokeThickness="0" Padding="20,12"
+                            IsVisible="{Binding IsTwoPlayer}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="P1 izquierda"
+                                   TextColor="#E9D5FF" FontSize="14" FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="P2 derecha"
+                                   TextColor="#FCA5A5" FontSize="14" FontAttributes="Bold"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border BackgroundColor="#55000000" StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0" Padding="14,8">
+                        <Label Text="{Binding HighScore, StringFormat='Record: {0}'}"
+                               TextColor="#FFE08A" FontSize="14" FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border AbsoluteLayout.LayoutFlags="All"
+                    AbsoluteLayout.LayoutBounds="0,0,1,1"
+                    BackgroundColor="#CC000000"
+                    StrokeThickness="0"
+                    IsVisible="{Binding IsGameOver}">
+                <Border BackgroundColor="{StaticResource BackgroundElevated}"
+                        StrokeShape="RoundRectangle 22"
+                        StrokeThickness="1" Stroke="{StaticResource Border}"
+                        WidthRequest="320" Padding="24"
+                        HorizontalOptions="Center" VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Label Text="{Binding MedalEmoji}" FontSize="68" HorizontalOptions="Center"/>
+                        <Label Text="{Binding MedalLabel}" Style="{StaticResource TitleLarge}"
+                               HorizontalOptions="Center"
+                               IsVisible="{Binding IsSinglePlayer}"/>
+                        <Label Text="{Binding WinnerText}" Style="{StaticResource TitleLarge}"
+                               HorizontalOptions="Center"
+                               IsVisible="{Binding IsTwoPlayer}"/>
+                        <Border BackgroundColor="{StaticResource AccentYellow}"
+                                StrokeShape="RoundRectangle 10"
+                                StrokeThickness="0"
+                                Padding="14,6"
+                                IsVisible="{Binding IsNewRecord}">
+                            <Label Text="NUEVO RECORD" FontAttributes="Bold"
+                                   TextColor="#1F2937" FontSize="13"
+                                   HorizontalOptions="Center"/>
+                        </Border>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12"
+                              IsVisible="{Binding IsSinglePlayer}">
+                            <Border Grid.Column="0" BackgroundColor="{StaticResource BackgroundSurface}"
+                                    StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="{Binding Score}" FontSize="26" FontAttributes="Bold"
+                                           TextColor="{StaticResource AccentYellow}"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Puntaje" Style="{StaticResource Caption}"
+                                           HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" BackgroundColor="{StaticResource BackgroundSurface}"
+                                    StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="{Binding HighScore}" FontSize="26" FontAttributes="Bold"
+                                           TextColor="{StaticResource AccentGreen}"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Record" Style="{StaticResource Caption}"
+                                           HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12"
+                              IsVisible="{Binding IsTwoPlayer}">
+                            <Border Grid.Column="0" BackgroundColor="#33A855F7"
+                                    StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="{Binding Score}" FontSize="26" FontAttributes="Bold"
+                                           TextColor="#C4B5FD"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Jugador 1" Style="{StaticResource Caption}"
+                                           HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" BackgroundColor="#33EF4444"
+                                    StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="{Binding Score2}" FontSize="26" FontAttributes="Bold"
+                                           TextColor="#FCA5A5"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Jugador 2" Style="{StaticResource Caption}"
+                                           HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Button Text="Reintentar"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding RestartCommand}"/>
+                        <Button Text="Salir"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding ExitCommand}"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Border>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

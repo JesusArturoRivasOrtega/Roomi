@@ -1,0 +1,619 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5200" height="3350" viewBox="0 0 5200 3350">
+<defs>
+<style><![CDATA[
+@font-face { font-family:'Montserrat'; font-weight:400; src:url('https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtr6Ew-.ttf') format('truetype'); }
+@font-face { font-family:'Montserrat'; font-weight:600; src:url('https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCu170w-.ttf') format('truetype'); }
+@font-face { font-family:'Montserrat'; font-weight:700; src:url('https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w-.ttf') format('truetype'); }
+.font { font-family:'Montserrat', Arial, sans-serif; }
+.title { font-family:'Montserrat', Arial, sans-serif; font-weight:700; font-size:48px; fill:#111827; }
+.subtitle { font-family:'Montserrat', Arial, sans-serif; font-weight:600; font-size:24px; fill:#374151; }
+.className { font-family:'Montserrat', Arial, sans-serif; font-weight:700; font-size:24px; fill:#111827; }
+.stereo { font-family:'Montserrat', Arial, sans-serif; font-weight:500; font-size:18px; fill:#374151; }
+.member { font-family:'Montserrat', Arial, sans-serif; font-weight:400; font-size:17px; fill:#111827; }
+.rel { font-family:'Montserrat', Arial, sans-serif; font-weight:500; font-size:17px; fill:#111827; }
+.layer { font-family:'Montserrat', Arial, sans-serif; font-weight:700; font-size:26px; fill:#111827; }
+]]></style>
+<marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker>
+<marker id="triangle" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#fff" stroke="#111" stroke-width="1.4"/></marker>
+</defs>
+<rect x="0" y="0" width="5200" height="3350" fill="#f8fafc"/>
+<text class="title" x="90" y="80">Diagrama de clases MVVM de Roomi</text>
+<text class="subtitle" x="90" y="122">Relación entre Views, ViewModels, Services, Firebase y Models</text>
+<rect x="55" y="180" width="5090" height="430" rx="14" fill="#fff7cc" stroke="#cbd5e1" stroke-width="2"/>
+<text class="layer" x="80" y="218">Presentation / Views</text>
+<rect x="55" y="650" width="5090" height="460" rx="14" fill="#eaf2ff" stroke="#cbd5e1" stroke-width="2"/>
+<text class="layer" x="80" y="688">Presentation / ViewModels</text>
+<rect x="55" y="1140" width="5090" height="370" rx="14" fill="#fff4d6" stroke="#cbd5e1" stroke-width="2"/>
+<text class="layer" x="80" y="1178">Core / Contratos y Helpers</text>
+<rect x="55" y="1600" width="5090" height="760" rx="14" fill="#e9fbe9" stroke="#cbd5e1" stroke-width="2"/>
+<text class="layer" x="80" y="1638">Data / Services y Firebase</text>
+<rect x="55" y="2600" width="5090" height="560" rx="14" fill="#f1edff" stroke="#cbd5e1" stroke-width="2"/>
+<text class="layer" x="80" y="2638">Data / Models</text>
+<path d="M 305.0 430.0 L 305.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="241.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="305.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 805.0 430.0 L 805.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="741.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="805.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 1305.0 430.0 L 1305.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="1241.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1305.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 1805.0 430.0 L 1805.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="1741.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1805.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 2305.0 455.0 L 2305.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2241.0" y="574.5" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2305.0" y="593.5" text-anchor="middle">BindingContext</text>
+<path d="M 2805.0 430.0 L 2805.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2741.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2805.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 3305.0 430.0 L 3305.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3241.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3305.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 3805.0 430.0 L 3805.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3741.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3805.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 4305.0 430.0 L 4305.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4241.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="4305.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 4805.0 430.0 L 4805.0 730.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4741.0" y="562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="4805.0" y="581.0" text-anchor="middle">BindingContext</text>
+<path d="M 305.0 975.0 L 305.0 1210.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="241.0" y="1074.5" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="305.0" y="1093.5" text-anchor="middle">usa</text>
+<path d="M 805.0 1000.0 L 805.0 1340.0 L 1305.0 1340.0 L 1305.0 1680.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="991.0" y="1322.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1055.0" y="1341.0" text-anchor="middle">juegos</text>
+<path d="M 1305.0 1000.0 L 1305.0 1210.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="1241.0" y="1087.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1305.0" y="1106.0" text-anchor="middle">usa</text>
+<path d="M 1805.0 975.0 L 1805.0 1540.0 L 1305.0 1540.0 L 1305.0 1680.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="1491.0" y="1522.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1555.0" y="1541.0" text-anchor="middle">detalle</text>
+<path d="M 2305.0 1000.0 L 2305.0 1210.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="2241.0" y="1087.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2305.0" y="1106.0" text-anchor="middle">usa</text>
+<path d="M 2805.0 1000.0 L 2805.0 1570.0 L 2520.0 1570.0 L 2520.0 1802.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="2598.5" y="1552.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2662.5" y="1571.0" text-anchor="middle">sala</text>
+<path d="M 2805.0 1000.0 L 2805.0 1680.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="2741.0" y="1322.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2805.0" y="1341.0" text-anchor="middle">escucha</text>
+<path d="M 3305.0 1000.0 L 3305.0 1680.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="3241.0" y="1322.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3305.0" y="1341.0" text-anchor="middle">resultado</text>
+<path d="M 3805.0 1000.0 L 3805.0 1680.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="3741.0" y="1322.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3805.0" y="1341.0" text-anchor="middle">crea torneo</text>
+<path d="M 4305.0 975.0 L 4305.0 1580.0 L 5020.0 1580.0 L 5020.0 1790.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="4598.5" y="1562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="4662.5" y="1581.0" text-anchor="middle">usuarios</text>
+<path d="M 4805.0 1000.0 L 4805.0 1210.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="4741.0" y="1087.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="4805.0" y="1106.0" text-anchor="middle">usa</text>
+<path d="M 305.0 1680.0 L 305.0 1430.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#triangle)"/>
+<rect x="241.0" y="1537.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="305.0" y="1556.0" text-anchor="middle">implementa</text>
+<path d="M 1305.0 1680.0 L 1305.0 1405.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#triangle)"/>
+<rect x="1241.0" y="1524.5" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1305.0" y="1543.5" text-anchor="middle">implementa</text>
+<path d="M 2305.0 1680.0 L 2305.0 1430.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#triangle)"/>
+<rect x="2241.0" y="1537.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2305.0" y="1556.0" text-anchor="middle">implementa</text>
+<path d="M 4805.0 1680.0 L 4805.0 1430.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#triangle)"/>
+<rect x="4741.0" y="1537.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="4805.0" y="1556.0" text-anchor="middle">implementa</text>
+<path d="M 305.0 1950.0 L 305.0 2110.0 L 1850.0 2110.0 L 1850.0 2190.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="1013.5" y="2092.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1077.5" y="2111.0" text-anchor="middle">lee / escribe</text>
+<path d="M 4805.0 1900.0 L 4805.0 2110.0 L 1850.0 2110.0 L 1850.0 2190.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="3263.5" y="2092.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3327.5" y="2111.0" text-anchor="middle">lee / escribe</text>
+<path d="M 1305.0 1925.0 L 1305.0 2110.0 L 1850.0 2110.0 L 1850.0 2190.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="1513.5" y="2092.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1577.5" y="2111.0" text-anchor="middle">lee / escribe</text>
+<path d="M 2305.0 1925.0 L 2305.0 2110.0 L 1850.0 2110.0 L 1850.0 2190.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="2013.5" y="2092.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2077.5" y="2111.0" text-anchor="middle">lee / escribe</text>
+<path d="M 3305.0 1900.0 L 3305.0 2110.0 L 1850.0 2110.0 L 1850.0 2190.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="2513.5" y="2092.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2577.5" y="2111.0" text-anchor="middle">lee / escribe</text>
+<path d="M 3805.0 1900.0 L 3805.0 2110.0 L 1850.0 2110.0 L 1850.0 2190.0" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="2763.5" y="2092.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2827.5" y="2111.0" text-anchor="middle">lee / escribe</text>
+<path d="M 2520.0 1802.5 L 2555.0 1802.5 L 2555.0 1802.5 L 2590.0 1802.5" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2491.0" y="1784.5" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2555.0" y="1803.5" text-anchor="middle">sincroniza</text>
+<path d="M 520.0 1815.0 L 1660.0 1815.0 L 1660.0 1802.5 L 2590.0 1802.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<rect x="1596.0" y="1790.8" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1660.0" y="1809.8" text-anchor="middle">token</text>
+<path d="M 4520.0 1802.5 L 2555.0 1802.5 L 2555.0 1790.0 L 590.0 1790.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2491.0" y="1778.2" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2555.0" y="1797.2" text-anchor="middle">pendientes</text>
+<path d="M 305.0 1950.0 L 305.0 2320.0 L 4805.0 2320.0 L 4805.0 2690.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2491.0" y="2302.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2555.0" y="2321.0" text-anchor="middle">crea / autentica</text>
+<path d="M 4805.0 1900.0 L 4805.0 2690.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="4741.0" y="2277.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="4805.0" y="2296.0" text-anchor="middle">CRUD</text>
+<path d="M 1305.0 1925.0 L 1305.0 2690.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="1241.0" y="2289.5" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="1305.0" y="2308.5" text-anchor="middle">CRUD</text>
+<path d="M 2305.0 1925.0 L 2305.0 2690.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2241.0" y="2289.5" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2305.0" y="2308.5" text-anchor="middle">CRUD</text>
+<path d="M 3305.0 1900.0 L 3305.0 2690.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3241.0" y="2277.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3305.0" y="2296.0" text-anchor="middle">guarda</text>
+<path d="M 3805.0 1900.0 L 3805.0 2690.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3741.0" y="2277.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3805.0" y="2296.0" text-anchor="middle">CRUD</text>
+<path d="M 3305.0 1900.0 L 3305.0 2580.0 L 4090.0 2580.0 L 4090.0 2812.5" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="3633.5" y="2562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="3697.5" y="2581.0" text-anchor="middle">actualiza</text>
+<path d="M 4805.0 1900.0 L 4805.0 2580.0 L 590.0 2580.0 L 590.0 2800.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2633.5" y="2562.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2697.5" y="2581.0" text-anchor="middle">consulta</text>
+<path d="M 805.0 1900.0 L 805.0 2570.0 L 3520.0 2570.0 L 3520.0 2825.0" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="2098.5" y="2552.0" width="128" height="25" rx="4" fill="#f8fafc" opacity="0.92"/>
+<text class="rel" x="2162.5" y="2571.0" text-anchor="middle">sincroniza</text>
+<rect x="90" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="90" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="90" y1="332" x2="520" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="90" y1="381" x2="520" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="305.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="305.0" y="316" text-anchor="middle">LoginPage</text>
+<text class="member" x="108" y="361">+ BindingContext: LoginViewModel</text>
+<text class="member" x="108" y="410">+ OnAppearing()</text>
+<rect x="590" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="590" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="590" y1="332" x2="1020" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="590" y1="381" x2="1020" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="805.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="805.0" y="316" text-anchor="middle">HomePage</text>
+<text class="member" x="608" y="361">+ BindingContext: HomeViewModel</text>
+<text class="member" x="608" y="410">+ OnAppearing()</text>
+<rect x="1090" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="1090" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="1090" y1="332" x2="1520" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="1090" y1="381" x2="1520" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1305.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="1305.0" y="316" text-anchor="middle">GamesCatalogPage</text>
+<text class="member" x="1108" y="361">+ BindingContext: GamesCatalogViewModel</text>
+<text class="member" x="1108" y="410">+ OnAppearing()</text>
+<rect x="1590" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="1590" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="1590" y1="332" x2="2020" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="1590" y1="381" x2="2020" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1805.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="1805.0" y="316" text-anchor="middle">GameDetailPage</text>
+<text class="member" x="1608" y="361">+ BindingContext: GameDetailViewModel</text>
+<text class="member" x="1608" y="410">+ LoadDataAsync()</text>
+<rect x="2090" y="260" width="430" height="195" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="2090" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="2090" y1="332" x2="2520" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="2090" y1="381" x2="2520" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2305.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="2305.0" y="316" text-anchor="middle">OnlineMatchConfigPage</text>
+<text class="member" x="2108" y="361">+ BindingContext: OnlineMatchConfigViewModel</text>
+<text class="member" x="2108" y="410">+ OnCreateTabClicked()</text>
+<text class="member" x="2108" y="435">+ OnJoinTabClicked()</text>
+<rect x="2590" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="2590" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="2590" y1="332" x2="3020" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="2590" y1="381" x2="3020" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2805.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="2805.0" y="316" text-anchor="middle">LobbyPage</text>
+<text class="member" x="2608" y="361">+ BindingContext: LobbyViewModel</text>
+<text class="member" x="2608" y="410">+ OnDisappearing()</text>
+<rect x="3090" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="3090" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="3090" y1="332" x2="3520" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="3090" y1="381" x2="3520" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3305.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="3305.0" y="316" text-anchor="middle">TicTacToePage</text>
+<text class="member" x="3108" y="361">+ BindingContext: TicTacToeViewModel</text>
+<text class="member" x="3108" y="410">+ OnAppearing()</text>
+<rect x="3590" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="3590" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="3590" y1="332" x2="4020" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="3590" y1="381" x2="4020" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3805.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="3805.0" y="316" text-anchor="middle">CreateTournamentPage</text>
+<text class="member" x="3608" y="361">+ BindingContext: CreateTournamentViewModel</text>
+<text class="member" x="3608" y="410">+ OnAppearing()</text>
+<rect x="4090" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="4090" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="4090" y1="332" x2="4520" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="4090" y1="381" x2="4520" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4305.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="4305.0" y="316" text-anchor="middle">AdminDashboardPage</text>
+<text class="member" x="4108" y="361">+ BindingContext: AdminDashboardViewModel</text>
+<text class="member" x="4108" y="410">+ OnAppearing()</text>
+<rect x="4590" y="260" width="430" height="170" rx="6" fill="#fff1b8" stroke="#111" stroke-width="2.2"/>
+<rect x="4590" y="260" width="430" height="72" rx="6" fill="#fff1b8" stroke="none"/>
+<line x1="4590" y1="332" x2="5020" y2="332" stroke="#111" stroke-width="1.8"/>
+<line x1="4590" y1="381" x2="5020" y2="381" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4805.0" y="286" text-anchor="middle">&lt;&lt;View&gt;&gt;</text>
+<text class="className" x="4805.0" y="316" text-anchor="middle">UsersCrudPage</text>
+<text class="member" x="4608" y="361">+ BindingContext: UsersCrudViewModel</text>
+<text class="member" x="4608" y="410">+ OnAppearing()</text>
+<rect x="90" y="730" width="430" height="245" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="90" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="90" y1="802" x2="520" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="90" y1="901" x2="520" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="305.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="305.0" y="786" text-anchor="middle">LoginViewModel</text>
+<text class="member" x="108" y="831">+ Email: string</text>
+<text class="member" x="108" y="856">+ Password: string</text>
+<text class="member" x="108" y="881">+ IsBusy: bool</text>
+<text class="member" x="108" y="930">+ LoginAsync()</text>
+<text class="member" x="108" y="955">+ GoToRegister()</text>
+<rect x="590" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="590" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="590" y1="802" x2="1020" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="590" y1="901" x2="1020" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="805.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="805.0" y="786" text-anchor="middle">HomeViewModel</text>
+<text class="member" x="608" y="831">+ CurrentUser: UserModel</text>
+<text class="member" x="608" y="856">+ FeaturedGames: ObservableCollection</text>
+<text class="member" x="608" y="881">+ ActiveTournaments: ObservableCollection</text>
+<text class="member" x="608" y="930">+ LoadDataAsync()</text>
+<text class="member" x="608" y="955">+ QuickMatch()</text>
+<text class="member" x="608" y="980">+ ViewRanking()</text>
+<rect x="1090" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="1090" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="1090" y1="802" x2="1520" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="1090" y1="901" x2="1520" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1305.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="1305.0" y="786" text-anchor="middle">GamesCatalogViewModel</text>
+<text class="member" x="1108" y="831">+ Games: ObservableCollection</text>
+<text class="member" x="1108" y="856">+ SelectedCategory: string</text>
+<text class="member" x="1108" y="881">+ SearchText: string</text>
+<text class="member" x="1108" y="930">+ LoadGamesAsync()</text>
+<text class="member" x="1108" y="955">+ ApplyFilter()</text>
+<text class="member" x="1108" y="980">+ OpenGame()</text>
+<rect x="1590" y="730" width="430" height="245" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="1590" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="1590" y1="802" x2="2020" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="1590" y1="876" x2="2020" y2="876" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1805.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="1805.0" y="786" text-anchor="middle">GameDetailViewModel</text>
+<text class="member" x="1608" y="831">+ Game: GameModel</text>
+<text class="member" x="1608" y="856">+ IsFavorite: bool</text>
+<text class="member" x="1608" y="905">+ LoadDataAsync()</text>
+<text class="member" x="1608" y="930">+ PlayNow()</text>
+<text class="member" x="1608" y="955">+ CreateMatch()</text>
+<rect x="2090" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="2090" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="2090" y1="802" x2="2520" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="2090" y1="901" x2="2520" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2305.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="2305.0" y="786" text-anchor="middle">OnlineMatchConfigViewModel</text>
+<text class="member" x="2108" y="831">+ GameId: string</text>
+<text class="member" x="2108" y="856">+ RoomCode: string</text>
+<text class="member" x="2108" y="881">+ IsBusy: bool</text>
+<text class="member" x="2108" y="930">+ CreateRoomAsync()</text>
+<text class="member" x="2108" y="955">+ JoinRoomAsync()</text>
+<text class="member" x="2108" y="980">+ GoBackAsync()</text>
+<rect x="2590" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="2590" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="2590" y1="802" x2="3020" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="2590" y1="901" x2="3020" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2805.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="2805.0" y="786" text-anchor="middle">LobbyViewModel</text>
+<text class="member" x="2608" y="831">+ Room: RoomModel</text>
+<text class="member" x="2608" y="856">+ RoomCode: string</text>
+<text class="member" x="2608" y="881">+ Players: ObservableCollection</text>
+<text class="member" x="2608" y="930">+ InitAsync()</text>
+<text class="member" x="2608" y="955">+ StartGameAsync()</text>
+<text class="member" x="2608" y="980">+ NavigateToGameAsync()</text>
+<rect x="3090" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="3090" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="3090" y1="802" x2="3520" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="3090" y1="901" x2="3520" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3305.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="3305.0" y="786" text-anchor="middle">TicTacToeViewModel</text>
+<text class="member" x="3108" y="831">+ Board: string[]</text>
+<text class="member" x="3108" y="856">+ CurrentPlayer: string</text>
+<text class="member" x="3108" y="881">+ Winner: string</text>
+<text class="member" x="3108" y="930">+ MakeMove()</text>
+<text class="member" x="3108" y="955">+ ResetGame()</text>
+<text class="member" x="3108" y="980">+ SaveMatchAsync()</text>
+<rect x="3590" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="3590" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="3590" y1="802" x2="4020" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="3590" y1="901" x2="4020" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3805.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="3805.0" y="786" text-anchor="middle">CreateTournamentViewModel</text>
+<text class="member" x="3608" y="831">+ Name: string</text>
+<text class="member" x="3608" y="856">+ SelectedGames: ObservableCollection</text>
+<text class="member" x="3608" y="881">+ Participants: ObservableCollection</text>
+<text class="member" x="3608" y="930">+ LoadDataAsync()</text>
+<text class="member" x="3608" y="955">+ CreateTournamentAsync()</text>
+<text class="member" x="3608" y="980">+ Validate()</text>
+<rect x="4090" y="730" width="430" height="245" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="4090" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="4090" y1="802" x2="4520" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="4090" y1="901" x2="4520" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4305.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="4305.0" y="786" text-anchor="middle">AdminDashboardViewModel</text>
+<text class="member" x="4108" y="831">+ UsersCount: int</text>
+<text class="member" x="4108" y="856">+ GamesCount: int</text>
+<text class="member" x="4108" y="881">+ MatchesCount: int</text>
+<text class="member" x="4108" y="930">+ LoadDataAsync()</text>
+<text class="member" x="4108" y="955">+ RefreshAsync()</text>
+<rect x="4590" y="730" width="430" height="270" rx="6" fill="#dbeafe" stroke="#111" stroke-width="2.2"/>
+<rect x="4590" y="730" width="430" height="72" rx="6" fill="#dbeafe" stroke="none"/>
+<line x1="4590" y1="802" x2="5020" y2="802" stroke="#111" stroke-width="1.8"/>
+<line x1="4590" y1="901" x2="5020" y2="901" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4805.0" y="756" text-anchor="middle">&lt;&lt;ViewModel&gt;&gt;</text>
+<text class="className" x="4805.0" y="786" text-anchor="middle">UsersCrudViewModel</text>
+<text class="member" x="4608" y="831">+ Users: ObservableCollection</text>
+<text class="member" x="4608" y="856">+ SelectedUser: UserModel</text>
+<text class="member" x="4608" y="881">+ SearchText: string</text>
+<text class="member" x="4608" y="930">+ LoadUsersAsync()</text>
+<text class="member" x="4608" y="955">+ SaveUserAsync()</text>
+<text class="member" x="4608" y="980">+ DeleteUser()</text>
+<rect x="90" y="1210" width="430" height="220" rx="6" fill="#fef3c7" stroke="#111" stroke-width="2.2"/>
+<rect x="90" y="1210" width="430" height="72" rx="6" fill="#fef3c7" stroke="none"/>
+<line x1="90" y1="1282" x2="520" y2="1282" stroke="#111" stroke-width="1.8"/>
+<line x1="90" y1="1331" x2="520" y2="1331" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="305.0" y="1236" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text class="className" x="305.0" y="1266" text-anchor="middle">IAuthService</text>
+<text class="member" x="108" y="1311">+ CurrentUser: UserModel</text>
+<text class="member" x="108" y="1360">+ LoginAsync()</text>
+<text class="member" x="108" y="1385">+ RegisterAsync()</text>
+<text class="member" x="108" y="1410">+ LogoutAsync()</text>
+<rect x="1590" y="1210" width="520" height="295" rx="6" fill="#fef3c7" stroke="#111" stroke-width="2.2"/>
+<rect x="1590" y="1210" width="520" height="72" rx="6" fill="#fef3c7" stroke="none"/>
+<line x1="1590" y1="1282" x2="2110" y2="1282" stroke="#111" stroke-width="1.8"/>
+<line x1="1590" y1="1406" x2="2110" y2="1406" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1850.0" y="1236" text-anchor="middle">&lt;&lt;static&gt;&gt;</text>
+<text class="className" x="1850.0" y="1266" text-anchor="middle">Core Helpers</text>
+<text class="member" x="1608" y="1311">+ AppRoutes</text>
+<text class="member" x="1608" y="1336">+ ValidationHelper</text>
+<text class="member" x="1608" y="1361">+ ScoreHelper</text>
+<text class="member" x="1608" y="1386">+ OnlineGameRoleHelper</text>
+<text class="member" x="1608" y="1435">+ IsValidEmail()</text>
+<text class="member" x="1608" y="1460">+ GetRankTitle()</text>
+<text class="member" x="1608" y="1485">+ GetPlayerRole()</text>
+<rect x="1090" y="1210" width="430" height="195" rx="6" fill="#fef3c7" stroke="#111" stroke-width="2.2"/>
+<rect x="1090" y="1210" width="430" height="72" rx="6" fill="#fef3c7" stroke="none"/>
+<line x1="1090" y1="1282" x2="1520" y2="1282" stroke="#111" stroke-width="1.8"/>
+<line x1="1090" y1="1331" x2="1520" y2="1331" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1305.0" y="1236" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text class="className" x="1305.0" y="1266" text-anchor="middle">IGameService</text>
+<text class="member" x="1108" y="1311">+ Games: List&lt;GameModel&gt;</text>
+<text class="member" x="1108" y="1360">+ GetAllGamesAsync()</text>
+<text class="member" x="1108" y="1385">+ GetGameAsync()</text>
+<rect x="2090" y="1210" width="430" height="220" rx="6" fill="#fef3c7" stroke="#111" stroke-width="2.2"/>
+<rect x="2090" y="1210" width="430" height="72" rx="6" fill="#fef3c7" stroke="none"/>
+<line x1="2090" y1="1282" x2="2520" y2="1282" stroke="#111" stroke-width="1.8"/>
+<line x1="2090" y1="1331" x2="2520" y2="1331" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2305.0" y="1236" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text class="className" x="2305.0" y="1266" text-anchor="middle">IRoomService</text>
+<text class="member" x="2108" y="1311">+ Room: RoomModel</text>
+<text class="member" x="2108" y="1360">+ CreateRoomAsync()</text>
+<text class="member" x="2108" y="1385">+ JoinRoomAsync()</text>
+<text class="member" x="2108" y="1410">+ StartMatchAsync()</text>
+<rect x="4590" y="1210" width="430" height="220" rx="6" fill="#fef3c7" stroke="#111" stroke-width="2.2"/>
+<rect x="4590" y="1210" width="430" height="72" rx="6" fill="#fef3c7" stroke="none"/>
+<line x1="4590" y1="1282" x2="5020" y2="1282" stroke="#111" stroke-width="1.8"/>
+<line x1="4590" y1="1331" x2="5020" y2="1331" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4805.0" y="1236" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+<text class="className" x="4805.0" y="1266" text-anchor="middle">IUserService</text>
+<text class="member" x="4608" y="1311">+ User: UserModel</text>
+<text class="member" x="4608" y="1360">+ GetUserAsync()</text>
+<text class="member" x="4608" y="1385">+ UpdateUserAsync()</text>
+<text class="member" x="4608" y="1410">+ SearchUsersAsync()</text>
+<rect x="90" y="1680" width="430" height="270" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="90" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="90" y1="1752" x2="520" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="90" y1="1851" x2="520" y2="1851" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="305.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="305.0" y="1736" text-anchor="middle">FirebaseAuthService</text>
+<text class="member" x="108" y="1781">- http: HttpClient</text>
+<text class="member" x="108" y="1806">- firestore: FirestoreService</text>
+<text class="member" x="108" y="1831">- realtime: FirebaseRealtimeService</text>
+<text class="member" x="108" y="1880">+ LoginAsync()</text>
+<text class="member" x="108" y="1905">+ RegisterAsync()</text>
+<text class="member" x="108" y="1930">+ RefreshTokenAsync()</text>
+<rect x="590" y="1680" width="430" height="220" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="590" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="590" y1="1752" x2="1020" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="590" y1="1826" x2="1020" y2="1826" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="805.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="805.0" y="1736" text-anchor="middle">OfflineSyncService</text>
+<text class="member" x="608" y="1781">- storage: ILocalStorageService</text>
+<text class="member" x="608" y="1806">- matchService: FirestoreMatchService</text>
+<text class="member" x="608" y="1855">+ SavePendingMatch()</text>
+<text class="member" x="608" y="1880">+ SyncPendingMatchesAsync()</text>
+<rect x="1090" y="1680" width="430" height="245" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="1090" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="1090" y1="1752" x2="1520" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="1090" y1="1826" x2="1520" y2="1826" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1305.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="1305.0" y="1736" text-anchor="middle">FirestoreGameService</text>
+<text class="member" x="1108" y="1781">- db: FirestoreService</text>
+<text class="member" x="1108" y="1806">- cache: List&lt;GameModel&gt;</text>
+<text class="member" x="1108" y="1855">+ GetAllGamesAsync()</text>
+<text class="member" x="1108" y="1880">+ GetGameAsync()</text>
+<text class="member" x="1108" y="1905">+ SeedBaseGamesAsync()</text>
+<rect x="2090" y="1680" width="430" height="245" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="2090" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="2090" y1="1752" x2="2520" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="2090" y1="1826" x2="2520" y2="1826" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2305.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="2305.0" y="1736" text-anchor="middle">FirestoreRoomService</text>
+<text class="member" x="2108" y="1781">- db: FirestoreService</text>
+<text class="member" x="2108" y="1806">- realtime: FirebaseRealtimeService</text>
+<text class="member" x="2108" y="1855">+ CreateRoomAsync()</text>
+<text class="member" x="2108" y="1880">+ JoinRoomAsync()</text>
+<text class="member" x="2108" y="1905">+ ListenToRoom()</text>
+<rect x="2590" y="1680" width="430" height="245" rx="6" fill="#ccfbf1" stroke="#111" stroke-width="2.2"/>
+<rect x="2590" y="1680" width="430" height="72" rx="6" fill="#ccfbf1" stroke="none"/>
+<line x1="2590" y1="1752" x2="3020" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="2590" y1="1826" x2="3020" y2="1826" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2805.0" y="1706" text-anchor="middle">&lt;&lt;Firebase&gt;&gt;</text>
+<text class="className" x="2805.0" y="1736" text-anchor="middle">FirebaseRealtimeService</text>
+<text class="member" x="2608" y="1781">- http: HttpClient</text>
+<text class="member" x="2608" y="1806">- token: string</text>
+<text class="member" x="2608" y="1855">+ GetAsync&lt;T&gt;()</text>
+<text class="member" x="2608" y="1880">+ SetAsync&lt;T&gt;()</text>
+<text class="member" x="2608" y="1905">+ Listen&lt;T&gt;()</text>
+<rect x="3090" y="1680" width="430" height="220" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="3090" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="3090" y1="1752" x2="3520" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="3090" y1="1801" x2="3520" y2="1801" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3305.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="3305.0" y="1736" text-anchor="middle">FirestoreMatchService</text>
+<text class="member" x="3108" y="1781">- db: FirestoreService</text>
+<text class="member" x="3108" y="1830">+ SaveMatchAsync()</text>
+<text class="member" x="3108" y="1855">+ GetUserMatchesAsync()</text>
+<text class="member" x="3108" y="1880">+ UpdateRankingAsync()</text>
+<rect x="3590" y="1680" width="430" height="220" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="3590" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="3590" y1="1752" x2="4020" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="3590" y1="1801" x2="4020" y2="1801" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3805.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="3805.0" y="1736" text-anchor="middle">FirestoreTournamentService</text>
+<text class="member" x="3608" y="1781">- db: FirestoreService</text>
+<text class="member" x="3608" y="1830">+ CreateTournamentAsync()</text>
+<text class="member" x="3608" y="1855">+ JoinTournamentAsync()</text>
+<text class="member" x="3608" y="1880">+ StartTournamentAsync()</text>
+<rect x="4090" y="1680" width="430" height="245" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="4090" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="4090" y1="1752" x2="4520" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="4090" y1="1826" x2="4520" y2="1826" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4305.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="4305.0" y="1736" text-anchor="middle">LocalStorageService</text>
+<text class="member" x="4108" y="1781">+ Preferences</text>
+<text class="member" x="4108" y="1806">+ SecureStorage</text>
+<text class="member" x="4108" y="1855">+ Set&lt;T&gt;()</text>
+<text class="member" x="4108" y="1880">+ Get&lt;T&gt;()</text>
+<text class="member" x="4108" y="1905">+ Clear()</text>
+<rect x="4590" y="1680" width="430" height="220" rx="6" fill="#dcfce7" stroke="#111" stroke-width="2.2"/>
+<rect x="4590" y="1680" width="430" height="72" rx="6" fill="#dcfce7" stroke="none"/>
+<line x1="4590" y1="1752" x2="5020" y2="1752" stroke="#111" stroke-width="1.8"/>
+<line x1="4590" y1="1801" x2="5020" y2="1801" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4805.0" y="1706" text-anchor="middle">&lt;&lt;Data Service&gt;&gt;</text>
+<text class="className" x="4805.0" y="1736" text-anchor="middle">FirestoreUserService</text>
+<text class="member" x="4608" y="1781">- db: FirestoreService</text>
+<text class="member" x="4608" y="1830">+ GetUserAsync()</text>
+<text class="member" x="4608" y="1855">+ UpdateUserAsync()</text>
+<text class="member" x="4608" y="1880">+ SearchUsersAsync()</text>
+<rect x="1590" y="2190" width="520" height="270" rx="6" fill="#ccfbf1" stroke="#111" stroke-width="2.2"/>
+<rect x="1590" y="2190" width="520" height="72" rx="6" fill="#ccfbf1" stroke="none"/>
+<line x1="1590" y1="2262" x2="2110" y2="2262" stroke="#111" stroke-width="1.8"/>
+<line x1="1590" y1="2361" x2="2110" y2="2361" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1850.0" y="2216" text-anchor="middle">&lt;&lt;Firebase Access&gt;&gt;</text>
+<text class="className" x="1850.0" y="2246" text-anchor="middle">FirestoreService</text>
+<text class="member" x="1608" y="2291">- http: HttpClient</text>
+<text class="member" x="1608" y="2316">- projectId: string</text>
+<text class="member" x="1608" y="2341">- token: string</text>
+<text class="member" x="1608" y="2390">+ GetAsync&lt;T&gt;()</text>
+<text class="member" x="1608" y="2415">+ SetAsync&lt;T&gt;()</text>
+<text class="member" x="1608" y="2440">+ QueryAsync&lt;T&gt;()</text>
+<rect x="4090" y="2190" width="430" height="220" rx="6" fill="#ccfbf1" stroke="#111" stroke-width="2.2"/>
+<rect x="4090" y="2190" width="430" height="72" rx="6" fill="#ccfbf1" stroke="none"/>
+<line x1="4090" y1="2262" x2="4520" y2="2262" stroke="#111" stroke-width="1.8"/>
+<line x1="4090" y1="2336" x2="4520" y2="2336" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4305.0" y="2216" text-anchor="middle">&lt;&lt;Firebase Storage&gt;&gt;</text>
+<text class="className" x="4305.0" y="2246" text-anchor="middle">FirebaseStorageService</text>
+<text class="member" x="4108" y="2291">- http: HttpClient</text>
+<text class="member" x="4108" y="2316">- token: string</text>
+<text class="member" x="4108" y="2365">+ UploadImageAsync()</text>
+<text class="member" x="4108" y="2390">+ DeleteFileAsync()</text>
+<rect x="590" y="2690" width="430" height="220" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="590" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="590" y1="2762" x2="1020" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="590" y1="2861" x2="1020" y2="2861" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="805.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="805.0" y="2746" text-anchor="middle">AchievementModel</text>
+<text class="member" x="608" y="2791">+ Id: string</text>
+<text class="member" x="608" y="2816">+ Title: string</text>
+<text class="member" x="608" y="2841">+ Description: string</text>
+<text class="member" x="608" y="2890">+ UserAchievementModel</text>
+<rect x="1090" y="2690" width="430" height="270" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="1090" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="1090" y1="2762" x2="1520" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="1090" y1="2886" x2="1520" y2="2886" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="1305.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="1305.0" y="2746" text-anchor="middle">GameModel</text>
+<text class="member" x="1108" y="2791">+ Id: string</text>
+<text class="member" x="1108" y="2816">+ Name: string</text>
+<text class="member" x="1108" y="2841">+ Category: string</text>
+<text class="member" x="1108" y="2866">+ SupportsOnline: bool</text>
+<text class="member" x="1108" y="2915">+ MinPlayers</text>
+<text class="member" x="1108" y="2940">+ MaxPlayers</text>
+<rect x="2090" y="2690" width="430" height="270" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="2090" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="2090" y1="2762" x2="2520" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="2090" y1="2886" x2="2520" y2="2886" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="2305.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="2305.0" y="2746" text-anchor="middle">RoomModel</text>
+<text class="member" x="2108" y="2791">+ Id: string</text>
+<text class="member" x="2108" y="2816">+ Code: string</text>
+<text class="member" x="2108" y="2841">+ Status: string</text>
+<text class="member" x="2108" y="2866">+ Participants: List</text>
+<text class="member" x="2108" y="2915">+ GameId</text>
+<text class="member" x="2108" y="2940">+ OwnerId</text>
+<rect x="3090" y="2690" width="430" height="270" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="3090" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="3090" y1="2762" x2="3520" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="3090" y1="2886" x2="3520" y2="2886" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3305.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="3305.0" y="2746" text-anchor="middle">MatchModel</text>
+<text class="member" x="3108" y="2791">+ Id: string</text>
+<text class="member" x="3108" y="2816">+ GameId: string</text>
+<text class="member" x="3108" y="2841">+ Players: List</text>
+<text class="member" x="3108" y="2866">+ Result: string</text>
+<text class="member" x="3108" y="2915">+ WinnerId</text>
+<text class="member" x="3108" y="2940">+ CreatedAt</text>
+<rect x="3590" y="2690" width="430" height="270" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="3590" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="3590" y1="2762" x2="4020" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="3590" y1="2886" x2="4020" y2="2886" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="3805.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="3805.0" y="2746" text-anchor="middle">TournamentModel</text>
+<text class="member" x="3608" y="2791">+ Id: string</text>
+<text class="member" x="3608" y="2816">+ Name: string</text>
+<text class="member" x="3608" y="2841">+ Status: string</text>
+<text class="member" x="3608" y="2866">+ Participants: List</text>
+<text class="member" x="3608" y="2915">+ Rounds</text>
+<text class="member" x="3608" y="2940">+ GameIds</text>
+<rect x="4090" y="2690" width="430" height="245" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="4090" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="4090" y1="2762" x2="4520" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="4090" y1="2861" x2="4520" y2="2861" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4305.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="4305.0" y="2746" text-anchor="middle">RankingModel</text>
+<text class="member" x="4108" y="2791">+ Id: string</text>
+<text class="member" x="4108" y="2816">+ Type: string</text>
+<text class="member" x="4108" y="2841">+ Users: List</text>
+<text class="member" x="4108" y="2890">+ Points</text>
+<text class="member" x="4108" y="2915">+ Position</text>
+<rect x="4590" y="2690" width="430" height="295" rx="6" fill="#ede9fe" stroke="#111" stroke-width="2.2"/>
+<rect x="4590" y="2690" width="430" height="72" rx="6" fill="#ede9fe" stroke="none"/>
+<line x1="4590" y1="2762" x2="5020" y2="2762" stroke="#111" stroke-width="1.8"/>
+<line x1="4590" y1="2886" x2="5020" y2="2886" stroke="#111" stroke-width="1.8"/>
+<text class="stereo" x="4805.0" y="2716" text-anchor="middle">&lt;&lt;Model&gt;&gt;</text>
+<text class="className" x="4805.0" y="2746" text-anchor="middle">UserModel</text>
+<text class="member" x="4608" y="2791">+ Uid: string</text>
+<text class="member" x="4608" y="2816">+ Username: string</text>
+<text class="member" x="4608" y="2841">+ Role: string</text>
+<text class="member" x="4608" y="2866">+ Xp: int</text>
+<text class="member" x="4608" y="2915">+ Wins</text>
+<text class="member" x="4608" y="2940">+ Losses</text>
+<text class="member" x="4608" y="2965">+ FavoriteGames</text>
+<rect x="4100" y="37" width="1000" height="112" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M 4135 72 L 4285 72" stroke="#111" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text class="rel" x="4305" y="77">asociación directa</text>
+<path d="M 4530 72 L 4680 72" stroke="#111" stroke-width="2.4" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<text class="rel" x="4700" y="77">dependencia / uso</text>
+<path d="M 4135 120 L 4285 120" stroke="#111" stroke-width="2.4" stroke-dasharray="9 7" marker-end="url(#triangle)"/>
+<text class="rel" x="4305" y="125">implementa interfaz</text>
+<text class="rel" x="4530" y="125">MVVM: View → ViewModel → Service → Model</text>
+</svg>

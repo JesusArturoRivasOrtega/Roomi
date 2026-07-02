@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Roomi.Presentation.Auth.Views.SplashPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid RowDefinitions="*,Auto,*" Padding="28">
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="18"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+
+            <Border Style="{StaticResource PosterFrame}"
+                    WidthRequest="154"
+                    HeightRequest="154"
+                    HorizontalOptions="Center">
+                <Image Source="roomi_logo.png" Aspect="AspectFill"/>
+            </Border>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Roomi"
+                       Style="{StaticResource TitleLarge}"
+                       FontSize="32"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="Juega. Compite. Domina."
+                       Style="{StaticResource BodyText}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="True"
+                               Color="{StaticResource AccentCyan}"
+                               WidthRequest="38"
+                               HeightRequest="38"
+                               HorizontalOptions="Center"
+                               Margin="0,14,0,0"/>
+        </VerticalStackLayout>
+
+        <Label Grid.Row="2"
+               Text="v1.0.0"
+               Style="{StaticResource Caption}"
+               HorizontalOptions="Center"
+               VerticalOptions="End"
+               Margin="0,0,0,14"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Core surfaces -->
+    <Color x:Key="BackgroundDark">#090B10</Color>
+    <Color x:Key="BackgroundCard">#111620</Color>
+    <Color x:Key="BackgroundElevated">#171D29</Color>
+    <Color x:Key="BackgroundSurface">#202838</Color>
+    <Color x:Key="BackgroundSoft">#263144</Color>
+
+    <!-- Game-forward accents -->
+    <Color x:Key="AccentPurple">#8B5CF6</Color>
+    <Color x:Key="AccentPurpleLight">#C084FC</Color>
+    <Color x:Key="AccentIndigo">#4F46E5</Color>
+    <Color x:Key="AccentBlue">#38BDF8</Color>
+    <Color x:Key="AccentCyan">#22D3EE</Color>
+    <Color x:Key="AccentGreen">#34D399</Color>
+    <Color x:Key="AccentMint">#7DD3FC</Color>
+    <Color x:Key="AccentYellow">#FBBF24</Color>
+    <Color x:Key="AccentOrange">#FB923C</Color>
+    <Color x:Key="AccentCoral">#FB7185</Color>
+    <Color x:Key="AccentRed">#EF4444</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#F8FAFC</Color>
+    <Color x:Key="TextSecondary">#AAB4C4</Color>
+    <Color x:Key="TextMuted">#667085</Color>
+    <Color x:Key="TextAccent">#C084FC</Color>
+    <Color x:Key="TextOnLight">#121826</Color>
+
+    <!-- Status -->
+    <Color x:Key="Success">#22C55E</Color>
+    <Color x:Key="Error">#EF4444</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="Info">#38BDF8</Color>
+
+    <!-- Borders and overlays -->
+    <Color x:Key="Border">#2C3648</Color>
+    <Color x:Key="BorderAccent">#8B5CF6</Color>
+    <Color x:Key="Overlay">#B0000000</Color>
+    <Color x:Key="OverlayLight">#70000000</Color>
+    <Color x:Key="GlassStroke">#33FFFFFF</Color>
+
+    <!-- Game identity colors -->
+    <Color x:Key="GameGato">#38BDF8</Color>
+    <Color x:Key="GameTimbiriche">#A855F7</Color>
+    <Color x:Key="GameMemorama">#10B981</Color>
+    <Color x:Key="GameFlappy">#F59E0B</Color>
+    <Color x:Key="GameTanks">#EF4444</Color>
+
+    <!-- Buttons -->
+    <Color x:Key="ButtonPrimary">#8B5CF6</Color>
+    <Color x:Key="ButtonPrimaryPressed">#7C3AED</Color>
+    <Color x:Key="ButtonSecondary">#202838</Color>
+    <Color x:Key="ButtonDanger">#EF4444</Color>
+    <Color x:Key="ButtonDangerPressed">#DC2626</Color>
+
+</ResourceDictionary>

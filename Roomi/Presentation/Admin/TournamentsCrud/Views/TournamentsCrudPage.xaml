@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Admin.TournamentsCrud.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Admin.TournamentsCrud.Views.TournamentsCrudPage"
+             x:DataType="vm:TournamentsCrudViewModel"
+             x:Name="TournamentsCrudRoot"
+             Title="Torneos"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*"
+              Padding="16,10"
+              RowSpacing="12"
+              IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}">
+            <Border BackgroundColor="{StaticResource BackgroundCard}"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Padding="14">
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="10">
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            WidthRequest="52"
+                            HeightRequest="52">
+                        <Image Source="admin_icon_tournaments.png" Aspect="AspectFill"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Torneos" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Editar nombre, reglas, fechas y visibilidad."
+                               Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Actualizar"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1"
+                    BackgroundColor="{StaticResource BackgroundSurface}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8">
+                <Grid ColumnDefinitions="Auto,*,Auto" HeightRequest="52">
+                    <Label Text="Buscar"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center"
+                           Margin="14,0,0,0"/>
+                    <Entry Grid.Column="1"
+                           Text="{Binding SearchText}"
+                           Placeholder="Nombre del torneo"
+                           PlaceholderColor="{StaticResource TextSecondary}"
+                           TextColor="{StaticResource TextPrimary}"
+                           BackgroundColor="Transparent"
+                           FontSize="14"
+                           Margin="12,0"/>
+                    <ActivityIndicator Grid.Column="2"
+                                       IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       WidthRequest="24"
+                                       HeightRequest="24"
+                                       Margin="0,0,14,0"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2">
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   VerticalOptions="Center"/>
+
+                <CollectionView ItemsSource="{Binding Tournaments}"
+                                SelectionMode="None"
+                                ItemSizingStrategy="MeasureFirstItem"
+                                IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:TournamentModel">
+                            <Border BackgroundColor="{StaticResource BackgroundCard}"
+                                    Stroke="{StaticResource Border}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    Margin="0,0,0,12"
+                                    Padding="14">
+                                <VerticalStackLayout Spacing="12">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label Text="{Binding Name}" Style="{StaticResource BodyTextBold}" FontSize="16"/>
+                                            <HorizontalStackLayout Spacing="8">
+                                                <Border Padding="8,3"
+                                                        StrokeThickness="0"
+                                                        StrokeShape="RoundRectangle 8"
+                                                        BackgroundColor="{Binding StatusColor}">
+                                                    <Label Text="{Binding StatusDisplay}"
+                                                           FontSize="11"
+                                                           FontAttributes="Bold"
+                                                           TextColor="White"/>
+                                                </Border>
+                                                <Label Text="{Binding StartDate, StringFormat='{0:dd/MM/yyyy}'}"
+                                                       Style="{StaticResource Caption}"
+                                                       VerticalOptions="Center"/>
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                        <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                            <Button Text="Editar"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    HeightRequest="38"
+                                                    WidthRequest="76"
+                                                    FontSize="12"
+                                                    Command="{Binding BindingContext.EditCommand, Source={x:Reference TournamentsCrudRoot}}"
+                                                    CommandParameter="{Binding .}"/>
+                                            <Button Text="Eliminar"
+                                                    Style="{StaticResource DangerButton}"
+                                                    HeightRequest="38"
+                                                    WidthRequest="82"
+                                                    FontSize="12"
+                                                    Command="{Binding BindingContext.DeleteCommand, Source={x:Reference TournamentsCrudRoot}}"
+                                                    CommandParameter="{Binding .}"/>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                        <Border BackgroundColor="{StaticResource BackgroundElevated}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="10,8">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="Participantes" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                                                <Label Text="{Binding ParticipantCount}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}"/>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                        <Border Grid.Column="1"
+                                                BackgroundColor="{StaticResource BackgroundElevated}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="10,8">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="Juegos" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                                                <Label Text="{Binding GamesIncluded.Count}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource AccentPurple}"/>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                        <Border Grid.Column="2"
+                                                BackgroundColor="{StaticResource BackgroundElevated}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="10,8">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="Visible" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                                                <Label Text="{Binding VisibilityActionText}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource AccentCyan}"/>
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </Grid>
+
+                                    <Label Text="{Binding GameDisplay}" Style="{StaticResource Caption}" MaxLines="2"/>
+
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                        <Button Text="Iniciar"
+                                                Style="{StaticResource PrimaryButton}"
+                                                HeightRequest="40"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.StartTournamentCommand, Source={x:Reference TournamentsCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                        <Button Grid.Column="1"
+                                                Text="Pausar"
+                                                Style="{StaticResource SecondaryButton}"
+                                                HeightRequest="40"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.PauseTournamentCommand, Source={x:Reference TournamentsCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                        <Button Grid.Column="2"
+                                                Text="Finalizar"
+                                                Style="{StaticResource GhostButton}"
+                                                HeightRequest="40"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.FinishTournamentCommand, Source={x:Reference TournamentsCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                    </Grid>
+
+                                    <Button Text="{Binding VisibilityActionText}"
+                                            Style="{StaticResource SecondaryButton}"
+                                            HeightRequest="40"
+                                            FontSize="12"
+                                            Command="{Binding BindingContext.ToggleVisibilityCommand, Source={x:Reference TournamentsCrudRoot}}"
+                                            CommandParameter="{Binding .}"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="24" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                            <Image Source="admin_icon_tournaments.png" WidthRequest="72" HeightRequest="72"/>
+                            <Label Text="Sin torneos" Style="{StaticResource BodyTextBold}" HorizontalOptions="Center"/>
+                            <Label Text="Los jugadores crean los torneos desde su panel."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </Grid>
+        </Grid>
+
+        <ScrollView IsVisible="{Binding IsEditing}">
+            <VerticalStackLayout Padding="16" Spacing="14">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Button Text="Volver"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding CancelCommand}"/>
+                    <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                        <Label Text="Editar torneo" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Solo se editan los datos cosméticos del torneo." Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Guardar"
+                            Style="{StaticResource PrimaryButton}"
+                            WidthRequest="108"
+                            Command="{Binding SaveCommand}"/>
+                </Grid>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Título y descripción" Style="{StaticResource BodyTextBold}"/>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Nombre" Style="{StaticResource Caption}"/>
+                            <Entry Text="{Binding EditName}" Placeholder="Nombre del torneo" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Reglas / descripción" Style="{StaticResource Caption}"/>
+                            <Editor Text="{Binding EditRules}"
+                                    Placeholder="Reglas y descripcion visible para los jugadores"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    PlaceholderColor="{StaticResource TextMuted}"
+                                    BackgroundColor="{StaticResource BackgroundSurface}"
+                                    AutoSize="Disabled"
+                                    HeightRequest="120"
+                                    Margin="12,6"/>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Clasificación y privacidad" Style="{StaticResource BodyTextBold}"/>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Categoría" Style="{StaticResource Caption}"/>
+                                <Picker ItemsSource="{Binding CategoryOptions}"
+                                        SelectedItem="{Binding SelectedCategory}"
+                                        ItemDisplayBinding="{Binding Label}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="Privacidad" Style="{StaticResource Caption}"/>
+                                <Picker ItemsSource="{Binding PrivacyOptions}"
+                                        SelectedItem="{Binding SelectedPrivacy}"
+                                        ItemDisplayBinding="{Binding Label}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="14,10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="Visible para jugadores" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Apagado oculta el torneo del listado público." Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1" IsToggled="{Binding EditIsVisible}" OnColor="{StaticResource AccentGreen}"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Cupo y fechas" Style="{StaticResource BodyTextBold}"/>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Máximo de participantes" Style="{StaticResource Caption}"/>
+                            <Entry Text="{Binding EditMaxParticipants}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                        </VerticalStackLayout>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Inicio" Style="{StaticResource Caption}"/>
+                                <DatePicker Date="{Binding EditStartDate}" BackgroundColor="{StaticResource BackgroundSurface}" TextColor="{StaticResource TextPrimary}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="Fin" Style="{StaticResource Caption}"/>
+                                <DatePicker Date="{Binding EditEndDate}" BackgroundColor="{StaticResource BackgroundSurface}" TextColor="{StaticResource TextPrimary}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,18">
+                    <Button Text="Guardar cambios"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SaveCommand}"/>
+                    <Button Grid.Column="1"
+                            Text="Cancelar"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding CancelCommand}"/>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

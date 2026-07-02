@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Roomi.Presentation.Auth.Views.WelcomePage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid RowDefinitions="*,Auto" Padding="20,28,20,28">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="18">
+                <Border x:Name="LogoBorder" Style="{StaticResource PosterFrame}" HeightRequest="330">
+                    <Grid>
+                        <Image Source="hero_arcade_atlas.png" Aspect="AspectFill"/>
+                        <BoxView Color="#A8000000"/>
+                        <VerticalStackLayout Padding="18" VerticalOptions="End" Spacing="10">
+                            <Border BackgroundColor="#3322D3EE"
+                                    Stroke="#5522D3EE"
+                                    StrokeShape="RoundRectangle 18"
+                                    StrokeThickness="1"
+                                    Padding="10,5"
+                                    HorizontalOptions="Start">
+                                <Label Text="Roomi"
+                                       TextColor="{StaticResource AccentCyan}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+                            </Border>
+                            <Label Text="Juega bonito. Compite fuerte."
+                                   FontSize="34"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="Arenas rápidas con ranking, torneos, retos locales y progreso guardado."
+                                   TextColor="#DDE7F5"
+                                   FontSize="14"
+                                   MaxLines="3"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="9" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource AccentCyan}" HorizontalOptions="Center"/>
+                            <Label Text="Juegos pulidos" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="PvP" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" HorizontalOptions="Center"/>
+                            <Label Text="Local y online" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10" Margin="0,16,0,0">
+            <Button Text="Iniciar sesión"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnLoginClicked"/>
+            <Button Text="Crear cuenta"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnRegisterClicked"/>
+            <Button Text="Continuar como invitado"
+                    Style="{StaticResource GhostButton}"
+                    Clicked="OnGuestClicked"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

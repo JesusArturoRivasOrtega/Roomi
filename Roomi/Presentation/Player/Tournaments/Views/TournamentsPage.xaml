@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Tournaments.ViewModels"
+             x:Class="Roomi.Presentation.Player.Tournaments.Views.TournamentsPage"
+             x:DataType="vm:TournamentsViewModel"
+             x:Name="TournamentsRoot"
+             Title="Torneos"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="0,0,8,0">
+            <Label Grid.Column="0" Text="Torneos" Style="{StaticResource TitleSmall}"
+                   VerticalOptions="Center"/>
+            <Button Grid.Column="1" Text="+ Crear"
+                    Style="{StaticResource PrimaryButton}"
+                    HeightRequest="36" FontSize="13"
+                    Command="{Binding CreateTournamentCommand}"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding RefreshCommand}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8,16,32" Spacing="20">
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource AccentPurple}"
+                               HorizontalOptions="Center"/>
+
+            <!-- ── Torneos activos ──────────────────────────── -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="🔥 Torneos activos" Style="{StaticResource TitleSmall}"/>
+
+                <!-- Empty state -->
+                <Border IsVisible="{Binding IsActiveTournamentsEmpty}"
+                        BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 16" StrokeThickness="0"
+                        Padding="24">
+                    <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Label Text="🏆" FontSize="48" HorizontalOptions="Center"/>
+                        <Label Text="No hay torneos activos"
+                               Style="{StaticResource BodyTextBold}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="¡Crea el primero y reúne a tus amigos!"
+                               Style="{StaticResource Caption}"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                        <Button Text="Crear torneo"
+                                Style="{StaticResource PrimaryButton}"
+                                HeightRequest="44"
+                                Command="{Binding CreateTournamentCommand}"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Lista (BindableLayout: correcto dentro de ScrollView) -->
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ActiveTournaments}"
+                                     Spacing="12">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:Object">
+                            <Border Style="{StaticResource CardElevated}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding BindingContext.OpenTournamentCommand, Source={x:Reference TournamentsRoot}}"
+                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0" Text="{Binding Name}"
+                                               Style="{StaticResource TitleSmall}"/>
+                                        <Border Grid.Column="1"
+                                                BackgroundColor="{Binding StatusColor}"
+                                                StrokeShape="RoundRectangle 10"
+                                                StrokeThickness="0" Padding="10,4">
+                                            <Label Text="{Binding StatusDisplay}" TextColor="White"
+                                                   FontSize="11" FontAttributes="Bold"/>
+                                        </Border>
+                                    </Grid>
+                                    <Label Text="{Binding Rules}"
+                                           Style="{StaticResource BodyText}"
+                                           MaxLines="2" LineBreakMode="TailTruncation"/>
+                                    <HorizontalStackLayout Spacing="16">
+                                        <Label Text="{Binding ParticipantCount, StringFormat='👥 {0} participantes'}"
+                                               Style="{StaticResource Caption}"/>
+                                        <Label Text="{Binding TypeDisplay, StringFormat='🏷️ {0}'}"
+                                               Style="{StaticResource Caption}"/>
+                                    </HorizontalStackLayout>
+                                    <Button Text="Unirse al torneo"
+                                            Style="{StaticResource PrimaryButton}"
+                                            HeightRequest="44"
+                                            Command="{Binding BindingContext.OpenTournamentCommand, Source={x:Reference TournamentsRoot}}"
+                                            CommandParameter="{Binding .}"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- ── Torneos pasados ─────────────────────────── -->
+            <VerticalStackLayout Spacing="12"
+                IsVisible="{Binding PastTournaments.Count, Converter={StaticResource CountToBoolConverter}}">
+                <Label Text="📜 Historial" Style="{StaticResource TitleSmall}"/>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding PastTournaments}"
+                                     Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:Object">
+                            <Border Style="{StaticResource Card}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Name}"
+                                               Style="{StaticResource BodyTextBold}"/>
+                                        <Label Text="{Binding ParticipantCount, StringFormat='{0} participantes'}"
+                                               Style="{StaticResource Caption}"/>
+                                    </VerticalStackLayout>
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="{StaticResource BackgroundSurface}"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="0" Padding="8,4"
+                                            VerticalOptions="Center">
+                                        <Label Text="Finalizado"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </RefreshView>
+</ContentPage>

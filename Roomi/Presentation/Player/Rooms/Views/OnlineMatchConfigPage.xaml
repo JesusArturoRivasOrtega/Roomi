@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Rooms.ViewModels"
+             x:Class="Roomi.Presentation.Player.Rooms.Views.OnlineMatchConfigPage"
+             x:DataType="vm:OnlineMatchConfigViewModel"
+             Title="Partida en línea"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="{Binding GameName}" Style="{StaticResource TitleLarge}"
+                   HorizontalOptions="Center" Margin="0,10,0,0"/>
+
+            <!-- Tab toggle -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Crear sala" Clicked="OnCreateTabClicked"
+                        Style="{StaticResource PrimaryButton}"/>
+                <Button Grid.Column="1" Text="Unirse" Clicked="OnJoinTabClicked"
+                        Style="{StaticResource GhostButton}"/>
+            </Grid>
+
+            <!-- Create section -->
+            <Border Style="{StaticResource Card}" IsVisible="{Binding IsCreating}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🌐 Nueva sala" Style="{StaticResource TitleMedium}"/>
+                    <Label Text="Máximo de jugadores" Style="{StaticResource Caption}"/>
+                    <Picker ItemsSource="{Binding PlayerOptions}"
+                            SelectedItem="{Binding MaxPlayers}"
+                            TextColor="{StaticResource TextPrimary}"
+                            BackgroundColor="{StaticResource BackgroundSurface}"/>
+                    <Button Text="🌐 Crear sala" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding CreateRoomCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource AccentPurple}"
+                                       IsVisible="{Binding IsBusy}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Join section -->
+            <Border Style="{StaticResource Card}"
+                    IsVisible="{Binding IsCreating, Converter={StaticResource InverseBoolConverter}}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🔗 Unirse a sala" Style="{StaticResource TitleMedium}"/>
+                    <Label Text="Código de sala" Style="{StaticResource Caption}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{StaticResource Border}">
+                        <Entry Text="{Binding JoinCode}" Placeholder="ABC123"
+                               Style="{StaticResource GameInput}" BackgroundColor="Transparent"
+                               Keyboard="Text"
+                               MaxLength="6"/>
+                    </Border>
+                    <Button Text="🔗 Unirse" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding JoinRoomCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource AccentPurple}"
+                                       IsVisible="{Binding IsBusy}"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

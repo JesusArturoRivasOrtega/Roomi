@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Ranking.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Ranking.Views.RankingPage"
+             x:DataType="vm:RankingViewModel"
+             x:Name="RankingRoot"
+             Title="Ranking"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding RefreshCommand}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16,8">
+
+        <!-- Filtros -->
+        <CollectionView Grid.Row="0" ItemsSource="{Binding Filters}"
+                        ItemsLayout="HorizontalList" HeightRequest="44" Margin="0,0,0,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Border Margin="0,0,8,0" Padding="16,8"
+                            StrokeShape="RoundRectangle 20" StrokeThickness="0"
+                            BackgroundColor="{StaticResource BackgroundSurface}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding BindingContext.SelectFilterCommand, Source={x:Reference RankingRoot}}"
+                                CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+                        <Label Text="{Binding .}" FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" HorizontalOptions="Center"/>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Top 3 podio -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <!-- 2do lugar -->
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center"
+                                     VerticalOptions="End"
+                                     IsVisible="{Binding HasSecond}">
+                    <Grid WidthRequest="42" HeightRequest="42" HorizontalOptions="Center">
+                        <Image Source="{Binding SecondPlace.AvatarImage}"
+                               Aspect="AspectFill"
+                               IsVisible="{Binding SecondPlace.HasImageAvatar}"/>
+                        <Label Text="{Binding SecondPlace.AvatarText}" FontSize="28"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               IsVisible="{Binding SecondPlace.HasImageAvatar, Converter={StaticResource InverseBoolConverter}}"/>
+                    </Grid>
+                    <Label Text="{Binding SecondPlace.Username}" Style="{StaticResource Caption}"
+                           HorizontalOptions="Center" LineBreakMode="TailTruncation"/>
+                    <Border BackgroundColor="#C0C0C0"
+                            StrokeShape="RoundRectangle 10" StrokeThickness="0"
+                            HeightRequest="70">
+                        <Label Text="🥈" FontSize="32"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- 1er lugar -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center"
+                                     IsVisible="{Binding HasFirst}">
+                    <Label Text="👑" FontSize="24" HorizontalOptions="Center"/>
+                    <Grid WidthRequest="52" HeightRequest="52" HorizontalOptions="Center">
+                        <Image Source="{Binding FirstPlace.AvatarImage}"
+                               Aspect="AspectFill"
+                               IsVisible="{Binding FirstPlace.HasImageAvatar}"/>
+                        <Label Text="{Binding FirstPlace.AvatarText}" FontSize="36"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               IsVisible="{Binding FirstPlace.HasImageAvatar, Converter={StaticResource InverseBoolConverter}}"/>
+                    </Grid>
+                    <Label Text="{Binding FirstPlace.Username}" Style="{StaticResource BodyTextBold}"
+                           HorizontalOptions="Center" LineBreakMode="TailTruncation"/>
+                    <Border BackgroundColor="#FFD700"
+                            StrokeShape="RoundRectangle 10" StrokeThickness="0"
+                            HeightRequest="100">
+                        <Label Text="🥇" FontSize="42"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- 3er lugar -->
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center"
+                                     VerticalOptions="End"
+                                     IsVisible="{Binding HasThird}">
+                    <Grid WidthRequest="38" HeightRequest="38" HorizontalOptions="Center">
+                        <Image Source="{Binding ThirdPlace.AvatarImage}"
+                               Aspect="AspectFill"
+                               IsVisible="{Binding ThirdPlace.HasImageAvatar}"/>
+                        <Label Text="{Binding ThirdPlace.AvatarText}" FontSize="24"
+                               HorizontalOptions="Center" VerticalOptions="Center"
+                               IsVisible="{Binding ThirdPlace.HasImageAvatar, Converter={StaticResource InverseBoolConverter}}"/>
+                    </Grid>
+                    <Label Text="{Binding ThirdPlace.Username}" Style="{StaticResource Caption}"
+                           HorizontalOptions="Center" LineBreakMode="TailTruncation"/>
+                    <Border BackgroundColor="#CD7F32"
+                            StrokeShape="RoundRectangle 10" StrokeThickness="0"
+                            HeightRequest="55">
+                        <Label Text="🥉" FontSize="28"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Lista completa -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding RankingUsers}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:RankingUserModel">
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                            <!-- Posición -->
+                            <Label Grid.Column="0"
+                                   Text="{Binding Position, StringFormat='#{0}'}"
+                                   FontAttributes="Bold" FontSize="16"
+                                   TextColor="{StaticResource AccentPurple}"
+                                   WidthRequest="40" VerticalOptions="Center"/>
+                            <!-- Avatar -->
+                            <Grid Grid.Column="1"
+                                  WidthRequest="38"
+                                  HeightRequest="38"
+                                  VerticalOptions="Center"
+                                  Margin="4,0,10,0">
+                                <Image Source="{Binding AvatarImage}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding HasImageAvatar}"/>
+                                <Label Text="{Binding AvatarText}"
+                                       FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       IsVisible="{Binding HasImageAvatar, Converter={StaticResource InverseBoolConverter}}"/>
+                            </Grid>
+                            <!-- Nombre y stats -->
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                                <Label Text="{Binding Username}" Style="{StaticResource BodyTextBold}"/>
+                                <Label Text="{Binding WinRate, StringFormat='{0}% victorias'}"
+                                       Style="{StaticResource Caption}"/>
+                            </VerticalStackLayout>
+                            <!-- Puntos -->
+                            <Label Grid.Column="3"
+                                   Text="{Binding Points, StringFormat='{0} pts'}"
+                                   FontAttributes="Bold" FontSize="14"
+                                   TextColor="{StaticResource AccentGreen}"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                     Spacing="12" Padding="20">
+                    <Label Text="📊" FontSize="48" HorizontalOptions="Center"/>
+                    <Label Text="No hay datos de ranking aún"
+                           Style="{StaticResource BodyText}" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+    </RefreshView>
+</ContentPage>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Roomi.Presentation.Shared.Converters"
+             x:Class="Roomi.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters globales -->
+            <converters:NullToBoolConverter x:Key="NullToBoolConverter"/>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:CountToBoolConverter x:Key="CountToBoolConverter"/>
+            <converters:Base64ImageSourceConverter x:Key="Base64ImageSourceConverter"/>
+            <converters:NullToBorderConverter x:Key="NullToBorderConverter"/>
+            <converters:IndexColorConverter x:Key="IndexColorConverter"/>
+            <converters:CardStateColorConverter x:Key="CardStateColorConverter"/>
+            <converters:SymbolColorConverter x:Key="SymbolColorConverter"/>
+            <converters:HpProgressConverter x:Key="HpProgressConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

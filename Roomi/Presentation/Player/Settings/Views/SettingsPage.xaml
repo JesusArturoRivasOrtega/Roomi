@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Settings.ViewModels"
+             x:Class="Roomi.Presentation.Player.Settings.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Configuración"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <!-- Audio -->
+            <Label Text="Audio" Style="{StaticResource Caption}"
+                   TextColor="{StaticResource AccentPurple}" Margin="4,12,4,4"/>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="0">
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="🔊 Sonidos" Style="{StaticResource BodyText}" VerticalOptions="Center"/>
+                        <Switch Grid.Column="1" IsToggled="{Binding SoundEnabled}"
+                                OnColor="{StaticResource AccentPurple}"/>
+                    </Grid>
+                    <BoxView Style="{StaticResource Divider}"/>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="📳 Vibración" Style="{StaticResource BodyText}" VerticalOptions="Center"/>
+                        <Switch Grid.Column="1" IsToggled="{Binding VibrationEnabled}"
+                                OnColor="{StaticResource AccentPurple}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Notifications -->
+            <Label Text="Notificaciones" Style="{StaticResource Caption}"
+                   TextColor="{StaticResource AccentPurple}" Margin="4,12,4,4"/>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                    <Label Text="🔔 Notificaciones push" Style="{StaticResource BodyText}"
+                           VerticalOptions="Center"/>
+                    <Switch Grid.Column="1" IsToggled="{Binding NotificationsEnabled}"
+                            OnColor="{StaticResource AccentPurple}"/>
+                </Grid>
+            </Border>
+
+            <!-- Language -->
+            <Label Text="Idioma" Style="{StaticResource Caption}"
+                   TextColor="{StaticResource AccentPurple}" Margin="4,12,4,4"/>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="🌐 Idioma" Style="{StaticResource BodyText}" VerticalOptions="Center"/>
+                    <Picker Grid.Column="1" ItemsSource="{Binding Languages}"
+                            SelectedItem="{Binding SelectedLanguage}"
+                            TextColor="{StaticResource TextPrimary}"
+                            BackgroundColor="Transparent"/>
+                </Grid>
+            </Border>
+
+            <!-- Info -->
+            <Label Text="Información" Style="{StaticResource Caption}"
+                   TextColor="{StaticResource AccentPurple}" Margin="4,12,4,4"/>
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                    <Label Text="📦 Versión" Style="{StaticResource BodyText}" VerticalOptions="Center"/>
+                    <Label Grid.Column="1" Text="{Binding AppVersion}"
+                           Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Account -->
+            <Label Text="Cuenta" Style="{StaticResource Caption}"
+                   TextColor="{StaticResource AccentPurple}" Margin="4,12,4,4"/>
+            <Button Text="Cerrar Sesión" Style="{StaticResource DangerButton}"
+                    Command="{Binding LogoutCommand}"/>
+            <Button Text="Eliminar Cuenta" Style="{StaticResource GhostButton}"
+                    Command="{Binding DeleteAccountCommand}"
+                    TextColor="{StaticResource Error}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Auth.ViewModels"
+             x:Class="Roomi.Presentation.Auth.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,56,28,32" Spacing="0">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="16" Margin="0,0,0,36">
+                <Border x:Name="LogoBorder"
+                        BackgroundColor="Transparent"
+                        StrokeShape="RoundRectangle 20" StrokeThickness="0"
+                        WidthRequest="72" HeightRequest="72"
+                        HorizontalOptions="Center">
+                    <Image Source="roomi_logo.png"
+                           Aspect="AspectFill"/>
+                </Border>
+                <Label Text="¡Bienvenido de vuelta!"
+                       Style="{StaticResource TitleMedium}"
+                       HorizontalOptions="Center"/>
+                <Label Text="Inicia sesión para continuar jugando"
+                       Style="{StaticResource BodyText}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Form -->
+            <VerticalStackLayout Spacing="16">
+
+                <!-- Email -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Correo electrónico" Style="{StaticResource BodyTextBold}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="{Binding EmailError, Converter={StaticResource NullToBorderConverter}}">
+                        <Entry Placeholder="tu@email.com"
+                               Style="{StaticResource GameInput}"
+                               Text="{Binding Email}"
+                               Keyboard="Email"
+                               BackgroundColor="Transparent"/>
+                    </Border>
+                    <Label Text="{Binding EmailError}"
+                           TextColor="{StaticResource Error}"
+                           FontSize="12"
+                           IsVisible="{Binding EmailError, Converter={StaticResource NullToBoolConverter}}"/>
+                </VerticalStackLayout>
+
+                <!-- Password -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Contraseña" Style="{StaticResource BodyTextBold}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="{Binding PasswordError, Converter={StaticResource NullToBorderConverter}}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry Grid.Column="0"
+                                   Placeholder="••••••••"
+                                   Style="{StaticResource GameInput}"
+                                   Text="{Binding Password}"
+                                   IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InverseBoolConverter}}"
+                                   BackgroundColor="Transparent"/>
+                            <ImageButton Grid.Column="1"
+                                         Source="eye_icon"
+                                         WidthRequest="24" HeightRequest="24"
+                                         Margin="0,0,12,0"
+                                         VerticalOptions="Center"
+                                         Command="{Binding TogglePasswordVisibilityCommand}"/>
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding PasswordError}"
+                           TextColor="{StaticResource Error}"
+                           FontSize="12"
+                           IsVisible="{Binding PasswordError, Converter={StaticResource NullToBoolConverter}}"/>
+                </VerticalStackLayout>
+
+                <!-- Forgot password -->
+                <Label Text="¿Olvidaste tu contraseña?"
+                       TextColor="{StaticResource AccentPurple}"
+                       FontSize="13"
+                       HorizontalOptions="End">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToForgotPasswordCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <!-- Error general -->
+                <Border BackgroundColor="#1FEF4444"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0"
+                        Padding="12,8"
+                        IsVisible="{Binding GeneralError, Converter={StaticResource NullToBoolConverter}}">
+                    <Label Text="{Binding GeneralError}"
+                           TextColor="{StaticResource Error}"
+                           FontSize="13"
+                           HorizontalOptions="Center"/>
+                </Border>
+
+                <!-- Login button -->
+                <Button Text="Iniciar sesión"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding LoginCommand}"
+                        Margin="0,8,0,0"/>
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource AccentPurple}"
+                                   HorizontalOptions="Center"/>
+
+                <!-- Register link -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4" Margin="0,16,0,0">
+                    <Label Text="¿No tienes cuenta?" Style="{StaticResource BodyText}"/>
+                    <Label Text="Regístrate aquí"
+                           TextColor="{StaticResource AccentPurple}"
+                           FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToRegisterCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Admin.Dashboard.ViewModels"
+             x:Class="Roomi.Presentation.Admin.Dashboard.Views.AdminDashboardPage"
+             x:DataType="vm:AdminDashboardViewModel"
+             Title="Panel admin"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="True">
+
+    <ScrollView>
+            <VerticalStackLayout Padding="16,10,16,28" Spacing="18">
+                <Border BackgroundColor="{StaticResource BackgroundCard}"
+                        Stroke="{StaticResource Border}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Padding="14">
+                    <Grid ColumnDefinitions="58,*,Auto" ColumnSpacing="14">
+                        <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0"
+                                WidthRequest="58"
+                                HeightRequest="58">
+                            <Image Source="admin_icon_panel.png" Aspect="AspectFill"/>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Panel de administrador" Style="{StaticResource TitleSmall}"/>
+                            <Label Text="Control completo de usuarios, juegos y torneos." Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding LastUpdated}" FontSize="10" TextColor="{StaticResource TextSecondary}"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2"
+                                Text="Actualizar"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding RefreshCommand}"
+                                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"/>
+                    </Grid>
+                </Border>
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   HorizontalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <Label Text="Métricas globales" Style="{StaticResource TitleSmall}"/>
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Image Source="admin_icon_users.png" WidthRequest="42" HeightRequest="42" HorizontalOptions="Start"/>
+                                <Label Text="{Binding TotalUsers}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}"/>
+                                <Label Text="Usuarios totales" Style="{StaticResource Caption}"/>
+                                <Label Text="{Binding ActiveUsers, StringFormat='{0} activos'}" FontSize="11" TextColor="{StaticResource AccentGreen}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Image Source="admin_icon_matches.png" WidthRequest="42" HeightRequest="42" HorizontalOptions="Start"/>
+                                <Label Text="{Binding TotalMatches}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}"/>
+                                <Label Text="Partidas jugadas" Style="{StaticResource Caption}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Image Source="admin_icon_games.png" WidthRequest="42" HeightRequest="42" HorizontalOptions="Start"/>
+                                <Label Text="{Binding TotalGames}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource AccentPurple}"/>
+                                <Label Text="Juegos" Style="{StaticResource Caption}"/>
+                                <Label Text="{Binding ActiveGames, StringFormat='{0} activos'}" FontSize="11" TextColor="{StaticResource AccentCyan}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="6">
+                                <Image Source="admin_icon_tournaments.png" WidthRequest="42" HeightRequest="42" HorizontalOptions="Start"/>
+                                <Label Text="{Binding TotalTournaments}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource AccentYellow}"/>
+                                <Label Text="Torneos" Style="{StaticResource Caption}"/>
+                                <Label Text="{Binding ActiveTournaments, StringFormat='{0} activos'}" FontSize="11" TextColor="{StaticResource AccentYellow}"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <FlexLayout BindableLayout.ItemsSource="{Binding QuickStats}"
+                            Direction="Row"
+                            Wrap="Wrap"
+                            AlignItems="Stretch"
+                            JustifyContent="SpaceBetween"
+                            IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdminQuickStat">
+                            <Border BackgroundColor="{StaticResource BackgroundCard}"
+                                    Stroke="{StaticResource Border}"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="10"
+                                    Margin="0,0,8,8"
+                                    WidthRequest="152">
+                                <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                    <Image Source="{Binding IconImage}" WidthRequest="24" HeightRequest="24" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Value}" FontSize="18" FontAttributes="Bold" TextColor="{Binding Color}" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Label}" FontSize="9" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <Label Text="Juegos más jugados" Style="{StaticResource TitleSmall}"/>
+                    <Border BackgroundColor="{StaticResource BackgroundCard}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="14">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding TopGames}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GameStatBar">
+                                    <VerticalStackLayout Spacing="4" Margin="0,4">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <Label Text="{Binding Name}"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource TextPrimary}"
+                                                   VerticalOptions="Center"/>
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding CountLabel}"
+                                                   FontSize="11"
+                                                   TextColor="{StaticResource TextSecondary}"
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                        <Border HeightRequest="10"
+                                                BackgroundColor="{StaticResource BackgroundElevated}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 5">
+                                            <BoxView BackgroundColor="{Binding Color}"
+                                                     HorizontalOptions="Start"
+                                                     WidthRequest="{Binding BarWidthPx}"
+                                                     HeightRequest="10"
+                                                     CornerRadius="5"/>
+                                        </Border>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <Label Text="Módulos de administración" Style="{StaticResource TitleSmall}"/>
+
+                    <Border BackgroundColor="{StaticResource BackgroundCard}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="0">
+                        <VerticalStackLayout Spacing="0">
+                            <Grid ColumnDefinitions="58,*,Auto" Padding="14,12" ColumnSpacing="10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToUsersCommand}"/>
+                                </Grid.GestureRecognizers>
+                                <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" WidthRequest="44" HeightRequest="44">
+                                    <Image Source="admin_icon_users.png" Aspect="AspectFill"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                    <Label Text="Gestionar usuarios" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Editar datos, roles, estado y estadísticas" Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="Abrir" FontSize="12" TextColor="{StaticResource AccentBlue}" VerticalOptions="Center"/>
+                            </Grid>
+                            <BoxView Style="{StaticResource Divider}" Margin="14,0"/>
+
+                            <Grid ColumnDefinitions="58,*,Auto" Padding="14,12" ColumnSpacing="10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToGamesCommand}"/>
+                                </Grid.GestureRecognizers>
+                                <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" WidthRequest="44" HeightRequest="44">
+                                    <Image Source="admin_icon_games.png" Aspect="AspectFill"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                    <Label Text="Gestionar juegos" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Crear, pausar y editar el catálogo" Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="Abrir" FontSize="12" TextColor="{StaticResource AccentPurple}" VerticalOptions="Center"/>
+                            </Grid>
+                            <BoxView Style="{StaticResource Divider}" Margin="14,0"/>
+
+                            <Grid ColumnDefinitions="58,*,Auto" Padding="14,12" ColumnSpacing="10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToTournamentsCommand}"/>
+                                </Grid.GestureRecognizers>
+                                <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" WidthRequest="44" HeightRequest="44">
+                                    <Image Source="admin_icon_tournaments.png" Aspect="AspectFill"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                    <Label Text="Torneos" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Crear, editar, iniciar y finalizar torneos" Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="Abrir" FontSize="12" TextColor="{StaticResource AccentYellow}" VerticalOptions="Center"/>
+                            </Grid>
+                            <BoxView Style="{StaticResource Divider}" Margin="14,0"/>
+
+                            <Grid ColumnDefinitions="58,*,Auto" Padding="14,12" ColumnSpacing="10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToMatchesCommand}"/>
+                                </Grid.GestureRecognizers>
+                                <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" WidthRequest="44" HeightRequest="44">
+                                    <Image Source="admin_icon_matches.png" Aspect="AspectFill"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                    <Label Text="Historial de partidas" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Consultar y corregir resultados" Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="Abrir" FontSize="12" TextColor="{StaticResource AccentGreen}" VerticalOptions="Center"/>
+                            </Grid>
+                            <BoxView Style="{StaticResource Divider}" Margin="14,0"/>
+
+                            <Grid ColumnDefinitions="58,*,Auto" Padding="14,12" ColumnSpacing="10">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding GoToReportsCommand}"/>
+                                </Grid.GestureRecognizers>
+                                <Border BackgroundColor="{StaticResource BackgroundSurface}" StrokeShape="RoundRectangle 8" StrokeThickness="0" WidthRequest="44" HeightRequest="44">
+                                    <Image Source="admin_icon_reports.png" Aspect="AspectFill"/>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                    <Label Text="Reportes y estadísticas" Style="{StaticResource BodyTextBold}"/>
+                                    <Label Text="Rankings, actividad y análisis" Style="{StaticResource Caption}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="Abrir" FontSize="12" TextColor="{StaticResource AccentCyan}" VerticalOptions="Center"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Button Text="Cerrar sesión"
+                        Style="{StaticResource DangerButton}"
+                        Margin="0,8,0,0"
+                        Command="{Binding LogoutCommand}"/>
+            </VerticalStackLayout>
+        </ScrollView>
+</ContentPage>

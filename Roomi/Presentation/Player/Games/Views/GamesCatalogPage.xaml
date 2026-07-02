@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Games.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Games.Views.GamesCatalogPage"
+             x:DataType="vm:GamesCatalogViewModel"
+             x:Name="CatalogRoot"
+             Title="Juegos"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding RefreshCommand}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16,12,16,0" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Elige tu arena" Style="{StaticResource TitleLarge}"/>
+            <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Padding="0">
+                <Grid ColumnDefinitions="Auto,*,Auto" HeightRequest="50">
+                    <Label Grid.Column="0"
+                           Text="⌕"
+                           FontSize="22"
+                           TextColor="{StaticResource AccentCyan}"
+                           VerticalOptions="Center"
+                           Margin="14,0,0,0"/>
+                    <Entry Grid.Column="1"
+                           Placeholder="Buscar por nombre"
+                           Style="{StaticResource GameInput}"
+                           Text="{Binding SearchText}"/>
+                    <ActivityIndicator Grid.Column="2"
+                                       IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="{StaticResource AccentCyan}"
+                                       WidthRequest="24"
+                                       HeightRequest="24"
+                                       Margin="0,0,14,0"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding CategoryItems}"
+                        ItemsLayout="HorizontalList"
+                        HeightRequest="42"
+                        HorizontalScrollBarVisibility="Never">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:CategoryItem">
+                    <Border Margin="0,0,8,0"
+                            Padding="14,7"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Border}"
+                            BackgroundColor="{StaticResource BackgroundSurface}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}"/>
+                                <Setter Property="Stroke" Value="{StaticResource AccentCyan}"/>
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding BindingContext.SelectCategoryCommand, Source={x:Reference CatalogRoot}}"
+                                CommandParameter="{Binding Slug}"/>
+                        </Border.GestureRecognizers>
+                        <Label Text="{Binding Name}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource TextOnLight}"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="2">
+            <VerticalStackLayout IsVisible="{Binding IsEmpty}"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="8"
+                                 Padding="24">
+                <Label Text="Sin resultados" Style="{StaticResource TitleSmall}" HorizontalOptions="Center"/>
+                <Label Text="Prueba otra búsqueda o cambia el filtro."
+                       Style="{StaticResource BodyText}"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Games}"
+                            IsVisible="{Binding IsEmpty, Converter={StaticResource InverseBoolConverter}}"
+                            ItemSizingStrategy="MeasureFirstItem"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:GameModel">
+                        <Border Style="{StaticResource PosterFrame}"
+                                Margin="0,0,0,14"
+                                HeightRequest="186">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding BindingContext.OpenGameCommand, Source={x:Reference CatalogRoot}}"
+                                    CommandParameter="{Binding .}"/>
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="136,*">
+                                <Image Source="{Binding CoverImageBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding HasCustomCover}"/>
+                                <Image Source="{Binding CoverImage}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding ShowDefaultCover}"/>
+                                <BoxView Color="#22000000"/>
+                                <Grid Grid.Column="1" Padding="14" RowDefinitions="Auto,*,Auto">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding Name}" FontSize="20" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Description}" Style="{StaticResource BodyText}" MaxLines="3"/>
+                                    </VerticalStackLayout>
+                                    <HorizontalStackLayout Grid.Row="2" Spacing="6">
+                                        <Border Style="{StaticResource Chip}">
+                                            <Label Text="{Binding CategoryLabel}" FontSize="11" FontAttributes="Bold"/>
+                                        </Border>
+                                        <Border Style="{StaticResource Chip}">
+                                            <Label Text="{Binding DifficultyLabel}" FontSize="11" FontAttributes="Bold"/>
+                                        </Border>
+                                        <Border Style="{StaticResource Chip}">
+                                            <Label Text="{Binding PlayersText}" FontSize="11" FontAttributes="Bold"/>
+                                        </Border>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+    </RefreshView>
+</ContentPage>

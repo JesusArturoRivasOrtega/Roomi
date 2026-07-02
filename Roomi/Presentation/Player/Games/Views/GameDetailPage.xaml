@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Games.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Games.Views.GameDetailPage"
+             x:DataType="vm:GameDetailViewModel"
+             x:Name="DetailRoot"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="True" IsEnabled="True"/>
+    </Shell.BackButtonBehavior>
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding RefreshCommand}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <Border HeightRequest="320" StrokeThickness="0">
+                <Grid>
+                    <Image Source="{Binding Game.CoverImageBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding Game.HasCustomCover}"/>
+                    <Image Source="{Binding Game.CoverImage}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding Game.ShowDefaultCover}"/>
+                    <BoxView>
+                        <BoxView.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#22000000" Offset="0"/>
+                                <GradientStop Color="#EE090B10" Offset="1"/>
+                            </LinearGradientBrush>
+                        </BoxView.Background>
+                    </BoxView>
+                    <VerticalStackLayout VerticalOptions="End" Padding="18,0,18,24" Spacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Border BackgroundColor="#3322D3EE"
+                                    Stroke="#5522D3EE"
+                                    StrokeShape="RoundRectangle 18"
+                                    StrokeThickness="1"
+                                    Padding="10,5">
+                                <Label Text="{Binding Game.CategoryLabel}" TextColor="{StaticResource AccentCyan}" FontSize="12" FontAttributes="Bold"/>
+                            </Border>
+                            <Border BackgroundColor="#33FBBF24"
+                                    Stroke="#55FBBF24"
+                                    StrokeShape="RoundRectangle 18"
+                                    StrokeThickness="1"
+                                    Padding="10,5">
+                                <Label Text="{Binding Game.DifficultyLabel}" TextColor="{StaticResource AccentYellow}" FontSize="12" FontAttributes="Bold"/>
+                            </Border>
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding Game.Name}"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Label Text="{Binding Game.Description}"
+                               TextColor="#DDE7F5"
+                               FontSize="14"
+                               MaxLines="3"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Padding="16,18,16,32" Spacing="18">
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Border Style="{StaticResource StatCard}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Game.PlayersText}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                            <Label Text="Jugadores" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource StatCard}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Game.ModesText}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center" MaxLines="1"/>
+                            <Label Text="Modos" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource StatCard}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Game.DifficultyLabel}" FontSize="13" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                            <Label Text="Reto" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding TopPlayers.Count, Converter={StaticResource CountToBoolConverter}}">
+                    <Label Text="Mejores jugadores" Style="{StaticResource TitleSmall}"/>
+                    <CollectionView ItemsSource="{Binding TopPlayers}" HeightRequest="228" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:RankingUserModel">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                    <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Position, StringFormat='#{0}'}"
+                                               TextColor="{StaticResource AccentCyan}"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               WidthRequest="34"
+                                               VerticalOptions="Center"/>
+                                        <Border Grid.Column="1"
+                                                WidthRequest="38"
+                                                HeightRequest="38"
+                                                BackgroundColor="{StaticResource BackgroundSurface}"
+                                                StrokeShape="RoundRectangle 8"
+                                                StrokeThickness="0">
+                                            <Grid>
+                                                <Image Source="{Binding AvatarImage}"
+                                                       Aspect="AspectFill"
+                                                       IsVisible="{Binding HasImageAvatar}"/>
+                                                <Label Text="{Binding AvatarText}"
+                                                       FontSize="21"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center"
+                                                       IsVisible="{Binding HasImageAvatar, Converter={StaticResource InverseBoolConverter}}"/>
+                                            </Grid>
+                                        </Border>
+                                        <Label Grid.Column="2" Text="{Binding Username}" Style="{StaticResource BodyTextBold}" VerticalOptions="Center"/>
+                                        <Label Grid.Column="3" Text="{Binding Points, StringFormat='{0} pts'}" TextColor="{StaticResource AccentGreen}" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10" Margin="0,4,0,0">
+                    <Button Text="Jugar ahora"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding PlayNowCommand}"/>
+                    <Button Text="Crear partida online"
+                            Style="{StaticResource SecondaryButton}"
+                            IsVisible="{Binding CanCreateOnline}"
+                            Command="{Binding CreateMatchCommand}"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+    </RefreshView>
+</ContentPage>

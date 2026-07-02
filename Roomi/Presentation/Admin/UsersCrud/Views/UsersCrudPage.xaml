@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Admin.UsersCrud.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             xmlns:constants="clr-namespace:Roomi.Core.Constants"
+             x:Class="Roomi.Presentation.Admin.UsersCrud.Views.UsersCrudPage"
+             x:DataType="vm:UsersCrudViewModel"
+             x:Name="UsersCrudRoot"
+             Title="Gestionar usuarios"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*"
+              Padding="16,10"
+              RowSpacing="12"
+              IsVisible="{Binding ShowDetail, Converter={StaticResource InverseBoolConverter}}">
+
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource BackgroundCard}"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Padding="14">
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="12">
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            WidthRequest="52"
+                            HeightRequest="52">
+                        <Image Source="admin_icon_users.png" Aspect="AspectFill"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Usuarios" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Edita perfil, rol, estado y estadísticas."
+                               Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Actualizar"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"/>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1"
+                    BackgroundColor="{StaticResource BackgroundSurface}"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1">
+                <Grid ColumnDefinitions="Auto,*,Auto" HeightRequest="52">
+                    <Label Grid.Column="0"
+                           Text="Buscar"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center"
+                           Margin="14,0,0,0"/>
+                    <Entry Grid.Column="1"
+                           Placeholder="Nombre o email"
+                           Style="{StaticResource GameInput}"
+                           Text="{Binding SearchText}"
+                           BackgroundColor="Transparent"/>
+                    <ActivityIndicator Grid.Column="2"
+                                       IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       WidthRequest="24"
+                                       HeightRequest="24"
+                                       Margin="0,0,14,0"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2">
+                <CollectionView ItemsSource="{Binding Users}"
+                                SelectionMode="None"
+                                IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:UserModel">
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding BindingContext.SelectUserCommand, Source={x:Reference UsersCrudRoot}}"
+                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <Border Grid.Column="0"
+                                            BackgroundColor="{StaticResource BackgroundSurface}"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="0"
+                                            WidthRequest="48"
+                                            HeightRequest="48"
+                                            VerticalOptions="Center">
+                                        <Grid>
+                                            <Image Source="{Binding ProfilePhotoBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                                   Aspect="AspectFill"
+                                                   IsVisible="{Binding HasProfilePhoto}"/>
+                                            <Image Source="{Binding AvatarImage}"
+                                                   Aspect="AspectFill"
+                                                   IsVisible="{Binding ShowAvatarImage}"/>
+                                            <Label Text="{Binding Avatar}"
+                                                   FontSize="18"
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding ShowAvatarText}"/>
+                                        </Grid>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                        <Label Text="{Binding Username}" Style="{StaticResource BodyTextBold}"/>
+                                        <Label Text="{Binding Email}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="{Binding RoleDisplay}" FontSize="11" TextColor="{StaticResource AccentPurple}"/>
+                                            <Label Text="{Binding StatusDisplay}" FontSize="11" TextColor="{StaticResource TextSecondary}"/>
+                                            <Label Text="{Binding TotalMatches, StringFormat='{0} partidas'}"
+                                                   FontSize="11"
+                                                   TextColor="{StaticResource TextMuted}"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="2"
+                                           Text="Editar"
+                                           TextColor="{StaticResource AccentCyan}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Padding="24" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                            <Image Source="admin_icon_users.png" WidthRequest="72" HeightRequest="72"/>
+                            <Label Text="Sin usuarios" Style="{StaticResource BodyTextBold}" HorizontalOptions="Center"/>
+                            <Label Text="Actualiza o cambia el filtro de búsqueda."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </Grid>
+        </Grid>
+
+        <ScrollView IsVisible="{Binding ShowDetail}">
+                <VerticalStackLayout Padding="16" Spacing="14"
+                                     IsVisible="{Binding SelectedUser, Converter={StaticResource NullToBoolConverter}}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Button Text="Volver"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding CloseDetailCommand}"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                            <Label Text="Editar usuario" Style="{StaticResource TitleSmall}"/>
+                            <Label Text="{Binding SelectedUser.Uid}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2"
+                                Text="Guardar"
+                                Style="{StaticResource PrimaryButton}"
+                                WidthRequest="108"
+                                Command="{Binding SaveUserCommand}"/>
+                    </Grid>
+
+                    <Border Style="{StaticResource CardElevated}">
+                        <VerticalStackLayout Spacing="12">
+                            <Grid ColumnDefinitions="76,*" ColumnSpacing="14">
+                                <Border BackgroundColor="{StaticResource AccentPurple}"
+                                        StrokeShape="RoundRectangle 38"
+                                        StrokeThickness="0"
+                                        WidthRequest="76"
+                                        HeightRequest="76">
+                                    <Grid>
+                                        <Image Source="{Binding EditProfilePhotoBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                               Aspect="AspectFill"
+                                               IsVisible="{Binding HasProfilePhoto}"/>
+                                        <Image Source="{Binding AvatarPreviewImage}"
+                                               Aspect="AspectFill"
+                                               IsVisible="{Binding ShowAvatarImage}"/>
+                                        <Label Text="{Binding EditAvatar}"
+                                               FontSize="28"
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               IsVisible="{Binding ShowAvatarText}"/>
+                                    </Grid>
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                    <Label Text="{Binding EditUsername}" Style="{StaticResource TitleSmall}"/>
+                                    <Label Text="{Binding EditEmail}" Style="{StaticResource Caption}"/>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Border Style="{StaticResource Chip}">
+                                            <Label Text="{Binding EditRoleDisplay}" Style="{StaticResource TinyCaps}"/>
+                                        </Border>
+                                        <Border Style="{StaticResource Chip}">
+                                            <Label Text="{Binding EditStatusDisplay}" Style="{StaticResource TinyCaps}"/>
+                                        </Border>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0"
+                                        Text="Subir foto"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding PickProfilePhotoCommand}"/>
+                                <Button Grid.Column="1"
+                                        Text="Quitar foto"
+                                        Style="{StaticResource GhostButton}"
+                                        Command="{Binding RemoveProfilePhotoCommand}"/>
+                            </Grid>
+
+                            <Label Text="La foto se guarda como base64 directamente en el perfil del usuario."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Elegir avatar predeterminado" Style="{StaticResource BodyTextBold}"/>
+                        <CollectionView ItemsSource="{Binding AvatarOptions}"
+                                        SelectedItem="{Binding SelectedAvatarOption}"
+                                        ItemsLayout="HorizontalList"
+                                        HeightRequest="92"
+                                        SelectionMode="Single"
+                                        HorizontalScrollBarVisibility="Never">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="constants:AvatarOption">
+                                    <Border Margin="4,0"
+                                            WidthRequest="76"
+                                            HeightRequest="86"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="2"
+                                            Stroke="{StaticResource Border}"
+                                            BackgroundColor="{StaticResource BackgroundSurface}">
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup Name="CommonStates">
+                                                <VisualState Name="Normal"/>
+                                                <VisualState Name="Selected">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="Stroke" Value="{StaticResource AccentPurple}"/>
+                                                        <Setter Property="BackgroundColor" Value="#1A0D3A"/>
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+                                        <VerticalStackLayout Spacing="4" Padding="6">
+                                            <Image Source="{Binding Image}"
+                                                   WidthRequest="56"
+                                                   HeightRequest="56"
+                                                   Aspect="AspectFill"
+                                                   HorizontalOptions="Center"/>
+                                            <Label Text="{Binding Name}"
+                                                   FontSize="10"
+                                                   TextColor="{StaticResource TextSecondary}"
+                                                   HorizontalTextAlignment="Center"
+                                                   LineBreakMode="TailTruncation"/>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Datos principales" Style="{StaticResource BodyTextBold}"/>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Nombre" Style="{StaticResource Caption}"/>
+                                <Entry Text="{Binding EditUsername}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Email" Style="{StaticResource Caption}"/>
+                                <Entry Text="{Binding EditEmail}" Keyboard="Email" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Rol" Style="{StaticResource Caption}"/>
+                                    <Picker ItemsSource="{Binding RoleOptions}"
+                                            SelectedItem="{Binding SelectedRoleOption}"
+                                            ItemDisplayBinding="{Binding Label}"
+                                            BackgroundColor="{StaticResource BackgroundSurface}"
+                                            TextColor="{StaticResource TextPrimary}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Estado" Style="{StaticResource Caption}"/>
+                                    <Picker ItemsSource="{Binding StatusOptions}"
+                                            SelectedItem="{Binding SelectedStatusOption}"
+                                            ItemDisplayBinding="{Binding Label}"
+                                            BackgroundColor="{StaticResource BackgroundSurface}"
+                                            TextColor="{StaticResource TextPrimary}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Estadísticas editables" Style="{StaticResource BodyTextBold}"/>
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Nivel" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditLevel}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="XP" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditXp}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="1" Spacing="6">
+                                    <Label Text="Partidas" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditTotalMatches}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
+                                    <Label Text="Victorias" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditWins}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="2" Spacing="6">
+                                    <Label Text="Derrotas" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditLosses}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="6">
+                                    <Label Text="Empates" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditDraws}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Torneos ganados" Style="{StaticResource Caption}"/>
+                                <Entry Text="{Binding EditTournamentsWon}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="Activar"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding SetStatusCommand}"
+                                CommandParameter="active"/>
+                        <Button Grid.Column="1"
+                                Text="Bloquear"
+                                Style="{StaticResource DangerButton}"
+                                Command="{Binding SetStatusCommand}"
+                                CommandParameter="blocked"/>
+                    </Grid>
+
+                    <Button Text="Eliminar usuario"
+                            Style="{StaticResource DangerButton}"
+                            Command="{Binding DeleteUserCommand}"/>
+                </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

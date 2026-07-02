@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Matches.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Matches.Views.MatchHistoryPage"
+             x:DataType="vm:MatchHistoryViewModel"
+             Title="Historial de Partidas"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="Appearing" Command="{Binding LoadCommand}"
+                                        xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"/>
+    </ContentPage.Behaviors>
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding LoadCommand}">
+    <Grid>
+        <ActivityIndicator IsRunning="{Binding IsLoading}" Color="{StaticResource AccentPurple}"
+                           IsVisible="{Binding IsLoading}" VerticalOptions="Center"/>
+
+        <VerticalStackLayout IsVisible="{Binding IsEmpty}" VerticalOptions="Center"
+                             HorizontalOptions="Center" Spacing="10">
+            <Label Text="📋" FontSize="48" HorizontalOptions="Center"/>
+            <Label Text="Sin partidas jugadas aún" Style="{StaticResource BodyText}"
+                   TextColor="{StaticResource TextMuted}" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+        <CollectionView ItemsSource="{Binding Matches}"
+                        IsVisible="{Binding IsEmpty, Converter={StaticResource InverseBoolConverter}}"
+                        Margin="16,8">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MatchModel">
+                    <Border Style="{StaticResource CardElevated}" Margin="0,4">
+                        <Grid ColumnDefinitions="50,*,Auto" ColumnSpacing="12">
+                            <Label Text="{Binding GameId}" FontSize="12"
+                                   VerticalOptions="Center" HorizontalOptions="Center"
+                                   TextColor="{StaticResource TextMuted}"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                <Label Text="{Binding GameName}" Style="{StaticResource BodyTextBold}"/>
+                                <Label Text="{Binding ModeDisplay}" Style="{StaticResource Caption}"/>
+                                <Label Text="{Binding FinishedAt, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                       Style="{StaticResource Caption}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center"
+                                                 HorizontalOptions="End" Spacing="3">
+                                <Label Text="{Binding Result}" FontAttributes="Bold"
+                                       HorizontalOptions="End" FontSize="12"
+                                       TextColor="{StaticResource AccentGreen}"/>
+                                <Label Text="{Binding DurationSeconds, StringFormat='{0}s'}"
+                                       TextColor="{StaticResource TextMuted}"
+                                       FontSize="12" HorizontalOptions="End"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+    </RefreshView>
+</ContentPage>

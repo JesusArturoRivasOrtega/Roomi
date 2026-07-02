@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.Timbiriche"
+             x:Class="Roomi.Presentation.Games.Timbiriche.TimbirichePage"
+             x:DataType="vm:TimbiricheViewModel"
+             x:Name="thisPage"
+             Title="Timbiriche"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header / Scoreboard -->
+            <Border Grid.Row="0"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0"
+                Padding="16,14,16,16">
+            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+                <!-- Player 1 -->
+                <Border Grid.Column="0"
+                        BackgroundColor="{StaticResource BackgroundElevated}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="2"
+                        Padding="12,8">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding CurrentPlayerLabel}" Value="Jugador 1">
+                            <Setter Property="Stroke" Value="{StaticResource AccentPurpleLight}"/>
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Label Text="P1" FontSize="18" FontAttributes="Bold" VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                            <Label Text="Jugador 1" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Score1}" FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentPurpleLight}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- VS badge -->
+                <Border Grid.Column="1"
+                        BackgroundColor="{StaticResource BackgroundElevated}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0"
+                        Padding="10,6"
+                        VerticalOptions="Center">
+                    <Label Text="VS" FontSize="14" FontAttributes="Bold"
+                           TextColor="{StaticResource TextSecondary}"/>
+                </Border>
+
+                <!-- Player 2 -->
+                <Border Grid.Column="2"
+                        BackgroundColor="{StaticResource BackgroundElevated}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="2"
+                        Padding="12,8">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding CurrentPlayerLabel}" Value="Jugador 2">
+                            <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="0" VerticalOptions="Center"
+                                             HorizontalOptions="End">
+                            <Label Text="Jugador 2" Style="{StaticResource Caption}"
+                                   HorizontalOptions="End"/>
+                            <Label Text="{Binding Score2}" FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentGreen}"
+                                   HorizontalOptions="End"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="P2" FontSize="18" FontAttributes="Bold" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Game Canvas -->
+        <Grid Grid.Row="1" Padding="8" RowDefinitions="*,Auto">
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource BackgroundElevated}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Stroke="{StaticResource Border}"
+                    Padding="0">
+                <Grid>
+                    <Image Source="cover_timbiriche.png" Aspect="AspectFill" Opacity="0.13"/>
+                    <BoxView Color="#88090B10"/>
+                    <GraphicsView x:Name="GameCanvas"
+                                  Drawable="{x:Reference thisPage}"
+                                  BackgroundColor="Transparent"
+                                  SizeChanged="GameCanvas_SizeChanged">
+                        <GraphicsView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCanvasTapped"/>
+                        </GraphicsView.GestureRecognizers>
+                    </GraphicsView>
+                </Grid>
+            </Border>
+
+            <Label Grid.Row="1"
+                   Text="{Binding StatusMessage}"
+                   FontSize="14" FontAttributes="Bold"
+                   TextColor="{Binding CurrentPlayerColor}"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,4"/>
+        </Grid>
+
+        <!-- Bottom action -->
+        <Border Grid.Row="2"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0"
+                Padding="16,12">
+            <Button Text="Nueva Partida"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding NewGameCommand}"
+                    HeightRequest="46"/>
+        </Border>
+
+        <!-- Game Over overlay -->
+        <Grid Grid.RowSpan="3" BackgroundColor="#CC000000"
+              IsVisible="{Binding IsGameOver}">
+            <Border Style="{StaticResource CardElevated}" HorizontalOptions="Center"
+                    VerticalOptions="Center" WidthRequest="300" Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Label Text="FIN" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="{Binding WinnerText}" Style="{StaticResource TitleMedium}"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Jugador 1" Style="{StaticResource Caption}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding Score1}" FontSize="28" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentPurpleLight}"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                            <Label Text="Jugador 2" Style="{StaticResource Caption}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding Score2}" FontSize="28" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentGreen}"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Button Text="Jugar de Nuevo" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding NewGameCommand}"/>
+                    <Button Text="Salir" Style="{StaticResource GhostButton}"
+                            Command="{Binding GoBackCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>
+
+

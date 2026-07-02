@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Profile.ViewModels"
+             x:Class="Roomi.Presentation.Player.Profile.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Title="Perfil"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <RefreshView IsRefreshing="{Binding IsLoading}" Command="{Binding RefreshCommand}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8" Spacing="20">
+
+            <!-- Avatar y nombre -->
+            <Border Style="{StaticResource CardElevated}">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Border BackgroundColor="{StaticResource AccentPurple}"
+                            StrokeShape="RoundRectangle 40" StrokeThickness="0"
+                            WidthRequest="80" HeightRequest="80" HorizontalOptions="Center">
+                        <Grid>
+                            <Image Source="{Binding User.ProfilePhotoBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                   Aspect="AspectFill"
+                                   IsVisible="{Binding User.HasProfilePhoto}"/>
+                            <Image Source="{Binding User.AvatarImage}"
+                                   Aspect="AspectFill"
+                                   IsVisible="{Binding User.ShowAvatarImage}"/>
+                            <Label Text="{Binding User.Avatar}" FontSize="34"
+                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                   IsVisible="{Binding User.ShowAvatarText}"/>
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding User.Username}"
+                           Style="{StaticResource TitleMedium}"
+                           HorizontalOptions="Center"/>
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Border BackgroundColor="{StaticResource AccentPurple}"
+                                StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="10,4">
+                            <Label Text="{Binding User.Level, StringFormat='Nivel {0}'}"
+                                   TextColor="White" FontSize="13" FontAttributes="Bold"/>
+                        </Border>
+                        <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                                StrokeShape="RoundRectangle 12" StrokeThickness="0" Padding="10,4">
+                            <Label Text="{Binding RankTitle}"
+                                   TextColor="{StaticResource TextPrimary}" FontSize="13"/>
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <!-- Barra XP -->
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="XP" Style="{StaticResource Caption}"/>
+                            <Label Grid.Column="1"
+                                   Text="{Binding User.Xp, StringFormat='{0} XP'}"
+                                   Style="{StaticResource Caption}"/>
+                        </Grid>
+                        <ProgressBar Progress="{Binding XpProgress}"
+                                     ProgressColor="{StaticResource AccentPurple}"
+                                     BackgroundColor="{StaticResource BackgroundSurface}"
+                                     HeightRequest="6"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Estadísticas -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="📊 Estadísticas" Style="{StaticResource BodyTextBold}"/>
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Label Text="{Binding User.TotalMatches}" Style="{StaticResource TitleSmall}"
+                                   HorizontalOptions="Center" TextColor="{StaticResource AccentBlue}"/>
+                            <Label Text="Partidas" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                            <Label Text="{Binding User.Wins}" Style="{StaticResource TitleSmall}"
+                                   HorizontalOptions="Center" TextColor="{StaticResource Success}"/>
+                            <Label Text="Victorias" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="{Binding WinRateText}" Style="{StaticResource TitleSmall}"
+                                   HorizontalOptions="Center" TextColor="{StaticResource AccentYellow}"/>
+                            <Label Text="% Victorias" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                            <Label Text="{Binding User.TournamentsWon}" Style="{StaticResource TitleSmall}"
+                                   HorizontalOptions="Center" TextColor="{StaticResource AccentPurple}"/>
+                            <Label Text="Torneos" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Acciones rápidas -->
+            <VerticalStackLayout Spacing="10">
+                <Button Text="✏️ Editar perfil"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding EditProfileCommand}"/>
+                <Button Text="🎖️ Mis logros"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ViewAchievementsCommand}"/>
+                <Button Text="📋 Historial de partidas"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ViewHistoryCommand}"/>
+                <Button Text="Cerrar sesión"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding LogoutCommand}"/>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource AccentPurple}"
+                               HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+    </RefreshView>
+</ContentPage>

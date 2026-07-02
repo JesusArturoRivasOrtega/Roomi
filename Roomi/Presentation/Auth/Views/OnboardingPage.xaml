@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Auth.ViewModels"
+             x:Class="Roomi.Presentation.Auth.Views.OnboardingPage"
+             x:DataType="vm:OnboardingViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid RowDefinitions="*,Auto" Padding="24,32,24,28">
+        <VerticalStackLayout Grid.Row="0"
+                             VerticalOptions="Center"
+                             Spacing="26">
+
+            <Border Style="{StaticResource PosterFrame}"
+                    WidthRequest="220"
+                    HeightRequest="220"
+                    HorizontalOptions="Center">
+                <Grid>
+                    <Image Source="hero_arcade_atlas.png" Aspect="AspectFill"/>
+                    <BoxView Color="#99000000"/>
+                    <Label Text="{Binding CurrentItem.Icon}"
+                           FontSize="70"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding CurrentItem.Title}"
+                       Style="{StaticResource TitleMedium}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="{Binding CurrentItem.Description}"
+                       Style="{StaticResource BodyText}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                <BoxView WidthRequest="26" HeightRequest="4"
+                         CornerRadius="2"
+                         BackgroundColor="{Binding CurrentIndex, Converter={StaticResource IndexColorConverter}, ConverterParameter=0}"/>
+                <BoxView WidthRequest="26" HeightRequest="4"
+                         CornerRadius="2"
+                         BackgroundColor="{Binding CurrentIndex, Converter={StaticResource IndexColorConverter}, ConverterParameter=1}"/>
+                <BoxView WidthRequest="26" HeightRequest="4"
+                         CornerRadius="2"
+                         BackgroundColor="{Binding CurrentIndex, Converter={StaticResource IndexColorConverter}, ConverterParameter=2}"/>
+                <BoxView WidthRequest="26" HeightRequest="4"
+                         CornerRadius="2"
+                         BackgroundColor="{Binding CurrentIndex, Converter={StaticResource IndexColorConverter}, ConverterParameter=3}"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+            <Button Grid.Row="0"
+                    Text="Siguiente"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding NextCommand}"
+                    IsVisible="{Binding IsLastPage, Converter={StaticResource InverseBoolConverter}}"/>
+            <Button Grid.Row="0"
+                    Text="Comenzar"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding StartCommand}"
+                    IsVisible="{Binding IsLastPage}"/>
+            <Button Grid.Row="1"
+                    Text="Omitir"
+                    Style="{StaticResource GhostButton}"
+                    Command="{Binding SkipCommand}"
+                    IsVisible="{Binding IsLastPage, Converter={StaticResource InverseBoolConverter}}"/>
+        </Grid>
+    </Grid>
+</ContentPage>

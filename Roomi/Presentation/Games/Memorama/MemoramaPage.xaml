@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.Memorama"
+             x:Class="Roomi.Presentation.Games.Memorama.MemoramaPage"
+             x:DataType="vm:MemoramaViewModel"
+             x:Name="thisPage"
+             Title="Memorama"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Stats -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0" Padding="12,12">
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Border Grid.Column="0" BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                            Padding="10,8">
+                        <VerticalStackLayout Spacing="0" HorizontalOptions="Center">
+                            <Label Text="{Binding Moves}" FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentBlue}" HorizontalOptions="Center"/>
+                            <Label Text="Movs" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                            Padding="10,8">
+                        <VerticalStackLayout Spacing="0" HorizontalOptions="Center">
+                            <Label Text="{Binding ElapsedTime}" FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentGreen}" HorizontalOptions="Center"/>
+                            <Label Text="Tiempo" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" BackgroundColor="{StaticResource BackgroundElevated}"
+                            StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                            Padding="10,8">
+                        <VerticalStackLayout Spacing="0" HorizontalOptions="Center">
+                            <Label FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentPurpleLight}" HorizontalOptions="Center">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="{}{0}/{1}">
+                                        <Binding Path="MatchedPairs"/>
+                                        <Binding Path="TotalPairs"/>
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                            <Label Text="Pares" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <!-- Best record -->
+                <Border BackgroundColor="#15F59E0B"
+                        StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="10,4">
+                    <Label HorizontalOptions="Center" FontSize="11" TextColor="{StaticResource TextSecondary}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="REC  "/>
+                                <Span Text="{Binding LevelLabel}" FontAttributes="Bold"
+                                      TextColor="{StaticResource AccentYellow}"/>
+                                <Span Text="  -  Record: "/>
+                                <Span Text="{Binding BestMoves}" FontAttributes="Bold"
+                                      TextColor="{StaticResource TextPrimary}"/>
+                                <Span Text=" movs - "/>
+                                <Span Text="{Binding BestTime}" FontAttributes="Bold"
+                                      TextColor="{StaticResource TextPrimary}"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Status -->
+        <Label Grid.Row="1"
+               Text="{Binding StatusMessage}"
+               FontSize="14" FontAttributes="Bold"
+               TextColor="{StaticResource TextSecondary}"
+               HorizontalOptions="Center" Margin="0,8,0,4"/>
+
+        <!-- Cards grid -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Cards}"
+                        SelectionMode="None"
+                        Margin="10,4,10,8">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="{Binding Columns}"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:MemoramaCard">
+                    <Grid Padding="4">
+                        <Border StrokeShape="RoundRectangle 8"
+                                StrokeThickness="2"
+                                Stroke="#28445A"
+                                HeightRequest="92">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#7C3AED" Offset="0"/>
+                                    <GradientStop Color="#4C1D95" Offset="0.6"/>
+                                    <GradientStop Color="#2E1065" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsFlipped}" Value="True">
+                                    <Setter Property="Background">
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#FFFFFF" Offset="0"/>
+                                            <GradientStop Color="#F1F5F9" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter>
+                                    <Setter Property="Stroke" Value="#A855F7"/>
+                                    <Setter Property="StrokeThickness" Value="3"/>
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsMatched}" Value="True">
+                                    <Setter Property="Background">
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#A7F3D0" Offset="0"/>
+                                            <GradientStop Color="#34D399" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter>
+                                    <Setter Property="Stroke" Value="#059669"/>
+                                    <Setter Property="StrokeThickness" Value="3"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="8" Opacity="0.45"/>
+                            </Border.Shadow>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference thisPage}, Path=BindingContext.FlipCardCommand}"
+                                    CommandParameter="{Binding Index}"/>
+                            </Border.GestureRecognizers>
+                            <Grid>
+                                <!-- Card back -->
+                                <Grid IsVisible="{Binding IsFlipped, Converter={StaticResource InverseBoolConverter}}">
+                                    <Image Source="cover_memorama.png"
+                                           Aspect="AspectFill"
+                                           Opacity="0.32"/>
+                                    <BoxView Color="#AA0B1020"/>
+                                    <Border BackgroundColor="#3322D3EE"
+                                            StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="1" Stroke="#6622D3EE"
+                                            WidthRequest="46" HeightRequest="46"
+                                            HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Label Text="R"
+                                               FontSize="28" FontAttributes="Bold"
+                                               TextColor="{StaticResource AccentCyan}"
+                                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    </Border>
+                                </Grid>
+                                <!-- Card face -->
+                                <Image Source="{Binding ImageSource}"
+                                       Aspect="AspectFit"
+                                       Margin="10"
+                                       HorizontalOptions="Fill"
+                                       VerticalOptions="Fill"
+                                       IsVisible="{Binding IsFlipped}"/>
+                                <!-- Matched checkmark badge -->
+                                <Label Text="OK"
+                                       FontSize="10" FontAttributes="Bold"
+                                       TextColor="White"
+                                       BackgroundColor="#059669"
+                                       WidthRequest="22" HeightRequest="22"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center"
+                                       HorizontalOptions="End" VerticalOptions="Start"
+                                       Margin="0,4,4,0"
+                                       IsVisible="{Binding IsMatched}"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Bottom buttons -->
+        <Border Grid.Row="3"
+                BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0"
+                Padding="16,10">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Reiniciar"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding RestartCommand}"
+                        HeightRequest="46"/>
+                <Button Grid.Column="1" Text="Cambiar nivel"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ChangeLevelCommand}"
+                        HeightRequest="46"/>
+            </Grid>
+        </Border>
+
+        <!-- Level picker overlay -->
+        <Grid Grid.RowSpan="4" BackgroundColor="#DD000000"
+              IsVisible="{Binding IsLevelPickerVisible}">
+            <Border Style="{StaticResource CardElevated}"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    WidthRequest="320" Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Border Style="{StaticResource PosterFrame}" WidthRequest="132" HeightRequest="132" HorizontalOptions="Center">
+                        <Image Source="cover_memorama.png" Aspect="AspectFill"/>
+                    </Border>
+                    <Label Text="Memorama" Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Elige un nivel"
+                           Style="{StaticResource Caption}"
+                           HorizontalOptions="Center"/>
+                    <Button Text="Fácil  -  6 pares"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding SelectLevelCommand}"
+                            CommandParameter="easy"/>
+                    <Button Text="Normal  -  8 pares"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SelectLevelCommand}"
+                            CommandParameter="normal"/>
+                    <Button Text="Difícil  -  12 pares"
+                            BackgroundColor="#EF4444" TextColor="White"
+                            FontAttributes="Bold" CornerRadius="14" HeightRequest="52"
+                            Command="{Binding SelectLevelCommand}"
+                            CommandParameter="hard"/>
+                    <Button Text="Salir"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding ExitCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Game Over overlay -->
+        <Grid Grid.RowSpan="4" BackgroundColor="#CC000000"
+              IsVisible="{Binding IsGameOver}">
+            <Border Style="{StaticResource CardElevated}"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    WidthRequest="320" Padding="24">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Label Text="{Binding MedalEmoji}" FontSize="68" HorizontalOptions="Center"/>
+                    <Label Text="{Binding MedalLabel}" Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding RaceDetail}" Style="{StaticResource Caption}"
+                           HorizontalTextAlignment="Center"/>
+                    <Border BackgroundColor="{StaticResource AccentYellow}"
+                            StrokeShape="RoundRectangle 10"
+                            StrokeThickness="0"
+                            Padding="14,6"
+                            IsVisible="{Binding IsNewRecord}">
+                        <Label Text="NUEVO RECORD" FontAttributes="Bold"
+                               TextColor="#1F2937" FontSize="13"
+                               HorizontalOptions="Center"/>
+                    </Border>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0" BackgroundColor="{StaticResource BackgroundSurface}"
+                                StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding Moves}" FontSize="22" FontAttributes="Bold"
+                                       TextColor="{StaticResource AccentBlue}" HorizontalOptions="Center"/>
+                                <Label Text="Movs" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource BackgroundSurface}"
+                                StrokeShape="RoundRectangle 12" Padding="10" StrokeThickness="0">
+                            <VerticalStackLayout HorizontalOptions="Center">
+                                <Label Text="{Binding ElapsedTime}" FontSize="22" FontAttributes="Bold"
+                                       TextColor="{StaticResource AccentGreen}" HorizontalOptions="Center"/>
+                                <Label Text="Tiempo" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <Button Text="{Binding PrimaryActionText}"
+                            Style="{StaticResource PrimaryButton}"
+                            IsVisible="{Binding CanContinueRace}"
+                            Command="{Binding ContinueRaceCommand}"/>
+                    <Button Text="{Binding PrimaryActionText}"
+                            Style="{StaticResource PrimaryButton}"
+                            IsVisible="{Binding CanContinueRace, Converter={StaticResource InverseBoolConverter}}"
+                            Command="{Binding RestartCommand}"/>
+                    <Button Text="Cambiar nivel"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ChangeLevelCommand}"/>
+                    <Button Text="Salir"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding ExitCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

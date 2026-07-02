@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.TicTacToe"
+             x:Class="Roomi.Presentation.Games.TicTacToe.TicTacToePage"
+             x:DataType="vm:TicTacToeViewModel"
+             x:Name="thisPage"
+             Title="Gato"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="GatoCell" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource BackgroundCard}"/>
+            <Setter Property="Stroke" Value="{StaticResource Border}"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 8"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="VerticalOptions" Value="Fill"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Players header -->
+                <Border BackgroundColor="{StaticResource BackgroundCard}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="14">
+                    <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
+
+                        <Border Grid.Column="0"
+                                BackgroundColor="{StaticResource BackgroundElevated}"
+                                StrokeShape="RoundRectangle 14"
+                                StrokeThickness="2"
+                                Padding="12,10">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsXTurn}" Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource AccentBlue}"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Text="{Binding Player1Avatar}" FontSize="28"
+                                       VerticalOptions="Center"/>
+                                <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                                    <Label Text="{Binding Player1Name}"
+                                           Style="{StaticResource BodyTextBold}"
+                                           MaxLines="1" LineBreakMode="TailTruncation"/>
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                                        <Label Text="X" FontSize="14" FontAttributes="Bold"
+                                               TextColor="{StaticResource AccentBlue}"
+                                               VerticalOptions="Center"/>
+                                        <Label Grid.Column="1" Text="{Binding ScoreX}"
+                                               FontSize="20" FontAttributes="Bold"
+                                               TextColor="{StaticResource AccentBlue}"
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+
+                        <Label Grid.Column="1" Text="VS" FontSize="14" FontAttributes="Bold"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                        <Border Grid.Column="2"
+                                BackgroundColor="{StaticResource BackgroundElevated}"
+                                StrokeShape="RoundRectangle 14"
+                                StrokeThickness="2"
+                                Padding="12,10">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsXTurn}" Value="False">
+                                    <Setter Property="Stroke" Value="{StaticResource AccentPurple}"/>
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="0" VerticalOptions="Center"
+                                                     HorizontalOptions="End">
+                                    <Label Text="{Binding Player2Name}"
+                                           Style="{StaticResource BodyTextBold}"
+                                           MaxLines="1" LineBreakMode="TailTruncation"
+                                           HorizontalOptions="End"/>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                        <Label Text="{Binding ScoreO}"
+                                               FontSize="20" FontAttributes="Bold"
+                                               TextColor="{StaticResource AccentPurple}"
+                                               HorizontalOptions="End" VerticalOptions="Center"/>
+                                        <Label Grid.Column="1" Text="O" FontSize="14" FontAttributes="Bold"
+                                               TextColor="{StaticResource AccentPurple}"
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Player2Avatar}" FontSize="28"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Status -->
+                <Border BackgroundColor="{StaticResource BackgroundElevated}"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        Padding="14,8"
+                        HorizontalOptions="Center">
+                    <Label Text="{Binding TurnHint}" FontSize="14" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+                </Border>
+
+                <!-- Board 3x3 with strike-line overlay -->
+                <Border BackgroundColor="{StaticResource BackgroundCard}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Border}"
+                        Padding="10"
+                        HorizontalOptions="Center">
+                    <Grid x:Name="BoardRoot" WidthRequest="304" HeightRequest="304">
+                        <Grid ColumnDefinitions="96,96,96" RowDefinitions="96,96,96"
+                              RowSpacing="8" ColumnSpacing="8">
+
+                            <!-- Row 0 -->
+                            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win0}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="0"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell0}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell0, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win1}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="1"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell1}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell1, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win2}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="2"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell2}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell2, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+
+                            <!-- Row 1 -->
+                            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win3}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="3"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell3}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell3, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win4}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="4"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell4}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell4, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win5}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="5"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell5}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell5, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+
+                            <!-- Row 2 -->
+                            <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win6}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="6"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell6}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell6, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win7}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="7"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell7}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell7, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource GatoCell}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Win8}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="#1F10B981"/>
+                                        <Setter Property="Stroke" Value="{StaticResource AccentGreen}"/>
+                                        <Setter Property="StrokeThickness" Value="2"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding CellTappedCommand}" CommandParameter="8"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding Cell8}" FontSize="52" FontAttributes="Bold"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{Binding Cell8, Converter={StaticResource SymbolColorConverter}}"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- Strike-line overlay -->
+                        <GraphicsView x:Name="StrikeOverlay"
+                                      Drawable="{x:Reference thisPage}"
+                                      InputTransparent="True"
+                                      BackgroundColor="Transparent"/>
+                    </Grid>
+                </Border>
+
+                <Button Text="Reiniciar" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding RestartCommand}"
+                        IsVisible="{Binding IsGameOver, Converter={StaticResource InverseBoolConverter}}"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Game over overlay -->
+        <Grid BackgroundColor="#CC000000" IsVisible="{Binding IsGameOver}">
+            <Border Style="{StaticResource CardElevated}"
+                    HorizontalOptions="Center" VerticalOptions="Center"
+                    WidthRequest="300" Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Label Text="VICTORIA" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"
+                           IsVisible="{Binding IsDraw, Converter={StaticResource InverseBoolConverter}}"/>
+                    <Label Text="EMPATE" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"
+                           IsVisible="{Binding IsDraw}"/>
+                    <Label Text="{Binding StatusMessage}" Style="{StaticResource TitleMedium}"
+                           HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0" Text="Revancha"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding RestartCommand}"/>
+                        <Button Grid.Column="1" Text="Salir"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding SaveAndExitCommand}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

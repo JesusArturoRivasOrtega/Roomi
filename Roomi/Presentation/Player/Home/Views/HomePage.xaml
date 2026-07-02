@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Home.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Home.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             x:Name="HomeRoot"
+             Title="Inicio"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="0,0,10,0">
+            <VerticalStackLayout Grid.Column="0" Spacing="0" VerticalOptions="Center">
+                <Label Text="Roomi" FontSize="16" FontAttributes="Bold"/>
+                <Label Text="Arena de minijuegos" Style="{StaticResource Caption}"/>
+            </VerticalStackLayout>
+            <ImageButton Grid.Column="1"
+                         Source="bell_icon.png"
+                         Style="{StaticResource IconButton}"
+                         Command="{Binding NotificationsCommand}"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <RefreshView IsRefreshing="{Binding IsLoading}"
+                 Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16,10,16,32" Spacing="22">
+
+                <Border IsVisible="{Binding IsOffline}"
+                        BackgroundColor="#24F59E0B"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="#55F59E0B"
+                        Padding="12,8">
+                    <Label Text="Sin conexión: se usarán datos locales y las partidas se sincronizarán después."
+                           TextColor="{StaticResource Warning}"
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <Border Style="{StaticResource PosterFrame}" HeightRequest="210">
+                    <Grid>
+                        <Image Source="hero_arcade_atlas.png" Aspect="AspectFill"/>
+                        <BoxView Color="#AA000000"/>
+                        <Grid Padding="18" RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="8" VerticalOptions="Start">
+                                <Border BackgroundColor="#3322D3EE"
+                                        Stroke="#5522D3EE"
+                                        StrokeShape="RoundRectangle 18"
+                                        StrokeThickness="1"
+                                        Padding="10,5"
+                                        HorizontalOptions="Start">
+                                    <Label Text="{Binding RankTitle}"
+                                           TextColor="{StaticResource AccentCyan}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"/>
+                                </Border>
+                                <Label Text="{Binding Greeting}"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       LineBreakMode="TailTruncation"/>
+                                <Label Text="Elige una arena, sube tu ritmo y pelea por mejores marcas."
+                                       TextColor="#DDE7F5"
+                                       FontSize="13"
+                                       MaxLines="2"/>
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="1"
+                                    BackgroundColor="#CC111620"
+                                    Stroke="#33FFFFFF"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="1"
+                                    Padding="10"
+                                    WidthRequest="76"
+                                    HeightRequest="76"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Start">
+                                <Grid>
+                                    <Image Source="{Binding CurrentUser.ProfilePhotoBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                           Aspect="AspectFill"
+                                           IsVisible="{Binding CurrentUser.HasProfilePhoto}"/>
+                                    <Image Source="{Binding CurrentUser.AvatarImage}"
+                                           Aspect="AspectFill"
+                                           IsVisible="{Binding CurrentUser.ShowAvatarImage}"/>
+                                    <Label Text="{Binding CurrentUser.Avatar}"
+                                           FontSize="28"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding CurrentUser.ShowAvatarText}"/>
+                                </Grid>
+                            </Border>
+
+                            <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                <Border Style="{StaticResource StatCard}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="{Binding CurrentUser.TotalMatches}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" HorizontalOptions="Center"/>
+                                        <Label Text="Partidas" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource StatCard}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="{Binding CurrentUser.Wins}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" HorizontalOptions="Center"/>
+                                        <Label Text="Victorias" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource StatCard}">
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="{Binding CurrentUser.TournamentsWon}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentYellow}" HorizontalOptions="Center"/>
+                                        <Label Text="Torneos" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0"
+                            Text="Partida rapida"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding QuickMatchCommand}"/>
+                    <Button Grid.Column="1"
+                            Text="Crear torneo"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding CreateTournamentCommand}"/>
+                </Grid>
+
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Juegos destacados" Style="{StaticResource TitleSmall}"/>
+                        <Label Grid.Column="1"
+                               Text="Ver todos"
+                               TextColor="{StaticResource AccentCyan}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ViewAllGamesCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="{StaticResource AccentCyan}"
+                                       HorizontalOptions="Center"/>
+
+                    <Border IsVisible="{Binding IsFeaturedGamesEmpty}"
+                            Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                            <Label Text="No hay juegos disponibles" Style="{StaticResource BodyTextBold}" HorizontalOptions="Center"/>
+                            <Label Text="La app usará el catálogo local si Firebase no responde."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <CollectionView ItemsSource="{Binding FeaturedGames}"
+                                    ItemsLayout="HorizontalList"
+                                    HeightRequest="248"
+                                    HorizontalScrollBarVisibility="Never">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:GameModel">
+                                <Border Style="{StaticResource PosterFrame}"
+                                        WidthRequest="218"
+                                        Margin="0,0,12,0">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding BindingContext.OpenGameDetailCommand, Source={x:Reference HomeRoot}}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                    <Grid RowDefinitions="142,*">
+                                        <Image Source="{Binding CoverImageBase64, Converter={StaticResource Base64ImageSourceConverter}}"
+                                               Aspect="AspectFill"
+                                               IsVisible="{Binding HasCustomCover}"/>
+                                        <Image Source="{Binding CoverImage}"
+                                               Aspect="AspectFill"
+                                               IsVisible="{Binding ShowDefaultCover}"/>
+                                        <BoxView Color="#26000000"/>
+                                        <Grid Grid.Row="1" Padding="12" RowDefinitions="Auto,Auto,Auto">
+                                            <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold" TextColor="White"/>
+                                            <Label Grid.Row="1" Text="{Binding CategoryLabel}" FontSize="12" TextColor="{StaticResource AccentCyan}"/>
+                                            <Label Grid.Row="2" Text="{Binding PlayersText}" Style="{StaticResource Caption}" Margin="0,4,0,0"/>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Torneos activos" Style="{StaticResource TitleSmall}"/>
+                        <Label Grid.Column="1"
+                               Text="Ver todos"
+                               TextColor="{StaticResource AccentCyan}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ViewAllTournamentsCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <Border IsVisible="{Binding IsTournamentsEmpty}" Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                            <Label Text="Sin torneos activos" Style="{StaticResource BodyTextBold}" HorizontalOptions="Center"/>
+                            <Label Text="Crea uno para encender la competencia."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding ActiveTournaments}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:TournamentModel">
+                                <Border Style="{StaticResource Card}">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Border BackgroundColor="#24FBBF24"
+                                                Stroke="#55FBBF24"
+                                                StrokeShape="RoundRectangle 8"
+                                                StrokeThickness="1"
+                                                WidthRequest="46"
+                                                HeightRequest="46">
+                                            <Label Text="T"
+                                                   FontSize="22"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource AccentYellow}"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" Style="{StaticResource BodyTextBold}"/>
+                                            <Label Text="{Binding ParticipantCount, StringFormat='{0} participantes'}" Style="{StaticResource Caption}"/>
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="2"
+                                                Text="Unirse"
+                                                Style="{StaticResource GhostButton}"
+                                                WidthRequest="78"
+                                                Command="{Binding BindingContext.OpenTournamentCommand, Source={x:Reference HomeRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

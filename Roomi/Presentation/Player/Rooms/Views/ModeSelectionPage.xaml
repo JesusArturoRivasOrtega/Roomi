@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Rooms.ViewModels"
+             x:Class="Roomi.Presentation.Player.Rooms.Views.ModeSelectionPage"
+             x:DataType="vm:ModeSelectionViewModel"
+             Title="Modo"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,28" Spacing="18">
+
+            <Border Style="{StaticResource PosterFrame}" HeightRequest="240">
+                <Grid>
+                    <Image Source="{Binding CoverImage}" Aspect="AspectFill"/>
+                    <BoxView Color="#AA000000"/>
+                    <VerticalStackLayout Padding="18" Spacing="8" VerticalOptions="End">
+                        <Label Text="{Binding GameName}" FontSize="30" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="{Binding GameSummary}" TextColor="#DDE7F5" FontSize="13" MaxLines="3"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="¿Cómo quieres jugar?" Style="{StaticResource TitleSmall}"/>
+
+            <Border Style="{StaticResource CardElevated}" IsVisible="{Binding CanPlayAi}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SelectOfflineCommand}"/>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="14">
+                    <Border BackgroundColor="#2438BDF8"
+                            Stroke="#6638BDF8"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1"
+                            WidthRequest="52"
+                            HeightRequest="52"
+                            VerticalOptions="Center">
+                        <Label Text="AI" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="Solo / contra IA" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Ideal para practicar, calentar y buscar récords." Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="›" FontSize="34" TextColor="{StaticResource AccentCyan}" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardElevated}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SelectLocalCommand}"/>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="14">
+                    <Border BackgroundColor="#2434D399"
+                            Stroke="#6634D399"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1"
+                            WidthRequest="52"
+                            HeightRequest="52"
+                            VerticalOptions="Center">
+                        <Label Text="2P" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="Dos jugadores local" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Competencia rápida en el mismo dispositivo." Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="›" FontSize="34" TextColor="{StaticResource AccentCyan}" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardElevated}" IsVisible="{Binding CanPlayOnline}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding SelectOnlineCommand}"/>
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="14">
+                    <Border BackgroundColor="#248B5CF6"
+                            Stroke="#668B5CF6"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="1"
+                            WidthRequest="52"
+                            HeightRequest="52"
+                            VerticalOptions="Center">
+                        <Label Text="ON" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource AccentPurpleLight}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="En línea" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Crea una sala y reta a otra persona." Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="›" FontSize="34" TextColor="{StaticResource AccentCyan}" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

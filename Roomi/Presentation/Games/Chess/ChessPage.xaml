@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.Chess"
+             x:Class="Roomi.Presentation.Games.Chess.ChessPage"
+             x:DataType="vm:ChessViewModel"
+             x:Name="chessPage"
+             Title="Ajedrez"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="12" RowSpacing="10">
+        <Border Grid.Row="0" BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="14">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                <VerticalStackLayout Grid.RowSpan="2" Spacing="2">
+                    <Label Text="Ajedrez" Style="{StaticResource TitleMedium}"/>
+                    <Label Text="{Binding ModeLabel}" Style="{StaticResource Caption}"/>
+                    <Label Text="{Binding StatusMessage}" FontSize="12"
+                           TextColor="{StaticResource AccentYellow}"/>
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Salir"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding ExitCommand}"
+                        HeightRequest="34" Padding="12,0"/>
+                <Button Grid.Row="1" Grid.Column="1" Text="Reiniciar"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding RestartCommand}"
+                        HeightRequest="34" Padding="12,0"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Border BackgroundColor="{StaticResource BackgroundElevated}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,6">
+                <VerticalStackLayout Spacing="1">
+                    <Label Text="{Binding Player1Name}" FontSize="12" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+                    <CollectionView ItemsSource="{Binding CapturedWhitePieces}"
+                                    HeightRequest="30"
+                                    SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="2"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CapturedPiece">
+                                <Border WidthRequest="26" HeightRequest="26"
+                                        BackgroundColor="#22FFFFFF"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 7">
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.35"/>
+                                    </Border.Shadow>
+                                    <Image Source="{Binding Image}" Aspect="AspectFit" Margin="2"/>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="1" BackgroundColor="{StaticResource BackgroundElevated}"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,6">
+                <VerticalStackLayout Spacing="1">
+                    <Label Text="{Binding Player2Name}" FontSize="12" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+                    <CollectionView ItemsSource="{Binding CapturedBlackPieces}"
+                                    HeightRequest="30"
+                                    SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="2"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CapturedPiece">
+                                <Border WidthRequest="26" HeightRequest="26"
+                                        BackgroundColor="#22FFFFFF"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 7">
+                                    <Border.Shadow>
+                                        <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.35"/>
+                                    </Border.Shadow>
+                                    <Image Source="{Binding Image}" Aspect="AspectFit" Margin="2"/>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" VerticalOptions="Center">
+            <Border BackgroundColor="#111827" Stroke="#0F172A"
+                    StrokeThickness="4" StrokeShape="RoundRectangle 8"
+                    Padding="4" HorizontalOptions="Center">
+                <CollectionView ItemsSource="{Binding BoardView}"
+                                SelectionMode="None"
+                                WidthRequest="344"
+                                HeightRequest="344">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="8"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ChessSquare">
+                            <Border BackgroundColor="{Binding BackgroundColor}"
+                                    StrokeThickness="0"
+                                    HeightRequest="42"
+                                    WidthRequest="42">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference chessPage}, Path=BindingContext.SquareTappedCommand}"
+                                        CommandParameter="{Binding Index}"/>
+                                </Border.GestureRecognizers>
+                                <Grid>
+                                    <!-- Piece (shadow + image) -->
+                                    <Grid Opacity="{Binding PieceOpacity}">
+                                        <Ellipse Fill="#66000000"
+                                                 WidthRequest="28" HeightRequest="9"
+                                                 HorizontalOptions="Center"
+                                                 VerticalOptions="End" Margin="0,0,0,3"/>
+                                        <Border BackgroundColor="Transparent"
+                                                StrokeThickness="0"
+                                                WidthRequest="40" HeightRequest="40"
+                                                HorizontalOptions="Center" VerticalOptions="Center">
+                                            <Border.Shadow>
+                                                <Shadow Brush="Black" Offset="0,4" Radius="9" Opacity="0.45"/>
+                                            </Border.Shadow>
+                                            <Image Source="{Binding PieceImage}"
+                                                   Aspect="AspectFit" Margin="1"
+                                                   HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                                        </Border>
+                                    </Grid>
+                                    <!-- Move-dot for empty legal squares -->
+                                    <Ellipse IsVisible="{Binding ShowMoveDot}"
+                                             Fill="#AA1E7A4F"
+                                             WidthRequest="14" HeightRequest="14"
+                                             HorizontalOptions="Center" VerticalOptions="Center"
+                                             InputTransparent="True"/>
+                                    <!-- Capture ring for occupied legal squares -->
+                                    <Ellipse IsVisible="{Binding ShowCaptureRing}"
+                                             Stroke="#CC22C55E"
+                                             StrokeThickness="4"
+                                             Fill="Transparent"
+                                             WidthRequest="38" HeightRequest="38"
+                                             HorizontalOptions="Center" VerticalOptions="Center"
+                                             InputTransparent="True"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12">
+            <Label Text="Toca una pieza y luego una casilla marcada"
+                   Style="{StaticResource Caption}"
+                   HorizontalOptions="Center"/>
+        </Border>
+
+        <Grid Grid.RowSpan="4" BackgroundColor="#CC000000"
+              IsVisible="{Binding IsGameOver}">
+            <Border Style="{StaticResource CardElevated}"
+                    WidthRequest="320"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Border Style="{StaticResource PosterFrame}" WidthRequest="110" HeightRequest="110">
+                        <Image Source="cover_chess.png" Aspect="AspectFill"/>
+                    </Border>
+                    <Label Text="{Binding WinnerText}" Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+                    <Button Text="Nueva partida"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding RestartCommand}"/>
+                    <Button Text="Salir"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding ExitCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

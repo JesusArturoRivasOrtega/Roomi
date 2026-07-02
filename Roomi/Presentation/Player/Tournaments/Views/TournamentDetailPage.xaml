@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Tournaments.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Player.Tournaments.Views.TournamentDetailPage"
+             x:DataType="vm:TournamentDetailViewModel"
+             x:Name="TournamentDetailRoot"
+             Title="Detalle de torneo"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid>
+        <!-- Cargando -->
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           Color="{StaticResource AccentPurple}"
+                           IsVisible="{Binding IsLoading}"
+                           VerticalOptions="Center"/>
+
+        <ScrollView IsVisible="{Binding ShowContent}">
+            <VerticalStackLayout Padding="20" Spacing="16"
+                                 IsVisible="{Binding Tournament, Converter={StaticResource NullToBoolConverter}}">
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Label Text="Torneo"
+                           TextColor="{StaticResource AccentYellow}"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding Tournament.Name}"
+                           Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                    <Border BackgroundColor="{StaticResource AccentIndigo}"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            Padding="10,4">
+                        <Label Text="{Binding Tournament.StatusDisplay}"
+                               TextColor="White"
+                               FontSize="12"
+                               FontAttributes="Bold"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <VerticalStackLayout HorizontalOptions="Center" Spacing="3">
+                            <Label Text="{Binding Tournament.ParticipantCount}"
+                                   Style="{StaticResource TitleMedium}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Jugadores" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="3">
+                            <Label Text="{Binding TournamentGames.Count}"
+                                   Style="{StaticResource TitleMedium}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Juegos" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="3">
+                            <Label Text="{Binding Tournament.TypeDisplay}"
+                                   Style="{StaticResource TitleMedium}"
+                                   FontSize="13"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Formato" Style="{StaticResource Caption}" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Juego" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Tournament.GameDisplay}" Style="{StaticResource BodyTextBold}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Modo" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Tournament.ModeDisplay}" Style="{StaticResource BodyTextBold}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Spacing="2">
+                            <Label Text="Categoría" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Tournament.CategoryLabel}" Style="{StaticResource BodyTextBold}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="Intentos" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Tournament.MaxAttempts}" Style="{StaticResource BodyTextBold}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="2" Spacing="2">
+                            <Label Text="Inicio" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Tournament.StartDate, StringFormat='{0:dd/MM/yyyy}'}"
+                                   Style="{StaticResource BodyTextBold}"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="2">
+                            <Label Text="Fin" Style="{StaticResource Caption}"/>
+                            <Label Text="{Binding Tournament.EndDate, StringFormat='{0:dd/MM/yyyy}'}"
+                                   Style="{StaticResource BodyTextBold}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label Text="{Binding Tournament.Description}"
+                       Style="{StaticResource BodyText}"
+                       TextColor="{StaticResource TextSecondary}"
+                       IsVisible="{Binding Tournament.Description, Converter={StaticResource NullToBoolConverter}}"/>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding TournamentGames.Count, Converter={StaticResource CountToBoolConverter}}">
+                    <Label Text="Juegos del torneo" Style="{StaticResource BodyTextBold}"/>
+                    <CollectionView ItemsSource="{Binding TournamentGames}"
+                                    ItemsLayout="HorizontalList"
+                                    HeightRequest="136"
+                                    HorizontalScrollBarVisibility="Never">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:GameModel">
+                                <Border Style="{StaticResource Card}"
+                                        WidthRequest="156"
+                                        Margin="0,0,10,0">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding BindingContext.PlayTournamentGameCommand, Source={x:Reference TournamentDetailRoot}}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                    <Grid RowDefinitions="72,*">
+                                        <Image Source="{Binding CoverImage}" Aspect="AspectFill"/>
+                                        <BoxView Color="#33000000"/>
+                                        <VerticalStackLayout Grid.Row="1" Padding="8,6" Spacing="1">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource BodyTextBold}"
+                                                   FontSize="13"
+                                                   LineBreakMode="TailTruncation"/>
+                                            <Label Text="Elegir modo"
+                                                   Style="{StaticResource Caption}"
+                                                   TextColor="{StaticResource AccentCyan}"/>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding Standings.Count, Converter={StaticResource CountToBoolConverter}}">
+                    <Label Text="Jugadores inscritos" Style="{StaticResource BodyTextBold}"/>
+                    <CollectionView ItemsSource="{Binding Standings}" HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:TournamentParticipantModel">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <Border WidthRequest="38"
+                                                HeightRequest="38"
+                                                StrokeShape="RoundRectangle 8"
+                                                StrokeThickness="0"
+                                                BackgroundColor="{StaticResource BackgroundSurface}">
+                                            <Grid>
+                                                <Image Source="{Binding AvatarImage}"
+                                                       Aspect="AspectFill"
+                                                       IsVisible="{Binding HasImageAvatar}"/>
+                                                <Label Text="{Binding AvatarText}"
+                                                       FontSize="18"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center"
+                                                       IsVisible="{Binding HasImageAvatar, Converter={StaticResource InverseBoolConverter}}"/>
+                                            </Grid>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                            <Label Text="{Binding Username}" Style="{StaticResource BodyTextBold}"/>
+                                            <Label Text="{Binding Wins, StringFormat='{0} victorias'}" Style="{StaticResource Caption}"/>
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2"
+                                               Text="{Binding Points, StringFormat='{0} pts'}"
+                                               TextColor="{StaticResource AccentGreen}"
+                                               FontAttributes="Bold"
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10"
+                                     IsVisible="{Binding Rounds.Count, Converter={StaticResource CountToBoolConverter}}">
+                    <Label Text="Rondas y partidas" Style="{StaticResource BodyTextBold}"/>
+                    <CollectionView ItemsSource="{Binding Rounds}" HeightRequest="180">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:TournamentRoundModel">
+                                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding RoundNumber, StringFormat='Ronda {0}'}"
+                                                   Style="{StaticResource BodyTextBold}"/>
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding Matches.Count, StringFormat='{0} partidas'}"
+                                                   Style="{StaticResource Caption}"/>
+                                        </Grid>
+                                        <CollectionView ItemsSource="{Binding Matches}"
+                                                        HeightRequest="88">
+                                            <CollectionView.ItemTemplate>
+                                                <DataTemplate x:DataType="models:TournamentMatchModel">
+                                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" Padding="0,2">
+                                                        <Label Text="{Binding GameName}"
+                                                               Style="{StaticResource Caption}"
+                                                               TextColor="{StaticResource AccentYellow}"
+                                                               LineBreakMode="TailTruncation"/>
+                                                        <Label Grid.Column="1"
+                                                               Text="{Binding StatusDisplay}"
+                                                               FontSize="11"
+                                                               TextColor="{StaticResource AccentCyan}"/>
+                                                        <Label Grid.Row="1"
+                                                               Grid.ColumnSpan="2"
+                                                               Text="{Binding Player1Name}"
+                                                               Style="{StaticResource Caption}"
+                                                               LineBreakMode="TailTruncation"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </CollectionView.ItemTemplate>
+                                        </CollectionView>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <Button Text="Unirse al torneo"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding JoinCommand}"
+                        IsVisible="{Binding CanJoinTournament}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+
+                <Button Text="Ya estás inscrito"
+                        Style="{StaticResource GhostButton}"
+                        IsEnabled="False"
+                        IsVisible="{Binding IsJoined}"/>
+
+                <Button Text="Iniciar torneo"
+                        Style="{StaticResource PrimaryButton}"
+                        Command="{Binding StartCommand}"
+                        IsVisible="{Binding CanStartTournament}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+
+                <Button Text="Editar torneo"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding EditCommand}"
+                        IsVisible="{Binding CanEditTournament}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+
+                <Button Text="Eliminar torneo"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding DeleteCommand}"
+                        IsVisible="{Binding CanDeleteTournament}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Panel de error (al final = Z-order encima, intercepta toques correctamente) -->
+        <VerticalStackLayout IsVisible="{Binding LoadFailed}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="16"
+                             Padding="32"
+                             BackgroundColor="{StaticResource BackgroundDark}">
+            <Label Text="⚠️" FontSize="48" HorizontalOptions="Center"/>
+            <Label Text="No se pudo cargar el torneo"
+                   Style="{StaticResource BodyTextBold}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+            <Label Text="Verifica tu conexión e intenta de nuevo."
+                   Style="{StaticResource Caption}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+            <Button Text="Reintentar"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding LoadCommand}"
+                    HeightRequest="44"/>
+            <Button Text="Volver"
+                    Style="{StaticResource GhostButton}"
+                    Command="{Binding GoBackCommand}"
+                    HeightRequest="44"/>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

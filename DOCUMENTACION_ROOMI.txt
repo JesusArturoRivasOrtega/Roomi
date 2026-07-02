@@ -1,0 +1,977 @@
+DOCUMENTACION GENERAL DE ROOMI
+==============================
+
+Este documento explica como esta hecha la aplicacion Roomi, como se crean las
+salas, como se conectan los telefonos, como funcionan los juegos, como se
+guardan las partidas, como trabajan los torneos y como se organiza el proyecto.
+
+
+1. RESUMEN DE LA APLICACION
+===========================
+
+Roomi es una aplicacion hecha con .NET MAUI. Eso significa que el mismo proyecto
+puede funcionar como app movil y usar pantallas nativas, navegacion, recursos,
+servicios y logica compartida en C#.
+
+La aplicacion esta organizada con el patron MVVM:
+
+- Model: representa los datos de la app, por ejemplo usuarios, juegos, salas,
+  torneos, partidas y rankings.
+- View: son las pantallas visuales en XAML.
+- ViewModel: contiene la logica de cada pantalla, los botones, comandos,
+  estados de carga, validaciones y navegacion.
+
+La app no depende de una sola pantalla gigante. Cada parte tiene su carpeta:
+autenticacion, home, juegos, salas, torneos, ranking, perfil y administracion.
+
+El archivo principal de arranque es:
+
+Roomi/MauiProgram.cs
+
+Ahi se registran los servicios, las pantallas y los ViewModels. Cuando la app
+necesita crear una pantalla, MAUI ya sabe que ViewModel y que servicios debe
+inyectar.
+
+
+2. TECNOLOGIAS PRINCIPALES
+==========================
+
+Roomi usa principalmente:
+
+- .NET MAUI: para crear la aplicacion movil.
+- C#: para la logica de negocio.
+- XAML: para construir las pantallas.
+- CommunityToolkit.Mvvm: para usar ObservableProperty y comandos de manera mas
+  limpia.
+- Firebase Authentication: para inicio de sesion y registro.
+- Cloud Firestore: para guardar datos permanentes.
+- Firebase Realtime Database: para sincronizar salas y partidas online en vivo.
+- Firebase Storage: para guardar imagenes cuando se necesita.
+- Almacenamiento local: para datos de sesion, cache y sincronizacion pendiente.
+
+
+3. COMO ESTA ORGANIZADO EL PROYECTO
+===================================
+
+La estructura principal es:
+
+Roomi/Core
+----------
+Contiene constantes, helpers y logica compartida.
+
+Ejemplos:
+- AppRoutes.cs: guarda las rutas de navegacion.
+- DisplayTextHelper.cs: traduce codigos internos a texto amigable en espanol.
+- OnlineGameRoleHelper.cs: decide los roles online de cada jugador.
+- CodeGeneratorHelper.cs: ayuda a generar codigos de sala.
+
+Roomi/Data
+----------
+Contiene modelos, servicios de Firebase y servicios de datos.
+
+Ejemplos:
+- GameModel.cs
+- RoomModel.cs
+- MatchModel.cs
+- TournamentModel.cs
+- FirestoreRoomService.cs
+- FirestoreGameService.cs
+- FirestoreMatchService.cs
+- FirestoreTournamentService.cs
+- FirebaseRealtimeService.cs
+
+Roomi/Presentation
+------------------
+Contiene las pantallas y ViewModels.
+
+Ejemplos:
+- Presentation/Player/Home
+- Presentation/Player/Games
+- Presentation/Player/Rooms
+- Presentation/Player/Tournaments
+- Presentation/Admin
+- Presentation/Games
+
+Roomi/Services
+--------------
+Contiene servicios de negocio, reglas de juegos y logica reutilizable.
+
+Ejemplos:
+- GameRulesFactory.cs
+- RankingService.cs
+- MatchService.cs
+- TournamentService.cs
+
+
+4. NAVEGACION DE LA APP
+=======================
+
+La navegacion usa rutas definidas en:
+
+Roomi/Core/Constants/AppRoutes.cs
+
+Algunas rutas importantes son:
+
+- //splash
+- //welcome
+- login
+- register
+- //home
+- //games
+- //tournaments
+- //ranking
+- //profile
+- gamedetail
+- modeselection
+- offlinematchconfig
+- onlinematchconfig
+- lobby
+- tictactoe
+- timbiriche
+- memorama
+- flappybird
+- tanks
+- sudoku
+- chess
+- wordsearch
+- airhockey
+
+El flujo normal para jugar es:
+
+Catalogo de juegos -> Detalle del juego -> Seleccion de modo -> Configuracion
+offline u online -> Juego -> Resultado de partida.
+
+
+5. FIREBASE: QUE GUARDA CADA PARTE
+==================================
+
+Roomi usa Firebase de dos maneras principales:
+
+Cloud Firestore
+---------------
+Se usa para guardar datos permanentes. Es como la base de datos principal.
+
+Guarda informacion como:
+- usuarios
+- juegos
+- salas
+- partidas
+- torneos
+- rankings
+- logros
+- notificaciones
+
+Firebase Realtime Database
+--------------------------
+Se usa para informacion que debe cambiar rapido y llegar a los telefonos en
+tiempo real.
+
+Se usa principalmente para:
+- estado vivo de una sala
+- participantes conectados
+- cambios de estado de la partida online
+- sincronizacion de tableros, turnos, puntajes o posiciones
+
+La ruta mas importante es:
+
+rooms/{roomId}
+
+Dentro de esa ruta se guarda el estado de la sala. Cuando el juego necesita
+sincronizar datos, tambien puede usar:
+
+rooms/{roomId}/gameState
+
+
+6. COMO SE HACEN LAS SALAS
+==========================
+
+Las salas online son el puente entre dos telefonos. No es una conexion directa
+telefono a telefono. Los dos telefonos se conectan a Firebase, y Firebase sirve
+como punto central para compartir el estado.
+
+El flujo para crear una sala es:
+
+1. El jugador entra a un juego.
+2. Selecciona modo online.
+3. La app abre la pantalla de configuracion online.
+4. El jugador presiona crear sala.
+5. OnlineMatchConfigViewModel crea un RoomModel.
+6. Ese RoomModel contiene:
+   - Id interno de la sala
+   - codigo visible para invitar a otro jugador
+   - id del juego
+   - nombre del juego
+   - estado de la sala
+   - participantes
+   - cantidad maxima de jugadores
+   - creador de la sala
+7. FirestoreRoomService.CreateRoomAsync guarda la sala en Firestore.
+8. El mismo servicio tambien guarda la sala en Realtime Database.
+9. El jugador creador entra al lobby y espera al segundo jugador.
+
+La clase principal para salas es:
+
+Roomi/Data/Services/FirestoreRoomService.cs
+
+Los metodos mas importantes son:
+
+- CreateRoomAsync: crea la sala.
+- GetRoomAsync: obtiene la sala.
+- GetRoomByCodeAsync: busca una sala por codigo.
+- JoinRoomAsync: agrega al segundo jugador.
+- LeaveRoomAsync: permite salir de la sala.
+- StartMatchAsync: cambia la sala a partida iniciada.
+- UpdateGameStateAsync: actualiza el estado vivo del juego.
+- FinishRoomAsync: termina la sala.
+- CancelRoomAsync: cancela la sala.
+- ListenToRoom: escucha cambios de la sala en tiempo real.
+
+
+7. COMO SE GENERA EL CODIGO DE SALA
+===================================
+
+Cuando se crea una sala, se genera un codigo corto para que el otro jugador
+pueda entrar sin escribir un id largo.
+
+Ese codigo se guarda en el RoomModel y se muestra en el lobby.
+
+El invitado no necesita saber el id interno de la sala. Solo escribe el codigo.
+La app busca en Firestore una sala con ese codigo y que siga en estado de espera.
+
+El estado esperado para poder unirse es:
+
+waiting
+
+Cuando ya entraron los jugadores necesarios, la sala cambia a:
+
+playing
+
+
+8. COMO SE CONECTAN LOS TELEFONOS
+=================================
+
+Los telefonos se conectan de esta forma:
+
+1. Telefono A crea una sala.
+2. La app guarda la sala en Firestore y en Realtime Database.
+3. Telefono A se queda escuchando la ruta rooms/{roomId}.
+4. Telefono B escribe el codigo de sala.
+5. La app busca la sala por codigo.
+6. Si la sala existe y no esta llena, Telefono B se une.
+7. FirestoreRoomService.JoinRoomAsync agrega al segundo participante.
+8. La sala se actualiza en Firestore y Realtime Database.
+9. Como Telefono A estaba escuchando la sala, recibe el cambio casi al momento.
+10. Cuando la sala esta llena, ambos telefonos navegan automaticamente al juego.
+
+Lo importante es que ambos telefonos estan viendo la misma sala en Firebase.
+Cuando uno modifica el estado, el otro recibe el cambio.
+
+La escucha en tiempo real se hace con:
+
+Roomi/Data/Firebase/FirebaseRealtimeService.cs
+
+Ese servicio tiene un metodo Listen<T>, que escucha cambios desde Firebase
+Realtime Database.
+
+Para que sea mas confiable, la app usa dos estrategias:
+
+- SSE, que permite recibir eventos en tiempo real.
+- Polling de respaldo, por si la conexion o el dispositivo no mantiene bien el
+  stream.
+
+En Android, algunos manejadores nativos pueden acumular los datos de eventos en
+lugar de entregarlos inmediatamente. Por eso el servicio usa un manejo especial
+con SocketsHttpHandler para mejorar la entrega de eventos.
+
+
+9. COMO SE ASIGNAN LOS JUGADORES Y ROLES
+========================================
+
+Cuando hay dos jugadores, la app necesita saber quien es jugador 1 y quien es
+jugador 2.
+
+Eso se resuelve en:
+
+Roomi/Core/Helpers/OnlineGameRoleHelper.cs
+
+Este helper decide:
+
+- numero de jugador
+- rol del jugador
+- ruta del juego
+- normalizacion de participantes
+
+Ejemplos de roles:
+
+- Gato: X y O
+- Ajedrez: white y black
+- Air Hockey: paddle1 y paddle2
+- Tanques: tank1 y tank2
+- Timbiriche: player1 y player2
+- Otros juegos: player1 y player2
+
+El creador de la sala normalmente queda como jugador 1. El invitado queda como
+jugador 2.
+
+Cuando el lobby detecta que ya estan los jugadores necesarios, navega al juego
+con parametros como:
+
+- gameId
+- mode=online
+- roomId
+- playerNumber
+- role
+- player1
+- player2
+- tournamentId, si la partida viene de un torneo
+
+
+10. COMO FUNCIONA EL LOBBY
+==========================
+
+El lobby es la pantalla de espera antes de iniciar el juego online.
+
+La clase principal es:
+
+Roomi/Presentation/Player/Rooms/ViewModels/LobbyViewModel.cs
+
+El lobby hace esto:
+
+1. Carga la sala usando el roomId.
+2. Muestra el codigo de sala.
+3. Muestra los participantes.
+4. Detecta si el usuario actual es anfitrion.
+5. Escucha cambios en tiempo real.
+6. Si entra el segundo jugador, actualiza la lista.
+7. Si la sala pasa a estado playing, navega al juego correcto.
+
+Tambien tiene un respaldo con polling cada cierto tiempo. Eso ayuda cuando el
+dispositivo no recibe eventos en tiempo real de forma estable.
+
+
+11. COMO FUNCIONAN LOS JUEGOS ONLINE
+====================================
+
+Cada juego online recibe el roomId y sabe que debe leer y escribir su estado en
+Firebase Realtime Database.
+
+La idea general es:
+
+1. El juego abre con el roomId.
+2. El juego sabe si el usuario es jugador 1 o jugador 2.
+3. El juego escucha el estado actual en rooms/{roomId}/gameState.
+4. Cuando un jugador hace una accion, se actualiza el gameState.
+5. El otro telefono recibe ese cambio y actualiza su pantalla.
+6. Cuando termina la partida, se calcula el resultado.
+7. Se guarda un MatchModel con el resultado.
+8. La sala se marca como terminada.
+
+En juegos por turnos, el gameState puede incluir:
+
+- tablero
+- turno actual
+- movimientos
+- ganador
+- estado de finalizacion
+
+En juegos mas rapidos, el gameState puede incluir:
+
+- posiciones
+- velocidades
+- puntajes
+- controles
+- tiempo
+- estado de choque o disparos
+
+
+12. QUIEN GUARDA EL RESULTADO ONLINE
+====================================
+
+Para evitar que los dos telefonos guarden la misma partida dos veces, la app usa
+una regla: el resultado online lo guarda principalmente el propietario de la
+sala.
+
+La clase que ayuda con esto es:
+
+Roomi/Presentation/Games/OnlineMatchResultHelper.cs
+
+Ese helper:
+
+1. Carga la sala.
+2. Identifica al propietario y al invitado.
+3. Crea el resultado de la partida.
+4. Guarda el MatchModel.
+5. Marca la sala como terminada.
+
+Si la partida viene de un torneo, tambien conserva el tournamentId para que el
+torneo pueda avanzar.
+
+
+13. COMO SE GUARDAN LAS PARTIDAS
+================================
+
+Las partidas se representan con MatchModel.
+
+Una partida puede tener:
+
+- id
+- id del juego
+- modo
+- jugadores
+- puntajes
+- resultado
+- ganador
+- fecha
+- id de torneo, si aplica
+
+El servicio principal para guardar partidas es:
+
+Roomi/Data/Services/FirestoreMatchService.cs
+
+Cuando se guarda una partida, el servicio tambien actualiza otras partes:
+
+- estadisticas del usuario
+- experiencia
+- ranking global
+- ranking por juego
+- ranking de torneo
+- progreso del torneo, si la partida pertenece a uno
+
+Si el usuario esta sin conexion, la app puede guardar partidas pendientes para
+sincronizarlas despues usando:
+
+Roomi/Data/Services/OfflineSyncService.cs
+
+
+14. COMO SE HICIERON LOS JUEGOS
+===============================
+
+Cada juego esta hecho como una pantalla independiente con su propia logica.
+La mayoria sigue esta estructura:
+
+- Una pagina XAML para la interfaz.
+- Un ViewModel para la logica.
+- Modelos o clases auxiliares si el juego lo necesita.
+- Integracion con MatchModel para guardar resultados.
+- Integracion con salas cuando el modo es online.
+
+Los juegos estan dentro de:
+
+Roomi/Presentation/Games
+
+El catalogo de juegos se alimenta desde:
+
+Roomi/Data/Services/FirestoreGameService.cs
+
+FirestoreGameService carga juegos desde Firebase, pero tambien tiene juegos base
+incluidos en la app. Esto permite que la app siga mostrando juegos aunque no se
+hayan descargado todavia desde Firestore.
+
+Los juegos base son:
+
+- Gato
+- Timbiriche
+- Memorama
+- Flappy Bird
+- Tanques
+- Sudoku
+- Ajedrez
+- Sopa de Letras
+- Air Hockey
+
+Cada juego tiene metadata como:
+
+- nombre
+- descripcion
+- categoria
+- dificultad
+- imagen
+- si soporta modo offline
+- si soporta modo online
+- jugadores minimos y maximos
+- duracion estimada
+
+
+15. GATO
+========
+
+Gato es un juego por turnos.
+
+La logica principal maneja:
+
+- tablero de 3x3
+- turno de X u O
+- deteccion de ganador
+- empate
+- modo local
+- modo online
+
+En modo online, cada movimiento actualiza el estado de la sala. El otro telefono
+recibe el tablero actualizado y sabe si le toca jugar.
+
+Roles:
+
+- jugador 1: X
+- jugador 2: O
+
+
+16. TIMBIRICHE
+==============
+
+Timbiriche usa puntos, lineas y cuadros.
+
+La logica maneja:
+
+- lineas disponibles
+- lineas seleccionadas
+- cuadros completados
+- turno actual
+- puntaje de cada jugador
+- ganador
+
+Cuando un jugador completa un cuadro, suma puntos. Si no completa cuadro, cambia
+el turno.
+
+En modo online, el estado de lineas, cuadros, turnos y puntajes se sincroniza
+con la sala.
+
+
+17. MEMORAMA
+============
+
+Memorama usa cartas volteadas y pares.
+
+La logica maneja:
+
+- lista de cartas
+- cartas visibles
+- cartas encontradas
+- contador de movimientos
+- tiempo
+- puntaje
+- dificultad
+
+El objetivo es encontrar todos los pares. El resultado se puede guardar como
+partida con puntaje, tiempo o victoria segun el modo.
+
+
+18. FLAPPY BIRD
+===============
+
+Flappy Bird es un juego de habilidad.
+
+La logica maneja:
+
+- posicion del personaje
+- gravedad
+- salto
+- obstaculos
+- colisiones
+- puntaje
+- fin de partida
+
+En modos competitivos o de torneo, el puntaje sirve para comparar resultados.
+Gana quien logra mejor puntuacion o cumple la regla definida por el modo.
+
+
+19. TANQUES
+===========
+
+Tanques es un juego de accion.
+
+La logica maneja:
+
+- posicion de los tanques
+- direccion
+- movimiento
+- disparos
+- proyectiles
+- impactos
+- vida o puntaje
+- obstaculos
+
+En modo online, cada telefono debe conocer el estado del otro tanque. Para eso
+se comparte informacion de posicion, disparos y resultado mediante Firebase
+Realtime Database.
+
+Roles:
+
+- jugador 1: tank1
+- jugador 2: tank2
+
+
+20. SUDOKU
+==========
+
+Sudoku es un juego de logica.
+
+La logica maneja:
+
+- tablero
+- celdas fijas
+- celdas editables
+- validacion de numeros
+- errores
+- tiempo
+- finalizacion
+
+En una partida competitiva puede ganar quien termine correctamente en menos
+tiempo o quien obtenga mejor resultado segun la regla del modo.
+
+
+21. AJEDREZ
+===========
+
+Ajedrez maneja un tablero con piezas y movimientos.
+
+La logica contempla:
+
+- piezas
+- colores
+- turnos
+- movimientos validos
+- captura de piezas
+- estados de partida
+- dificultad o IA cuando aplica
+- modo online
+
+Roles:
+
+- jugador 1: white
+- jugador 2: black
+
+En modo online, los movimientos se comparten en el estado de la sala.
+
+
+22. SOPA DE LETRAS
+==================
+
+Sopa de Letras usa una cuadricula de letras y una lista de palabras.
+
+La logica maneja:
+
+- tablero de letras
+- palabras objetivo
+- seleccion de letras
+- palabras encontradas
+- tiempo
+- puntaje
+
+El resultado puede depender de cuantas palabras se encontraron y en cuanto
+tiempo.
+
+
+23. AIR HOCKEY
+==============
+
+Air Hockey es un juego rapido con fisica sencilla.
+
+La logica maneja:
+
+- posicion del disco
+- velocidad del disco
+- paletas de jugadores
+- choques
+- goles
+- puntaje
+- fin de partida
+
+Roles:
+
+- jugador 1: paddle1
+- jugador 2: paddle2
+
+En online, este tipo de juego necesita actualizaciones frecuentes, por eso usa
+Realtime Database y un intervalo de sincronizacion mas rapido.
+
+
+24. COMO FUNCIONAN LOS MODOS DE JUEGO
+=====================================
+
+Los juegos pueden tener distintos modos:
+
+- offline
+- online
+- torneo
+- contra IA
+- local
+
+No todos los juegos soportan todos los modos. Por eso GameModel guarda
+propiedades como:
+
+- SupportsOffline
+- SupportsOnline
+- SupportsAI
+- MinPlayers
+- MaxPlayers
+
+Algunos juegos necesitan obligatoriamente soporte online si se usan en salas de
+dos jugadores. OnlineGameRoleHelper tambien ayuda a identificar esos casos.
+
+
+25. COMO FUNCIONAN LOS TORNEOS
+==============================
+
+Los torneos son una capa encima de los juegos. Un torneo no reemplaza al juego;
+usa los juegos existentes y les agrega participantes, reglas, rondas y progreso.
+
+Los modelos principales son:
+
+- TournamentModel
+- TournamentParticipantModel
+- TournamentRoundModel
+- TournamentMatchModel
+
+El flujo general es:
+
+1. Un usuario crea un torneo.
+2. Selecciona nombre, descripcion, tipo, juegos y reglas.
+3. Los jugadores se inscriben.
+4. El torneo se inicia.
+5. Se generan rondas o partidas segun el tipo de torneo.
+6. Los jugadores juegan partidas normales, pero con tournamentId.
+7. Cuando se guarda el MatchModel, FirestoreMatchService actualiza el torneo.
+8. El torneo avanza hasta terminar.
+
+Tipos de torneo:
+
+- eliminacion
+- puntos
+- acumulacion de victorias
+- ranking por puntaje
+
+Antes aparecian algunos codigos internos en ingles, como WINS_ACCUMULATION. Para
+pulir la app se agrego DisplayTextHelper, que convierte esos codigos en texto
+amigable como:
+
+Acumulacion de victorias
+
+
+26. REGLAS DE TORNEOS Y JUEGOS
+==============================
+
+Las reglas de juegos para torneos se organizan con adaptadores.
+
+La clase principal es:
+
+Roomi/Services/GameRules/GameRulesFactory.cs
+
+Esta fabrica conoce adaptadores como:
+
+- GatoRulesAdapter
+- TimbiricheRulesAdapter
+- FlappyBirdRulesAdapter
+- TanksRulesAdapter
+- MemoramaRulesAdapter
+- WordSearchRulesAdapter
+- SudokuRulesAdapter
+- AirHockeyRulesAdapter
+- ChessRulesAdapter
+
+La ventaja de usar adaptadores es que cada juego puede explicar sus reglas sin
+mezclar toda la logica en una sola clase gigante.
+
+
+27. COMO SE ACTUALIZA EL RANKING
+================================
+
+Cuando se guarda una partida, no solo se guarda el historial. Tambien se actualiza
+el progreso del jugador.
+
+FirestoreMatchService se encarga de:
+
+- guardar la partida
+- detectar ganador
+- actualizar victorias, derrotas o empates
+- actualizar experiencia
+- actualizar ranking global
+- actualizar ranking por juego
+- actualizar ranking de torneo cuando aplica
+
+Esto permite que cada partida tenga consecuencias en el perfil del jugador.
+
+
+28. COMO FUNCIONA EL MODO SIN CONEXION
+======================================
+
+La app tiene soporte para seguir funcionando cuando la conexion no esta perfecta.
+
+Hay dos ideas importantes:
+
+1. Cache:
+   Algunos datos se guardan localmente para que la app pueda mostrar informacion
+   aunque Firebase tarde o falle.
+
+2. Sincronizacion pendiente:
+   Si una partida no se puede subir en ese momento, OfflineSyncService puede
+   guardarla como pendiente y subirla cuando vuelva la conexion.
+
+El servicio principal es:
+
+Roomi/Data/Services/OfflineSyncService.cs
+
+
+29. COMO FUNCIONA LA ADMINISTRACION
+===================================
+
+La app incluye una seccion administrativa.
+
+Desde administracion se pueden revisar o manejar:
+
+- dashboard
+- usuarios
+- juegos
+- partidas
+- torneos
+- reportes
+
+Las pantallas estan en:
+
+Roomi/Presentation/Admin
+
+Los administradores pueden modificar metadata de juegos, revisar usuarios y ver
+actividad de la app.
+
+En juegos integrados, algunas propiedades tecnicas deben mantenerse controladas
+porque el codigo del juego depende de ellas. Por ejemplo, si un juego esta hecho
+para dos jugadores, no conviene cambiarlo libremente a cuatro desde el panel sin
+cambiar tambien la logica del juego.
+
+
+30. COMO SE PULIO LA APP
+========================
+
+Para mejorar detalles visuales y de idioma, se revisaron textos que todavia
+aparecian en ingles o como codigos internos.
+
+Se agrego:
+
+Roomi/Core/Helpers/DisplayTextHelper.cs
+
+Ese helper convierte textos tecnicos en textos amigables.
+
+Ejemplos:
+
+- WINS_ACCUMULATION -> Acumulacion de victorias
+- SCORE_RANKING -> Ranking por puntaje
+- ELIMINATION -> Eliminacion
+- DRAFT -> Borrador
+- WAITING -> En espera
+- PLAYING -> En juego
+- FINISHED -> Finalizado
+- EASY -> Facil
+- HARD -> Dificil
+
+Tambien se ajustaron pantallas para usar textos mas naturales en espanol.
+
+La idea es que el usuario no vea codigos pensados para programacion, sino textos
+claros para usar la app.
+
+
+31. ARCHIVOS IMPORTANTES PARA EXPLICAR EL PROYECTO
+==================================================
+
+Arranque y configuracion:
+
+- Roomi/MauiProgram.cs
+- Roomi/App.xaml.cs
+- Roomi/AppShell.xaml
+- Roomi/AppShell.xaml.cs
+
+Rutas:
+
+- Roomi/Core/Constants/AppRoutes.cs
+
+Helpers:
+
+- Roomi/Core/Helpers/DisplayTextHelper.cs
+- Roomi/Core/Helpers/OnlineGameRoleHelper.cs
+- Roomi/Core/Helpers/CodeGeneratorHelper.cs
+
+Modelos:
+
+- Roomi/Data/Models/UserModel.cs
+- Roomi/Data/Models/GameModel.cs
+- Roomi/Data/Models/RoomModel.cs
+- Roomi/Data/Models/MatchModel.cs
+- Roomi/Data/Models/TournamentModel.cs
+
+Firebase:
+
+- Roomi/Data/Firebase/FirebaseRealtimeService.cs
+- Roomi/Data/Firebase/FirestoreService.cs
+- Roomi/Data/Firebase/FirebaseStorageService.cs
+
+Servicios:
+
+- Roomi/Data/Services/FirestoreRoomService.cs
+- Roomi/Data/Services/FirestoreGameService.cs
+- Roomi/Data/Services/FirestoreMatchService.cs
+- Roomi/Data/Services/FirestoreTournamentService.cs
+- Roomi/Data/Services/OfflineSyncService.cs
+
+Salas:
+
+- Roomi/Presentation/Player/Rooms/ViewModels/OnlineMatchConfigViewModel.cs
+- Roomi/Presentation/Player/Rooms/ViewModels/LobbyViewModel.cs
+
+Juegos:
+
+- Roomi/Presentation/Games
+- Roomi/Presentation/Games/OnlineMatchResultHelper.cs
+
+Torneos:
+
+- Roomi/Presentation/Player/Tournaments
+- Roomi/Services/GameRules/GameRulesFactory.cs
+
+Administracion:
+
+- Roomi/Presentation/Admin
+
+
+32. EXPLICACION CORTA PARA PRESENTACION
+=======================================
+
+Roomi es una app de juegos hecha en .NET MAUI con arquitectura MVVM. Las
+pantallas estan hechas en XAML y la logica esta separada en ViewModels y
+servicios. La app usa Firebase para autenticacion, base de datos y sincronizacion
+en tiempo real.
+
+Las salas online funcionan con un codigo. Un jugador crea una sala y la app la
+guarda en Firebase. El segundo jugador escribe el codigo y se une a la misma
+sala. Los dos telefonos no se conectan directamente entre si; ambos leen y
+actualizan el mismo registro en Firebase Realtime Database. Cuando la sala se
+llena, el lobby manda a los dos jugadores al juego correcto con su rol, por
+ejemplo X/O, white/black o player1/player2.
+
+Cada juego tiene su propia pantalla y su propia logica. Los juegos por turnos
+sincronizan el tablero y el turno. Los juegos rapidos sincronizan posiciones,
+puntajes y estados. Al terminar una partida se guarda un MatchModel en Firestore,
+y con eso se actualizan historial, estadisticas, rankings y torneos.
+
+Los torneos usan los mismos juegos, pero agregan participantes, reglas, rondas y
+progreso. Cuando una partida pertenece a un torneo, el resultado tambien avanza
+el torneo.
+
+La app tambien tiene administracion, cache, soporte de sincronizacion pendiente y
+traduccion de codigos internos para que los usuarios vean textos claros en
+espanol.
+
+
+33. IDEA PRINCIPAL
+==================
+
+La idea central de Roomi es separar bien las responsabilidades:
+
+- Las pantallas muestran informacion.
+- Los ViewModels controlan lo que pasa en la pantalla.
+- Los servicios hablan con Firebase y aplican reglas.
+- Los modelos representan los datos.
+- Firebase conecta los telefonos y guarda la informacion.
+- Los juegos se mantienen independientes, pero todos pueden guardar resultados,
+  participar en torneos y usar salas online.
+
+Gracias a esa estructura, se pueden agregar mas juegos, mejorar torneos o pulir
+pantallas sin tener que rehacer toda la aplicacion.
+

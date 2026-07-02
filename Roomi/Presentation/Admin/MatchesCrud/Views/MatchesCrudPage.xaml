@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Admin.MatchesCrud.ViewModels"
+             xmlns:models="clr-namespace:Roomi.Data.Models"
+             x:Class="Roomi.Presentation.Admin.MatchesCrud.Views.MatchesCrudPage"
+             x:DataType="vm:MatchesCrudViewModel"
+             x:Name="MatchesCrudRoot"
+             Title="Gestión de partidas"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,*"
+              Padding="16,10"
+              RowSpacing="12"
+              IsVisible="{Binding IsEditing, Converter={StaticResource InverseBoolConverter}}">
+
+            <Border Grid.Row="0"
+                    BackgroundColor="{StaticResource BackgroundCard}"
+                    Stroke="{StaticResource Border}"
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Padding="14">
+                <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="12">
+                    <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            WidthRequest="52"
+                            HeightRequest="52">
+                        <Image Source="admin_icon_matches.png" Aspect="AspectFill"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Partidas" Style="{StaticResource TitleSmall}"/>
+                        <Label Text="Edita resultados, jugadores, modo y fecha."
+                               Style="{StaticResource Caption}"/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Actualizar"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid>
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       VerticalOptions="Center"/>
+
+                    <CollectionView ItemsSource="{Binding Matches}"
+                                    SelectionMode="None"
+                                    IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:MatchModel">
+                                <Border Style="{StaticResource CardElevated}" Margin="0,0,0,10">
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                            <Label Text="{Binding GameName}" Style="{StaticResource BodyTextBold}" FontSize="16"/>
+                                            <Label Text="{Binding Result}" Style="{StaticResource Caption}" TextColor="{StaticResource AccentGreen}"/>
+                                            <Label Text="{Binding PlayedAt, StringFormat='{0:dd/MM/yyyy HH:mm}'}" Style="{StaticResource Caption}"/>
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="1"
+                                                Text="Editar"
+                                                Style="{StaticResource SecondaryButton}"
+                                                HeightRequest="40"
+                                                WidthRequest="78"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.SelectMatchCommand, Source={x:Reference MatchesCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                        <Button Grid.Row="1"
+                                                Grid.Column="1"
+                                                Text="Eliminar"
+                                                Style="{StaticResource DangerButton}"
+                                                HeightRequest="40"
+                                                WidthRequest="78"
+                                                FontSize="12"
+                                                Command="{Binding BindingContext.DeleteCommand, Source={x:Reference MatchesCrudRoot}}"
+                                                CommandParameter="{Binding .}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout Padding="24" HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                                <Image Source="admin_icon_matches.png" WidthRequest="72" HeightRequest="72"/>
+                                <Label Text="Sin partidas" Style="{StaticResource BodyTextBold}" HorizontalOptions="Center"/>
+                                <Label Text="Actualiza cuando haya nuevos resultados."
+                                       Style="{StaticResource Caption}"
+                                       HorizontalTextAlignment="Center"/>
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <ScrollView IsVisible="{Binding IsEditing}">
+                <VerticalStackLayout Padding="16" Spacing="14">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Button Text="Volver"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding CancelCommand}"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
+                            <Label Text="Editar partida" Style="{StaticResource TitleSmall}"/>
+                            <Label Text="{Binding SelectedMatch.Id}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2"
+                                Text="Guardar"
+                                Style="{StaticResource PrimaryButton}"
+                                WidthRequest="108"
+                                Command="{Binding SaveCommand}"/>
+                    </Grid>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Datos de la partida" Style="{StaticResource BodyTextBold}"/>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="ID del juego" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditGameId}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Juego" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditGameName}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Modo" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditMode}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Estado" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditStatus}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Ganador UID" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditWinnerId}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Duración (s)" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditDurationSeconds}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Torneo ID" Style="{StaticResource Caption}"/>
+                                <Entry Text="{Binding EditTournamentId}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Fecha" Style="{StaticResource Caption}"/>
+                                <DatePicker Date="{Binding EditFinishedAt}"
+                                            BackgroundColor="{StaticResource BackgroundSurface}"
+                                            TextColor="{StaticResource TextPrimary}"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Jugador 1" Style="{StaticResource BodyTextBold}"/>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="UID" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer1Uid}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Nombre" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer1Name}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Resultado (victoria/empate/derrota)" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer1Result}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Puntos" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer1Score}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Jugador 2" Style="{StaticResource BodyTextBold}"/>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="UID" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer2Uid}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Nombre" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer2Name}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="Resultado (victoria/empate/derrota)" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer2Result}" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                    <Label Text="Puntos" Style="{StaticResource Caption}"/>
+                                    <Entry Text="{Binding EditPlayer2Score}" Keyboard="Numeric" Style="{StaticResource GameInput}" BackgroundColor="{StaticResource BackgroundSurface}"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,18">
+                        <Button Text="Guardar cambios"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding SaveCommand}"/>
+                        <Button Grid.Column="1"
+                                Text="Cancelar"
+                                Style="{StaticResource GhostButton}"
+                                Command="{Binding CancelCommand}"/>
+                    </Grid>
+                </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

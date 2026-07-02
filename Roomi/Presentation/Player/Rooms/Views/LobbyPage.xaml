@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Rooms.ViewModels"
+             x:Class="Roomi.Presentation.Player.Rooms.Views.LobbyPage"
+             x:DataType="vm:LobbyViewModel"
+             Title="Sala de Espera"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Label Text="VS" FontSize="42" FontAttributes="Bold"
+                           TextColor="{StaticResource AccentPurple}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Sala de Espera" Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+
+                    <Border BackgroundColor="{StaticResource BackgroundCard}"
+                            StrokeShape="RoundRectangle 12" StrokeThickness="1"
+                            Stroke="{StaticResource AccentPurple}" Padding="20,10">
+                        <VerticalStackLayout>
+                            <Label Text="Codigo de sala" Style="{StaticResource Caption}"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="{Binding RoomCode}" Style="{StaticResource TitleMedium}"
+                                   TextColor="{StaticResource AccentPurple}"
+                                   HorizontalOptions="Center" FontAttributes="Bold"
+                                   FontSize="24" CharacterSpacing="4"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <ActivityIndicator IsRunning="True" Color="{StaticResource AccentPurple}"/>
+                        <Label Text="{Binding StatusMessage}" Style="{StaticResource BodyText}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Jugadores" Style="{StaticResource TitleSmall}"/>
+                <CollectionView ItemsSource="{Binding PlayerNames}" EmptyView="Sin jugadores">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border Style="{StaticResource CardElevated}" Margin="0,4">
+                                <Label Text="{Binding .}"
+                                       Style="{StaticResource BodyText}" Padding="10,8"/>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Padding="20,10" Spacing="10">
+            <Button Text="Abandonar Sala"
+                    Style="{StaticResource DangerButton}"
+                    Command="{Binding LeaveRoomCommand}"/>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

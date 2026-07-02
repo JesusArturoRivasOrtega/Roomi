@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:constants="clr-namespace:Roomi.Core.Constants"
+             x:Class="Roomi.Presentation.Player.Profile.Views.EditProfilePage"
+             Title="Editar perfil"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Border Style="{StaticResource CardElevated}">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Border BackgroundColor="{StaticResource AccentPurple}"
+                            StrokeShape="RoundRectangle 48"
+                            StrokeThickness="0"
+                            WidthRequest="96"
+                            HeightRequest="96"
+                            HorizontalOptions="Center">
+                        <Grid>
+                            <Image x:Name="ProfilePhotoImage"
+                                   Aspect="AspectFill"
+                                   IsVisible="False"/>
+                            <Image x:Name="AvatarAssetImage"
+                                   Aspect="AspectFill"
+                                   IsVisible="False"/>
+                            <Label x:Name="AvatarLabel"
+                                   Text="P1"
+                                   FontSize="34"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="Subir foto"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnPickPhotoClicked"/>
+                        <Button Grid.Column="1"
+                                Text="Quitar foto"
+                                Style="{StaticResource GhostButton}"
+                                Clicked="OnRemovePhotoClicked"/>
+                    </Grid>
+
+                    <Label Text="La foto se guarda como base64 optimizado en tu perfil."
+                           Style="{StaticResource Caption}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Avatar rapido" Style="{StaticResource BodyTextBold}"/>
+                <CollectionView x:Name="AvatarPicker"
+                                ItemsLayout="HorizontalList"
+                                HeightRequest="92"
+                                SelectionMode="Single"
+                                HorizontalScrollBarVisibility="Never"
+                                SelectionChanged="OnAvatarSelectionChanged">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="constants:AvatarOption">
+                            <Border Margin="4,0"
+                                    WidthRequest="76"
+                                    HeightRequest="86"
+                                    StrokeShape="RoundRectangle 8"
+                                    StrokeThickness="2"
+                                    Stroke="{StaticResource Border}"
+                                    BackgroundColor="{StaticResource BackgroundSurface}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="Stroke" Value="{StaticResource AccentPurple}"/>
+                                                <Setter Property="BackgroundColor" Value="#1A0D3A"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <VerticalStackLayout Spacing="4" Padding="6">
+                                    <Image Source="{Binding Image}"
+                                           WidthRequest="56"
+                                           HeightRequest="56"
+                                           Aspect="AspectFill"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Name}"
+                                           FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="Center"
+                                           LineBreakMode="TailTruncation"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nombre de usuario" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Border}">
+                    <Entry x:Name="UsernameEntry"
+                           Placeholder="Nombre"
+                           Style="{StaticResource GameInput}"
+                           BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Correo electronico" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Border}">
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="correo@email.com"
+                           Style="{StaticResource GameInput}"
+                           Keyboard="Email"
+                           BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nueva contrasena (opcional)" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Border}">
+                    <Entry x:Name="PasswordEntry"
+                           Placeholder="Nueva contrasena"
+                           Style="{StaticResource GameInput}"
+                           IsPassword="True"
+                           BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <Button x:Name="SaveButton"
+                    Text="Guardar cambios"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnSaveClicked"/>
+
+            <Button Text="Cancelar"
+                    Style="{StaticResource GhostButton}"
+                    Clicked="OnCancelClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

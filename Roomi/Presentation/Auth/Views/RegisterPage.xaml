@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Auth.ViewModels"
+             xmlns:constants="clr-namespace:Roomi.Core.Constants"
+             x:Class="Roomi.Presentation.Auth.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             x:Name="RegisterRoot"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,48,28,32" Spacing="20">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="12" Margin="0,0,0,8">
+                <Border BackgroundColor="Transparent"
+                        StrokeShape="RoundRectangle 20" StrokeThickness="0"
+                        WidthRequest="72" HeightRequest="72"
+                        HorizontalOptions="Center">
+                    <Image Source="roomi_logo.png"
+                           Aspect="AspectFill"/>
+                </Border>
+                <Label Text="Crear cuenta"
+                       Style="{StaticResource TitleMedium}"
+                       HorizontalOptions="Center"/>
+                <Label Text="Únete a la comunidad de Roomi"
+                       Style="{StaticResource BodyText}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Avatar selector -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Elige tu avatar" Style="{StaticResource BodyTextBold}"/>
+                <CollectionView ItemsSource="{Binding AvatarOptions}"
+                                SelectedItem="{Binding SelectedAvatarOption, Mode=TwoWay}"
+                                ItemsLayout="HorizontalList"
+                                HeightRequest="92"
+                                SelectionMode="Single"
+                                HorizontalScrollBarVisibility="Never">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="constants:AvatarOption">
+                            <Border Margin="4,0"
+                                    WidthRequest="76" HeightRequest="86"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="2"
+                                    Stroke="{StaticResource Border}"
+                                    BackgroundColor="{StaticResource BackgroundSurface}">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup Name="CommonStates">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="Stroke" Value="{StaticResource AccentPurple}"/>
+                                                <Setter Property="BackgroundColor" Value="#1A0D3A"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <VerticalStackLayout Spacing="4" Padding="6">
+                                    <Image Source="{Binding Image}"
+                                           WidthRequest="56"
+                                           HeightRequest="56"
+                                           Aspect="AspectFill"
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Name}"
+                                           FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="Center"
+                                           LineBreakMode="TailTruncation"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- Nombre de usuario -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nombre de usuario" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{StaticResource Border}">
+                    <Entry Placeholder="jugador123" Style="{StaticResource GameInput}"
+                           Text="{Binding Username}" BackgroundColor="Transparent"/>
+                </Border>
+                <Label Text="{Binding UsernameError}" TextColor="{StaticResource Error}" FontSize="12"
+                       IsVisible="{Binding UsernameError, Converter={StaticResource NullToBoolConverter}}"/>
+            </VerticalStackLayout>
+
+            <!-- Correo -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Correo electrónico" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{StaticResource Border}">
+                    <Entry Placeholder="tu@email.com" Style="{StaticResource GameInput}"
+                           Text="{Binding Email}" Keyboard="Email" BackgroundColor="Transparent"/>
+                </Border>
+                <Label Text="{Binding EmailError}" TextColor="{StaticResource Error}" FontSize="12"
+                       IsVisible="{Binding EmailError, Converter={StaticResource NullToBoolConverter}}"/>
+            </VerticalStackLayout>
+
+            <!-- Contraseña -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Contraseña" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{StaticResource Border}">
+                    <Entry Placeholder="••••••••" Style="{StaticResource GameInput}"
+                           Text="{Binding Password}" IsPassword="True" BackgroundColor="Transparent"/>
+                </Border>
+                <Label Text="{Binding PasswordError}" TextColor="{StaticResource Error}" FontSize="12"
+                       IsVisible="{Binding PasswordError, Converter={StaticResource NullToBoolConverter}}"/>
+            </VerticalStackLayout>
+
+            <!-- Confirmar contraseña -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Confirmar contraseña" Style="{StaticResource BodyTextBold}"/>
+                <Border BackgroundColor="{StaticResource BackgroundSurface}"
+                        StrokeShape="RoundRectangle 12" StrokeThickness="1" Stroke="{StaticResource Border}">
+                    <Entry Placeholder="••••••••" Style="{StaticResource GameInput}"
+                           Text="{Binding ConfirmPassword}" IsPassword="True" BackgroundColor="Transparent"/>
+                </Border>
+                <Label Text="{Binding ConfirmPasswordError}" TextColor="{StaticResource Error}" FontSize="12"
+                       IsVisible="{Binding ConfirmPasswordError, Converter={StaticResource NullToBoolConverter}}"/>
+            </VerticalStackLayout>
+
+            <!-- Error general -->
+            <Border BackgroundColor="#1FEF4444"
+                    StrokeShape="RoundRectangle 10" StrokeThickness="0" Padding="12,8"
+                    IsVisible="{Binding GeneralError, Converter={StaticResource NullToBoolConverter}}">
+                <Label Text="{Binding GeneralError}" TextColor="{StaticResource Error}"
+                       FontSize="13" HorizontalOptions="Center"/>
+            </Border>
+
+            <Button Text="Crear cuenta"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding RegisterCommand}"/>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource AccentPurple}"
+                               HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label Text="¿Ya tienes cuenta?" Style="{StaticResource BodyText}"/>
+                <Label Text="Inicia sesión" TextColor="{StaticResource AccentPurple}" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToLoginCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

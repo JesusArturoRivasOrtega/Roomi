@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="Roomi.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:authViews="clr-namespace:Roomi.Presentation.Auth.Views"
+       xmlns:homeViews="clr-namespace:Roomi.Presentation.Player.Home.Views"
+       xmlns:gameViews="clr-namespace:Roomi.Presentation.Player.Games.Views"
+       xmlns:tourViews="clr-namespace:Roomi.Presentation.Player.Tournaments.Views"
+       xmlns:rankViews="clr-namespace:Roomi.Presentation.Player.Ranking.Views"
+       xmlns:profViews="clr-namespace:Roomi.Presentation.Player.Profile.Views"
+       xmlns:adminDashboardViews="clr-namespace:Roomi.Presentation.Admin.Dashboard.Views"
+       xmlns:adminUserViews="clr-namespace:Roomi.Presentation.Admin.UsersCrud.Views"
+       xmlns:adminGameViews="clr-namespace:Roomi.Presentation.Admin.GamesCrud.Views"
+       xmlns:adminTournamentViews="clr-namespace:Roomi.Presentation.Admin.TournamentsCrud.Views"
+       xmlns:adminMatchViews="clr-namespace:Roomi.Presentation.Admin.MatchesCrud.Views"
+       xmlns:adminReportViews="clr-namespace:Roomi.Presentation.Admin.Reports.Views"
+       Shell.FlyoutBehavior="Disabled"
+       Shell.BackgroundColor="{StaticResource BackgroundCard}"
+       Shell.ForegroundColor="{StaticResource TextPrimary}"
+       Shell.TitleColor="{StaticResource TextPrimary}"
+       Shell.TabBarBackgroundColor="{StaticResource BackgroundCard}"
+       Shell.TabBarTitleColor="{StaticResource AccentCyan}"
+       Shell.TabBarForegroundColor="{StaticResource AccentCyan}"
+       Shell.TabBarUnselectedColor="{StaticResource TextMuted}">
+
+    <!-- ══════════════════════════════════════════════════
+         SPLASH
+    ══════════════════════════════════════════════════ -->
+    <ShellContent x:Name="SplashContent"
+                  Route="splash"
+                  ContentTemplate="{DataTemplate authViews:SplashPage}"
+                  Shell.NavBarIsVisible="False"/>
+
+    <!-- ══════════════════════════════════════════════════
+         ONBOARDING (acceso directo, no tab)
+    ══════════════════════════════════════════════════ -->
+    <ShellContent x:Name="OnboardingContent"
+                  Route="onboarding"
+                  ContentTemplate="{DataTemplate authViews:OnboardingPage}"
+                  Shell.NavBarIsVisible="False"/>
+
+    <!-- ══════════════════════════════════════════════════
+         WELCOME (no tab)
+    ══════════════════════════════════════════════════ -->
+    <ShellContent x:Name="WelcomeContent"
+                  Route="welcome"
+                  ContentTemplate="{DataTemplate authViews:WelcomePage}"
+                  Shell.NavBarIsVisible="False"/>
+
+    <!-- ══════════════════════════════════════════════════
+         PLAYER TABS
+    ══════════════════════════════════════════════════ -->
+    <TabBar x:Name="PlayerTabBar">
+
+        <Tab Title="Inicio" Icon="nav_home.png">
+            <ShellContent Route="home"
+                          ContentTemplate="{DataTemplate homeViews:HomePage}"/>
+        </Tab>
+
+        <Tab Title="Juegos" Icon="nav_games.png">
+            <ShellContent Route="games"
+                          ContentTemplate="{DataTemplate gameViews:GamesCatalogPage}"/>
+        </Tab>
+
+        <Tab Title="Torneos" Icon="nav_tournaments.png">
+            <ShellContent Route="tournaments"
+                          ContentTemplate="{DataTemplate tourViews:TournamentsPage}"/>
+        </Tab>
+
+        <Tab Title="Ranking" Icon="nav_ranking.png">
+            <ShellContent Route="ranking"
+                          ContentTemplate="{DataTemplate rankViews:RankingPage}"/>
+        </Tab>
+
+        <Tab Title="Perfil" Icon="nav_profile.png">
+            <ShellContent Route="profile"
+                          ContentTemplate="{DataTemplate profViews:ProfilePage}"/>
+        </Tab>
+    </TabBar>
+
+    <!-- ══════════════════════════════════════════════════
+         ADMIN (shell propio, sin TabBar)
+    ══════════════════════════════════════════════════ -->
+    <TabBar x:Name="AdminTabBar">
+        <Tab Title="Panel" Icon="nav_home.png">
+            <ShellContent Route="admindashboard"
+                          ContentTemplate="{DataTemplate adminDashboardViews:AdminDashboardPage}"/>
+        </Tab>
+
+        <Tab Title="Usuarios" Icon="nav_profile.png">
+            <ShellContent Route="userscrud"
+                          ContentTemplate="{DataTemplate adminUserViews:UsersCrudPage}"/>
+        </Tab>
+
+        <Tab Title="Juegos" Icon="nav_games.png">
+            <ShellContent Route="gamescrud"
+                          ContentTemplate="{DataTemplate adminGameViews:GamesCrudPage}"/>
+        </Tab>
+
+        <Tab Title="Torneos" Icon="nav_tournaments.png">
+            <ShellContent Route="tournamentscrud"
+                          ContentTemplate="{DataTemplate adminTournamentViews:TournamentsCrudPage}"/>
+        </Tab>
+
+        <Tab Title="Partidas" Icon="nav_ranking.png">
+            <ShellContent Route="matchescrud"
+                          ContentTemplate="{DataTemplate adminMatchViews:MatchesCrudPage}"/>
+        </Tab>
+
+        <Tab Title="Reportes" Icon="nav_ranking.png">
+            <ShellContent Route="reports"
+                          ContentTemplate="{DataTemplate adminReportViews:ReportsPage}"/>
+        </Tab>
+    </TabBar>
+
+</Shell>

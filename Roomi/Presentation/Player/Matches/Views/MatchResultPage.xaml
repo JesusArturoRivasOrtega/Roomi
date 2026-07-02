@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Player.Matches.ViewModels"
+             x:Class="Roomi.Presentation.Player.Matches.Views.MatchResultPage"
+             x:DataType="vm:MatchResultViewModel"
+             Title="Resultado"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20" Spacing="20"
+                             VerticalOptions="Center" HorizontalOptions="Center">
+
+            <Label Text="{Binding ResultEmoji}" FontSize="80" HorizontalOptions="Center"/>
+
+            <Label Text="{Binding ResultTitle}" Style="{StaticResource TitleLarge}"
+                   TextColor="{Binding ResultColor}" HorizontalOptions="Center"/>
+
+            <Label Text="{Binding GameName}" Style="{StaticResource BodyText}"
+                   TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center"/>
+
+            <!-- Score -->
+            <Border Style="{StaticResource Card}" HorizontalOptions="Center"
+                    MinimumWidthRequest="200">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="Puntuación" Style="{StaticResource Caption}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding ScoreText}" Style="{StaticResource TitleMedium}"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- XP earned -->
+            <Border BackgroundColor="{StaticResource AccentPurple}"
+                    StrokeShape="RoundRectangle 20" StrokeThickness="0"
+                    Padding="20,8" HorizontalOptions="Center">
+                <Label Text="{Binding XpEarned, StringFormat='+{0} XP'}"
+                       TextColor="White" FontAttributes="Bold" FontSize="18"/>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <!-- Actions -->
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="10">
+            <Button Text="▶  Jugar de Nuevo" Style="{StaticResource PrimaryButton}"
+                    Command="{Binding PlayAgainCommand}"/>
+            <Button Text="📋 Ver Historial" Style="{StaticResource GhostButton}"
+                    Command="{Binding ViewHistoryCommand}"/>
+            <Button Text="🏠 Inicio" Style="{StaticResource GhostButton}"
+                    Command="{Binding GoHomeCommand}"/>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

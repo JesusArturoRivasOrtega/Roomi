@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Roomi.Presentation.Games.Sudoku"
+             x:Class="Roomi.Presentation.Games.Sudoku.SudokuPage"
+             x:DataType="vm:SudokuViewModel"
+             x:Name="sudokuPage"
+             Title="Sudoku"
+             BackgroundColor="{StaticResource BackgroundDark}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="12" RowSpacing="10">
+        <Border Grid.Row="0" BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="14">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                <VerticalStackLayout Grid.RowSpan="2" Spacing="2">
+                    <Label Text="Sudoku" Style="{StaticResource TitleMedium}"/>
+                    <Label Text="{Binding ModeLabel}" Style="{StaticResource Caption}"/>
+                    <Label Text="{Binding RecordText}" FontSize="12"
+                           TextColor="{StaticResource AccentYellow}"/>
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="{Binding ElapsedTime}"
+                       FontSize="26" FontAttributes="Bold"
+                       TextColor="{StaticResource AccentGreen}"
+                       HorizontalOptions="End"/>
+                <Button Grid.Row="1" Grid.Column="1" Text="Salir"
+                        Style="{StaticResource GhostButton}"
+                        Command="{Binding ExitCommand}"
+                        HeightRequest="34" Padding="12,0"/>
+            </Grid>
+        </Border>
+
+        <Label Grid.Row="1" Text="{Binding StatusMessage}"
+               FontSize="13" FontAttributes="Bold"
+               TextColor="{StaticResource TextSecondary}"
+               HorizontalOptions="Center"/>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="12" VerticalOptions="Center">
+            <Border BackgroundColor="#020617" Stroke="#475569"
+                    StrokeThickness="2" StrokeShape="RoundRectangle 10"
+                    Padding="4" HorizontalOptions="Center">
+                <CollectionView ItemsSource="{Binding Cells}"
+                                SelectionMode="None"
+                                WidthRequest="342"
+                                HeightRequest="342">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="9"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SudokuCell">
+                            <Border Margin="{Binding CellMargin}"
+                                    BackgroundColor="{Binding BackgroundColor}"
+                                    Stroke="#334155"
+                                    StrokeThickness="1"
+                                    HeightRequest="37"
+                                    WidthRequest="37">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={x:Reference sudokuPage}, Path=BindingContext.SelectCellCommand}"
+                                        CommandParameter="{Binding Index}"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{Binding DisplayText}"
+                                       TextColor="{Binding TextColor}"
+                                       FontSize="20" FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
+            <CollectionView ItemsSource="{Binding Numbers}"
+                            SelectionMode="None"
+                            HeightRequest="48">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="9"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NumberChoice">
+                        <Button Text="{Binding Value}"
+                                Margin="2"
+                                FontAttributes="Bold"
+                                BackgroundColor="{StaticResource BackgroundElevated}"
+                                TextColor="{StaticResource TextPrimary}"
+                                CornerRadius="8"
+                                Command="{Binding Source={x:Reference sudokuPage}, Path=BindingContext.EnterNumberCommand}"
+                                CommandParameter="{Binding Value}"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <Border Grid.Row="3" BackgroundColor="{StaticResource BackgroundCard}"
+                StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Text="Limpiar" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ClearCellCommand}"/>
+                <Button Grid.Column="1" Text="Revisar" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding CheckBoardCommand}"/>
+                <Button Grid.Column="2" Text="Reiniciar" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding RestartSessionCommand}"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.RowSpan="4" BackgroundColor="#CC000000"
+              IsVisible="{Binding IsRoundComplete}">
+            <Border Style="{StaticResource CardElevated}"
+                    WidthRequest="320"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Border Style="{StaticResource PosterFrame}" WidthRequest="110" HeightRequest="110">
+                        <Image Source="cover_sudoku.png" Aspect="AspectFill"/>
+                    </Border>
+                    <Label Text="{Binding RoundTitle}" Style="{StaticResource TitleLarge}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="{Binding RoundDetail}" Style="{StaticResource Caption}"
+                           HorizontalTextAlignment="Center"/>
+                    <Button Text="{Binding PrimaryActionText}"
+                            Style="{StaticResource PrimaryButton}"
+                            IsVisible="{Binding CanContinueRace}"
+                            Command="{Binding ContinueRaceCommand}"/>
+                    <Button Text="{Binding PrimaryActionText}"
+                            Style="{StaticResource PrimaryButton}"
+                            IsVisible="{Binding CanContinueRace, Converter={StaticResource InverseBoolConverter}}"
+                            Command="{Binding RestartSessionCommand}"/>
+                    <Button Text="Salir" Style="{StaticResource GhostButton}"
+                            Command="{Binding ExitCommand}"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
